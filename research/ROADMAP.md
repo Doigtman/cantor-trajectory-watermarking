@@ -30,3 +30,6 @@ Effectuer deux séries de vingt vérifications aléatoires de passages de 30–4
 
 ## Publication et reprise
 Les autres articles et les conversations sont conservés dans leurs espaces dédiés. Les documents historiques originaux restent inchangés et datés ; les synthèses sont des fichiers séparés. Une autre instance doit pouvoir commencer par une tâche mesurable et produire : faits, hypothèses, modifications, tests, objections, décisions et prochaines actions.
+
+## Dernière passation
+`PASSATION_2026-11-29.md` : prototype d'appli d'authenticité (image + son) dans `label/`, résultats mesurés, limites et prochaines actions.

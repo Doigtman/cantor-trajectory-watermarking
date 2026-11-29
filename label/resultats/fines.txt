@@ -1,0 +1,16 @@
+﻿Seuils par canal (pire score sur 15 images authentiques x 4 attaques) :
+  G   grille publique, moyenne       moyenne 0.213
+  C1  Cantor secret, moyenne         moyenne 0.249
+  C3= 3 canaux, même produit         moyenne 0.249, texture 0.242, orientation 0.483
+  C3x 3 canaux, produits distincts   moyenne 0.196, texture 0.226, orientation 0.208
+
+Taux de détection de la retouche (15 images), sans / avec JPEG 70 après falsification
+faussaire                      écart visuel |       G   |       C1  |       C3= |       C3x
+brute                                  79.6 | 15/15 15/15 | 15/15 15/15 | 15/15 15/15 | 15/15 15/15
+moyennes / grille publique             47.9 |  1/15  1/15 |  6/15  6/15 | 14/15 14/15 | 15/15 15/15
+moyennes / blocs 4 px                  21.1 |  0/15  0/15 |  0/15  0/15 |  7/15  6/15 | 11/15 10/15
+moy.+écart-type / blocs 4 px           17.7 |  0/15  0/15 |  0/15  0/15 |  1/15  1/15 |  2/15  2/15
+moy.+écart-type / blocs 2 px           10.3 |  0/15  0/15 |  0/15  0/15 |  0/15  0/15 |  0/15  0/15
+
+(écart visuel = RMS en niveaux de gris 0-255 entre falsifiée et originale dans la zone ; ~0 = la retouche n'a plus rien changé)
+Taille de l'empreinte : G   1845 o, C1  1845 o, C3= 5535 o, C3x 5535 o

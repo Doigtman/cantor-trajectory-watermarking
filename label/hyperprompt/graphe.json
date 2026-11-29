@@ -1,0 +1,64 @@
+{
+  "_lisez_moi": "Graphe hyperprompt du projet, version 0. Sommets, arêtes et poset sont du texte. Le poset qui mesure le degré de définition est lui-même un sommet du graphe (sommet 'poset.def'), avec son propre degré de définition : autoréférence minimale. Toute évolution de l'appli (nouvelle version de schéma, nouveau module) commence par un sommet ici. À trier avant publication : ce fichier ne contient pas la note hyperprompt privée.",
+  "poset": {
+    "id": "poset.def",
+    "elements": ["pressenti", "nommé", "défini", "implémenté", "mesuré-confirmé", "mesuré-réfuté", "ouvert-conflit"],
+    "ordre": [
+      ["pressenti", "nommé"], ["nommé", "défini"], ["défini", "implémenté"],
+      ["implémenté", "mesuré-confirmé"], ["implémenté", "mesuré-réfuté"], ["nommé", "ouvert-conflit"]
+    ],
+    "bottom": "pressenti",
+    "note": "Ordre partiel, pas total : 'mesuré-confirmé' et 'mesuré-réfuté' sont incomparables ; 'ouvert-conflit' marque deux définitions concurrentes d'un même mot. Jauges futures attendues (attracteur) : dimension fractale du graphe, profondeur d'autoréférence."
+  },
+  "sommets": [
+    {"id": "poset.def", "type": "méta", "def": "nommé", "texte": "Le poset du degré de définition, lui-même en cours de définition. Il peut contenir des copies de lui-même (à venir)."},
+    {"id": "notation.crochets", "type": "méta", "def": "nommé", "texte": "[…] = délimiteur typé (le type existe, sans précision) ; '…)' = fermer toutes les parenthèses ouvertes."},
+    {"id": "terme.partition-monochrome", "type": "vocabulaire", "def": "ouvert-conflit", "texte": "Cadre v1.0 : l'ouvert RETIRÉ (les trous). Message du 29/11/2026 : le complémentaire fermé (les morceaux CONSERVÉS). Le code suit v1.0 : base b = nombre de morceaux conservés."},
+    {"id": "terme.niveau", "type": "vocabulaire", "def": "ouvert-conflit", "texte": "Trois sens : profondeur de la fractale tronquée (niveau 1..4) ; niveaux de vérification de l'article v1.0 (1 public, 2 dérivé, 3 complet) ; niveaux méta de l'hyperprompt."},
+    {"id": "terme.trou", "type": "vocabulaire", "def": "défini", "texte": "Composante connexe de U (intervalle ouvert retiré), à chaque niveau, mise à l'échelle. En 2D : bandes en croix."},
+
+    {"id": "mod.adressage", "type": "module", "def": "mesuré-confirmé", "texte": "Adresses de Cantor en base b ; produit F_y × F_x avec partitions distinctes par axe. cantor_label/cantor.py"},
+    {"id": "mod.empreinte", "type": "module", "def": "mesuré-confirmé", "texte": "Détecteur technique : bits « cellule vs sœurs » pour 3 mesures (moyenne, texture, orientation). cantor_label/empreinte.py"},
+    {"id": "mod.registre", "type": "module", "def": "implémenté", "texte": "Codeur : empreinte + SHA-256 + date, signés Ed25519 ; partitions re-dérivées de la clé maîtresse et de la version. app/moteur.py"},
+    {"id": "mod.verif", "type": "module", "def": "mesuré-confirmé", "texte": "Détecteur abstrait : recalage grossier→fin, score de contraste par canal, carte des retouches. cantor_label/verif.py"},
+    {"id": "mod.reconstituteur", "type": "module", "def": "pressenti", "texte": "Reconstituteur abstrait de partition monochrome : retrouver U depuis une fractale tronquée perturbée."},
+    {"id": "mod.tatoueur", "type": "module", "def": "défini", "texte": "Inscrire dans le signal l'identifiant du certificat (≈ 64 bits) ; candidat : fractal_wm.py (trajectoires) pour l'audio."},
+    {"id": "mod.audio", "type": "module", "def": "mesuré-confirmé", "texte": "son-0.1 : spectrogramme log-mel vu comme image, même chaîne que l'image ; décision le long du temps par écart binomial. Remplacements et effacements détectés et situés (≈ 22/23), 1 fausse alarme sur 138. cantor_label/son.py, experience_son.py"},
+    {"id": "question.coupes-insertions", "type": "question", "def": "ouvert-conflit", "texte": "Coupes et insertions audio non détectées (0/23) : le recalage global ne voit qu'un décalage. Piste : recalage par morceaux, un saut de décalage = une coupe (test de continuité de la Partie II)."},
+    {"id": "hyp.ecart-binomial", "type": "hypothèse", "def": "mesuré-confirmé", "texte": "Compter les bits en désaccord par fenêtre de temps (écart binomial) plutôt que des taux : fausses alarmes 8/138 → 1/138, mots remplacés 12/23 → 22/23."},
+    {"id": "mod.appli", "type": "module", "def": "implémenté", "texte": "Appli web : labelliser (capture ou fichier), vérifier, certificat public. app/"},
+
+    {"id": "hyp.bandes-de-garde", "type": "hypothèse", "def": "mesuré-réfuté", "texte": "Les trous protégeraient les cellules des débordements après décalage/compression. Réfuté : plus de trous = moins de robustesse (0,953 → 0,907). Origine : prototypage, pas le cadre."},
+    {"id": "hyp.partition-secrete", "type": "hypothèse", "def": "mesuré-confirmé", "texte": "Une partition secrète empêche un faussaire de viser le découpage. Grille publique : 1/15 détections ; Cantor secret 3 canaux : 15/15."},
+    {"id": "hyp.produits-distincts", "type": "hypothèse", "def": "mesuré-confirmé", "texte": "Lire chaque canal par son propre produit de Cantor (ne pas accumuler au même endroit) : nettement meilleur sans recalage (11 contre 7 sur 15) ; écart presque nul avec recalage. Confirmé sous condition."},
+    {"id": "hyp.recalage-autosimilaire", "type": "hypothèse", "def": "mesuré-confirmé", "texte": "Les niveaux grossiers recalent l'image avant la lecture fine (propriété b utilisée comme outil)."},
+    {"id": "faille.moy-ecart-type-4px", "type": "question", "def": "défini", "texte": "Un faussaire qui recale moyenne et écart-type sur des blocs de 4 px passe encore (3/15). Pistes : niveau 5 pour texture/orientation, structure interne aux cellules."},
+    {"id": "question.seuils", "type": "question", "def": "défini", "texte": "Seuils calibrés sur 60 cas, mêmes images : recalibrer sur un jeu séparé et grand ; mesurer le vrai taux de fausses alarmes."},
+
+    {"id": "eco.abonnements-serveurs", "type": "stratégie", "def": "pressenti", "texte": "Les abonnements financent les serveurs (registre, calcul, données) que l'appli loue elle-même au besoin."},
+    {"id": "eco.auto-evolution", "type": "stratégie", "def": "nommé", "texte": "L'appli évolue par versions de schéma ; chaque certificat garde sa version ; le graphe hyperprompt pilote les évolutions."},
+    {"id": "veille.compression", "type": "stratégie", "def": "pressenti", "texte": "Suivre les codecs (JPEG XL, AVIF, codecs neuronaux) qui commandent une nouvelle version de schéma."},
+    {"id": "eco.partenariats", "type": "stratégie", "def": "pressenti", "texte": "Partenariats avec les acteurs de la compression et de la provenance (C2PA)."},
+    {"id": "garde.verite", "type": "principe", "def": "défini", "texte": "Le registre prouve « ce contenu existait ainsi à telle date, enregistré par tel compte », pas « ce contenu est vrai ». D'où la capture directe par l'appli."}
+  ],
+  "aretes": [
+    {"de": "mod.empreinte", "vers": "mod.adressage", "type": "dépend_de", "def": "implémenté"},
+    {"de": "mod.verif", "vers": "mod.empreinte", "type": "dépend_de", "def": "implémenté"},
+    {"de": "mod.registre", "vers": "mod.empreinte", "type": "dépend_de", "def": "implémenté"},
+    {"de": "mod.appli", "vers": "mod.registre", "type": "dépend_de", "def": "implémenté"},
+    {"de": "mod.appli", "vers": "mod.verif", "type": "dépend_de", "def": "implémenté"},
+    {"de": "mod.tatoueur", "vers": "mod.registre", "type": "« indépendant »_de", "def": "pressenti", "texte": "indépendant par interface (n'a besoin que d'un identifiant), mais destiné à être relié"},
+    {"de": "mod.reconstituteur", "vers": "mod.verif", "type": "« indépendant »_de", "def": "pressenti"},
+    {"de": "mod.audio", "vers": "mod.empreinte", "type": "raffine", "def": "implémenté"},
+    {"de": "hyp.ecart-binomial", "vers": "mod.audio", "type": "justifie", "def": "mesuré-confirmé"},
+    {"de": "question.coupes-insertions", "vers": "mod.audio", "type": "porte_sur", "def": "ouvert-conflit"},
+    {"de": "hyp.bandes-de-garde", "vers": "terme.trou", "type": "porte_sur", "def": "mesuré-réfuté"},
+    {"de": "hyp.produits-distincts", "vers": "mod.empreinte", "type": "justifie", "def": "mesuré-confirmé"},
+    {"de": "hyp.recalage-autosimilaire", "vers": "mod.verif", "type": "justifie", "def": "mesuré-confirmé"},
+    {"de": "faille.moy-ecart-type-4px", "vers": "mod.empreinte", "type": "commande_version", "def": "défini"},
+    {"de": "veille.compression", "vers": "eco.auto-evolution", "type": "commande_version", "def": "pressenti"},
+    {"de": "eco.auto-evolution", "vers": "mod.appli", "type": "pilote", "def": "nommé"},
+    {"de": "garde.verite", "vers": "mod.appli", "type": "contraint", "def": "défini"},
+    {"de": "poset.def", "vers": "poset.def", "type": "mesure", "def": "nommé", "texte": "le poset mesure son propre degré de définition"}
+  ]
+}

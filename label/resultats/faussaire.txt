@@ -1,0 +1,19 @@
+﻿== A. accord moyen (niveaux 1-4) sous attaques dures, selon la largeur des trous ==
+grille publique                 : 0.953
+Cantor secret, trous ~0.005    : 0.948  (3 clés : 0.944, 0.951, 0.948)
+Cantor secret, trous ~0.02     : 0.933  (3 clés : 0.940, 0.920, 0.939)
+Cantor secret, trous ~0.05     : 0.926  (3 clés : 0.923, 0.926, 0.929)
+Cantor secret, trous ~0.1      : 0.907  (3 clés : 0.918, 0.899, 0.905)
+
+== B. faussaire adaptatif (retouche d'une zone de 25% x 25%) ==
+partition secrète U (trous 0.02)  = [(0.141, 0.161), (0.697, 0.715)]
+partition secrète U' (trous 0.005) = [(0.212, 0.219), (0.497, 0.503)]
+stratégie du faussaire             | registre = grille publique |  Cantor secret (trous .02) | Cantor secret (trous .005)
+                                   |    accord N4 / zone / hors |    accord N4 / zone / hors |    accord N4 / zone / hors
+retouche brute                     |         0.96 / 0.50 / 0.02 |         0.98 / 0.36 / 0.01 |         0.96 / 0.39 / 0.01
+corrige sur la grille publique     |         1.00 / 0.02 / 0.00 |         0.98 / 0.26 / 0.01 |         0.98 / 0.23 / 0.00
+corrige sur un Cantor deviné       |         0.97 / 0.40 / 0.01 |         0.98 / 0.28 / 0.01 |         0.97 / 0.33 / 0.01
+corrige sur blocs de 8 px          |         0.98 / 0.22 / 0.01 |         0.99 / 0.13 / 0.01 |         0.98 / 0.19 / 0.00
+corrige sur blocs de 4 px          |         0.99 / 0.09 / 0.00 |         0.99 / 0.07 / 0.00 |         0.99 / 0.09 / 0.00
+
+(« zone » / « hors zone » = taux de bits fins en désaccord dans les cellules de niveau 2 qui couvrent / ne couvrent pas la retouche ; ~0.5 = détecté, ~0 = invisible)

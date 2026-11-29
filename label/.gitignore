@@ -1,0 +1,8 @@
+# Clés secrètes et registre : NE JAMAIS PUBLIER
+donnees/
+resultats/registre_*/
+*.pem
+.venv/
+# sons de test : regénérables (outils/voix_tts.ps1) ; sonneries Windows et enregistrement perso = ne pas publier
+sons_test/
+__pycache__/

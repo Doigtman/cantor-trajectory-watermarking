@@ -1,0 +1,34 @@
+﻿23 enregistrements : Ring01, Ring02, Ring03, Ring04, Ring05, Ring06, Ring07, Ring08, Ring09, Ring10, en1, en2, en3, en4, fr1, fr2, fr3, fr4, fr5, fr6, fr7, fr8, input_utilisateur
+
+Accord N1/N2/N3/N4 (canal moyenne), moyenne sur les enregistrements :
+  MP3 ~64 kbit/s                   1.00/1.00/1.00/0.99   accord grossier min 0.99
+  MP3 ~16 kbit/s                   1.00/0.97/0.91/0.84   accord grossier min 0.89
+  Opus ~19 kbit/s (note vocale)    1.00/1.00/0.97/0.93   accord grossier min 0.95
+  téléphone (8 kHz)                0.99/0.95/0.91/0.90   accord grossier min 0.85
+  volume -10 dB + souffle 30 dB    1.00/1.00/0.99/0.97   accord grossier min 0.94
+  rognage 0,3 s début et fin       1.00/0.98/0.90/0.82   accord grossier min 0.86
+
+Jamais labellisés (contre le plus proche) : accord grossier max 0.84 (moyenne 0.77), fin max 0.69 (moyenne 0.61) — pire cas Ring01 contre Ring10
+Copies authentiques : accord grossier min 0.85, fin min 0.62
+Retrouvé dans le registre sans identifiant : 136/138
+
+Accord fin minimal des falsifications (doit rester au-dessus du seuil « inconnu ») : 2 s remplacées par un  0.65, 1,5 s coupées 0.58, 1,5 s insérées 0.59, 0,6 s remplacées par u 0.83, 1 s rendue muette 0.80
+
+Seuils par canal (moitié 1 / moitié 2) : total 24.56 | total 26.03
+Fausses alarmes sur les copies authentiques de l'autre moitié : 1/138
+Score « total » des copies authentiques (tous) : max 26.026, 2e 24.565, 95e centile 18.946  (seuil de l'appli = max, arrondi)
+  2 s remplacées par un autre so total médian 103.62 ; au-dessus du max authentique : 18/23
+  1,5 s coupées                  total médian 8.59 ; au-dessus du max authentique : 0/23
+  1,5 s insérées                 total médian 8.93 ; au-dessus du max authentique : 0/23
+  0,6 s remplacées par un passag total médian 89.98 ; au-dessus du max authentique : 22/23
+  1 s rendue muette              total médian 123.37 ; au-dessus du max authentique : 22/23
+
+falsification                                   détectée  puis Opus | bien située
+2 s remplacées par un autre son                  18/23      19/23   |   18 / 19
+1,5 s coupées                                     0/23       0/23   |    0 / 0
+1,5 s insérées                                    0/23       0/23   |    0 / 0
+0,6 s remplacées par un passage du même son      22/23      18/23   |   22 / 18
+1 s rendue muette                                22/23      20/23   |   22 / 20
+(bien située : la zone indiquée par l'appli recoupe la vraie zone, à 0,5 s près ; comptée parmi les détections)
+
+Taille de l'empreinte : 5556 octets ; durée de l'expérience 10.3 min

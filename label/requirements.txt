@@ -1,0 +1,8 @@
+# Dépendances de l'appli en ligne (les expériences demandent en plus scikit-image et matplotlib)
+numpy==2.5.4
+scipy==1.18.1
+pillow==13.0.0
+cryptography==50.0.2
+fastapi==0.115.8
+uvicorn==0.34.0
+python-multipart==0.0.20

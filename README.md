@@ -5,6 +5,8 @@
 
 **Status.** This document is a theoretical framework and a research roadmap. Its validated results are the two audio prototypes described in Part II, Section 8 (v0.1 and v0.2), tested on a synthetic signal. Everything else — the general definitions, the detector architecture, the ecosystem idea, the contextual registry of Section 5.1 — is a design proposal, stated as such throughout.
 
+**Working prototype (29 November 2026).** The folder [`label/`](label/) contains an authenticity-label app for photos and sounds built on this framework: an external signed registry plus a fingerprint read through secret Cantor products, with nothing written into the content. Its measured results and limits are in [`label/README.md`](label/README.md) (French). Session handoff: [`research/PASSATION_2026-11-29.md`](research/PASSATION_2026-11-29.md).
+
 **Licences.** This text is under CC BY-NC 4.0 (see `LICENSE-docs.md`); the code (`fractal_wm.py`) is under PolyForm Noncommercial 1.0.0 (see `LICENSE`). Commercial use of the text or the code requires a separate licence agreement with the author: jumelleat@gmail.com (or via GitHub: https://github.com/Doigtman).
 
 **Scope of the licences.** They cover this text and this code as written works. The ideas themselves are published here, with a date, so that they can be cited; if you build on them, please cite this paper (Part II, Section 10).

@@ -1,0 +1,21 @@
+# Configuration Fly.io. Remplacer « cantor-label-pilote » par un nom libre si celui-ci est pris.
+app = "cantor-label-pilote"
+primary_region = "cdg"          # Paris
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"   # la machine s'éteint quand personne ne s'en sert (économie)
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1
+
+[mounts]
+  source = "cantor_donnees"
+  destination = "/data"

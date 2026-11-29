@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantor Label</title>
+<style>
+:root{--bg:#fcfcfb;--card:#ffffff;--ink:#0b0b0b;--ink2:#52514e;--line:#e4e3df;--accent:#2a78d6;
+--ok:#0ca30c;--warn:#eb6834;--bad:#e34948;--soft:#f3f2ef}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--card:#232322;--ink:#f0efec;--ink2:#c3c2b7;--line:#383835;
+--accent:#3987e5;--soft:#2b2b29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 20px}
+nav{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+label.drop{display:block;border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;cursor:pointer;color:var(--ink2)}
+label.drop:hover{border-color:var(--accent)}
+input[type=file]{display:none}
+input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;margin-top:10px}
+.go{margin-top:12px;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font:inherit;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.apercu img{display:block;max-width:100%;max-height:260px;border-radius:8px;margin-top:10px}
+.apercu audio{display:block;width:100%;margin-top:10px}
+.apercu p{margin:6px 0 0;font-size:13px}
+.choix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:560px){.choix{grid-template-columns:1fr}}
+button.drop{font:inherit;background:none;width:100%}
+button.drop.enreg{border-color:var(--bad);color:var(--bad);border-style:solid}
+.choix .drop{padding:20px 10px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:6px 12px;border-radius:999px;margin-bottom:10px}
+.b-ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.b-warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.b-bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0}
+dt{color:var(--ink2)}dd{margin:0;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.carte{width:100%;border-radius:8px;margin-top:10px}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:3px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.row{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.muted{color:var(--ink2);font-size:13px}
+.node{border-left:3px solid var(--line);padding:4px 10px;margin:6px 0}
+.node b{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.tag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-left:6px}
+.err{color:var(--bad)}
+.demo{font-size:13px;color:var(--ink2);background:var(--soft);border-radius:8px;padding:8px 12px;margin:-8px 0 18px}
+input[type=password]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Cantor Label</h1>
+<p class="sub">Labelliser une photo ou un son au moment où on l'enregistre, puis vérifier n'importe quelle copie, même compressée, recadrée ou convertie. Le registre ne garde pas le fichier, seulement une empreinte de quelques Ko, signée et datée.</p>
+<p class="demo">Version pilote, en test entre amis : les certificats n'ont aucune valeur juridique et le registre peut être remis à zéro. N'envoyez pas de photos que vous ne voulez pas confier à un serveur de test (elles ne sont pas conservées, mais elles y transitent).</p>
+<div class="card" id="porte" style="display:none">
+  <p style="margin:0 0 6px">Cette version pilote est réservée aux testeurs. Entrez le code d'accès qu'on vous a donné.</p>
+  <input id="code" type="password" placeholder="Code d'accès" autocomplete="off">
+  <button class="go" id="go-code">Entrer</button>
+  <p class="err" id="code-err"></p>
+</div>
+<div id="appli">
+<nav>
+  <button data-t="lab" class="on">Labelliser</button>
+  <button data-t="ver">Vérifier</button>
+  <button data-t="hp">Feuille de route</button>
+</nav>
+
+<section id="lab" class="on">
+  <div class="card">
+    <div class="choix">
+      <label class="drop" for="f-lab-photo">📷 Prendre une photo</label>
+      <button class="drop" id="rec" type="button">🎙 Enregistrer un son</button>
+      <label class="drop" for="f-lab">📁 Choisir une image ou un son</label>
+    </div>
+    <input id="f-lab-photo" type="file" accept="image/*" capture="environment">
+    <input id="f-lab" type="file" accept="image/*,audio/*,.wav,.mp3,.m4a,.aac,.ogg,.opus,.webm,.flac">
+    <div id="p-lab" class="apercu"></div>
+    <input id="t-lab" type="text" placeholder="Titre (facultatif)">
+    <button class="go" id="go-lab" disabled>Labelliser</button>
+  </div>
+  <div id="r-lab"></div>
+</section>
+
+<section id="ver">
+  <div class="card">
+    <label class="drop" for="f-ver">Choisir l'image ou le son à vérifier</label>
+    <input id="f-ver" type="file" accept="image/*,audio/*,.wav,.mp3,.m4a,.aac,.ogg,.opus,.webm,.flac">
+    <div id="p-ver" class="apercu"></div>
+    <input id="i-ver" type="text" placeholder="Identifiant du certificat (facultatif : sinon recherche dans le registre)">
+    <button class="go" id="go-ver" disabled>Vérifier</button>
+  </div>
+  <div id="r-ver"></div>
+</section>
+
+<section id="hp">
+  <div class="card">
+    <p class="muted" id="etat"></p>
+    <p class="muted">Graphe du projet : chaque élément porte son degré de définition (un ordre partiel, lui-même élément du graphe). Les évolutions de l'appli partent d'ici.</p>
+    <div id="graphe"></div>
+  </div>
+</section>
+</div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+// ---- code d'accès (pilote) ----
+let CODE = "";
+try { CODE = localStorage.getItem("cantor_code") || ""; } catch(e) {}
+const api = (url, opt = {}) => fetch(url, {...opt, headers: {...(opt.headers||{}), "X-Code-Acces": CODE}});
+function porte(ouverte){ $("#porte").style.display = ouverte ? "none" : "block"; $("#appli").style.display = ouverte ? "block" : "none"; }
+async function essayerCode(){
+  const r = await api("/api/etat");
+  if (r.ok) { porte(true); return true; }
+  porte(false); return false;
+}
+$("#go-code").onclick = async () => {
+  CODE = $("#code").value.trim();
+  if (await essayerCode()) { try { localStorage.setItem("cantor_code", CODE); } catch(e) {} $("#code-err").textContent = ""; }
+  else $("#code-err").textContent = "Code incorrect.";
+};
+$("#code").onkeydown = e => { if (e.key === "Enter") $("#go-code").click(); };
+fetch("/api/acces").then(r => r.json()).then(j => { if (j.code_requis) essayerCode(); }).catch(() => {});
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button,section").forEach(e => e.classList.remove("on"));
+  b.classList.add("on"); $("#" + b.dataset.t).classList.add("on");
+  if (b.dataset.t === "hp") chargerGraphe();
+});
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const choix = {lab: null, ver: null};
+const estSon = f => (f.type || "").startsWith("audio/") || /\.(wav|mp3|m4a|aac|ogg|oga|opus|webm|flac)$/i.test(f.name || "");
+function montrer(k, f, note = ""){
+  choix[k] = f;
+  const url = URL.createObjectURL(f);
+  $("#p-"+k).innerHTML = (estSon(f) ? `<audio controls src="${url}"></audio>` : `<img src="${url}" alt="">`) + note;
+  $("#go-"+k).disabled = false;
+}
+$("#f-lab-photo").onchange = e => e.target.files[0] && montrer("lab", e.target.files[0]);
+$("#f-lab").onchange = e => e.target.files[0] && montrer("lab", e.target.files[0]);
+$("#f-ver").onchange = e => e.target.files[0] && montrer("ver", e.target.files[0]);
+
+// ---- enregistrement au micro ----
+let rec = null, morceaux = [], minuteur = null;
+$("#rec").onclick = async () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  try {
+    const flux = await navigator.mediaDevices.getUserMedia({audio: true});
+    morceaux = []; rec = new MediaRecorder(flux);
+    rec.ondataavailable = e => e.data.size && morceaux.push(e.data);
+    rec.onstop = () => {
+      flux.getTracks().forEach(t => t.stop()); clearInterval(minuteur);
+      $("#rec").classList.remove("enreg"); $("#rec").textContent = "🎙 Enregistrer un son";
+      const type = rec.mimeType || "audio/webm", ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+      const nom = `enregistrement-${new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")}.${ext}`;
+      const f = new File(morceaux, nom, {type});
+      montrer("lab", f, `<p><a href="${URL.createObjectURL(f)}" download="${nom}">Télécharger l'enregistrement</a> : gardez ce fichier, c'est lui (et ses copies) que le label authentifie.</p>`);
+    };
+    rec.start(); const t0 = Date.now();
+    $("#rec").classList.add("enreg");
+    const maj = () => { const s = Math.floor((Date.now() - t0) / 1000); $("#rec").textContent = `⏹ Arrêter (${Math.floor(s/60)}:${String(s%60).padStart(2,"0")})`; };
+    maj(); minuteur = setInterval(maj, 500);
+  } catch(e) { $("#r-lab").innerHTML = `<div class="card err">Micro indisponible : ${esc(e.message)}</div>`; }
+};
+
+// ---- son -> WAV 16 kHz mono (décodé par le navigateur : MP3, M4A, Opus, WebM…) ----
+async function versWav16k(f){
+  const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+  let a; try { a = await ctx.decodeAudioData(await f.arrayBuffer()); } finally { ctx.close && ctx.close(); }
+  const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(a.duration * 16000)), 16000);
+  const src = off.createBufferSource(); src.buffer = a; src.connect(off.destination); src.start();
+  const d = (await off.startRendering()).getChannelData(0);
+  const v = new DataView(new ArrayBuffer(44 + d.length * 2));
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4, 36 + d.length*2, true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,16000,true); v.setUint32(28,32000,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40, d.length*2, true);
+  for (let i = 0; i < d.length; i++) { const s = Math.max(-1, Math.min(1, d[i])); v.setInt16(44 + i*2, s < 0 ? s*0x8000 : s*0x7fff, true); }
+  return new Blob([v.buffer], {type: "audio/wav"});
+}
+async function formulaire(k, extra){
+  const f = choix[k], fd = new FormData();
+  fd.append("fichier", f);
+  for (const [c, v] of Object.entries(extra)) fd.append(c, v);
+  if (estSon(f)) {
+    try { fd.append("pcm", await versWav16k(f), "pcm.wav"); }
+    catch(e) { if (!/\.wav$/i.test(f.name)) throw new Error("Ce son n'a pas pu être décodé par le navigateur (" + e.message + ")."); }
+  }
+  return fd;
+}
+
+async function envoyer(url, fdP, out, btn){
+  btn.disabled = true; const t = btn.textContent; btn.textContent = "Calcul…";
+  try{
+    const fd = await fdP();
+    const r = await api(url, {method:"POST", body:fd});
+    const j = await r.json();
+    if(r.status === 401){ porte(false); }
+    if(!r.ok) throw new Error(j.detail || r.statusText);
+    return j;
+  }catch(e){ out.innerHTML = `<div class="card err">${esc(e.message)}</div>`; return null; }
+  finally{ btn.disabled = false; btn.textContent = t; }
+}
+
+$("#go-lab").onclick = async () => {
+  const j = await envoyer("/api/labelliser", () => formulaire("lab", {titre: $("#t-lab").value}), $("#r-lab"), $("#go-lab")); if(!j) return;
+  const blob = new Blob([JSON.stringify(j, null, 1)], {type:"application/json"});
+  const son = j.media === "son";
+  $("#r-lab").innerHTML = `<div class="card"><span class="badge b-ok">✓ Labellisé${son ? "" : "e"}</span>
+    <dl><dt>Certificat</dt><dd>${esc(j.id)}</dd><dt>Date (UTC)</dt><dd>${esc(j.horodatage)}</dd>
+    <dt>Type</dt><dd>${son ? `son, ${j.duree_s} s` : "image"}</dd>
+    <dt>Schéma</dt><dd>${esc(j.version)}</dd><dt>SHA-256</dt><dd>${esc(j.sha256)}</dd>
+    <dt>Empreinte</dt><dd>${j.taille_empreinte_octets} octets (${son ? "le son" : "l'image"} n'est pas conservé${son ? "" : "e"})</dd>
+    <dt>Signature</dt><dd>${esc(j.signature.slice(0,32))}…</dd></dl>
+    <p><a href="${URL.createObjectURL(blob)}" download="certificat-${esc(j.id)}.json">Télécharger le certificat</a></p></div>`;
+};
+
+$("#go-ver").onclick = async () => {
+  const j = await envoyer("/api/verifier", () => formulaire("ver", {id: $("#i-ver").value}), $("#r-ver"), $("#go-ver")); if(!j) return;
+  const B = {identique:["b-ok","✓ Identique"], authentique:["b-ok","✓ Authentique"],
+             retouche:["b-warn","⚠ Retouche détectée"], inconnu:["b-bad","✕ Non reconnue"]}[j.verdict];
+  let h = `<div class="card"><span class="badge ${B[0]}">${B[1]}</span><p>${esc(j.message)}</p>`;
+  if(j.certificat){
+    const c = j.certificat;
+    h += `<dl><dt>Certificat</dt><dd>${esc(c.id)}${c.titre ? " — " + esc(c.titre) : ""}</dd>
+      <dt>Labellisée le</dt><dd>${esc(c.horodatage)}</dd>
+      <dt>Signature</dt><dd>${j.signature_valide ? "valide" : "INVALIDE"}</dd>`;
+    if(j.profondeur_authenticite !== undefined)
+      h += `<dt>Profondeur</dt><dd>${j.profondeur_authenticite} / ${j.profondeur_max}</dd>`;
+    h += `</dl>`;
+  }
+  if(j.scores_canaux){
+    h += `<p class="muted" style="margin-top:14px">Score de retouche locale par mesure (le trait = seuil d'alerte)</p>`;
+    // échelle commune : le seuil le plus bas est au milieu ; seules les mesures qui ont un seuil décident
+    const ref = Math.max(...Object.values(j.seuils));
+    for(const [c, s] of Object.entries(j.scores_canaux)){
+      const seuil = j.seuils[c], w = Math.min(100, s / (ref*2) * 100);
+      const trait = seuil !== undefined ? `<span style="position:absolute;left:${Math.min(100, seuil/(ref*2)*100)}%;top:-2px;bottom:-2px;width:2px;background:var(--ink2)"></span>` : "";
+      h += `<div class="row"><span>${esc(c)}${seuil === undefined ? ' <span class="muted">(info)</span>' : ""}</span><div class="bar" style="position:relative"><i style="width:${w}%;background:${seuil!==undefined && s>seuil?'var(--warn)':'var(--accent)'}"></i>${trait}</div><span>${s.toFixed(2)}</span></div>`;
+    }
+  }
+  if(j.carte){
+    if(j.media === "son") h += `<p class="muted" style="margin-top:14px">Spectrogramme (durée ${j.duree_s} s) : le temps va de gauche à droite, les aigus sont en haut.</p>`;
+    h += `<img class="carte" src="${j.carte}" alt="Carte des zones en désaccord, en orange">`;
+  }
+  h += `</div>`;
+  $("#r-ver").innerHTML = h;
+};
+
+let charge = false;
+async function chargerGraphe(){
+  if(charge) return; charge = true;
+  const [g, e] = await Promise.all([api("/api/hyperprompt").then(r=>r.json()), api("/api/etat").then(r=>r.json())]);
+  $("#etat").textContent = `${e.certificats} certificat(s) dans le registre · schéma courant : ${e.version_courante}`;
+  const ordre = g.poset.elements;
+  const parType = {};
+  g.sommets.forEach(s => (parType[s.type] ??= []).push(s));
+  let h = `<p class="muted">Degrés : ${ordre.map(esc).join(" · ")}</p>`;
+  for(const [t, L] of Object.entries(parType)){
+    h += `<h3 style="font-size:15px;margin:16px 0 4px">${esc(t)}</h3>`;
+    L.forEach(s => h += `<div class="node"><b>${esc(s.id)}</b><span class="tag">${esc(s.def)}</span><div class="muted">${esc(s.texte)}</div></div>`);
+  }
+  $("#graphe").innerHTML = h;
+}
+</script>
+</body>
+</html>

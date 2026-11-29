@@ -1,0 +1,13 @@
+# Rien de secret ni de lourd n'est envoyé à l'hébergeur
+donnees/
+resultats/
+figures/
+.venv/
+.claude/
+tests/
+sons_test/
+outils/
+**/__pycache__/
+*.pem
+*.bin
+*.sqlite
