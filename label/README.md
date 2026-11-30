@@ -175,7 +175,8 @@ Quand un montage est détecté, l'appli dit *où* : la zone indiquée recoupe la
 
 **Lecture :**
 - Les remplacements et effacements, même courts et dans la même voix, sont vus et situés dans le temps.
-- **Les coupes et insertions ne sont pas vues.** Elles décalent tout ce qui suit, et le recalage actuel
+- **Les coupes et insertions ne sont pas vues par ce détecteur** (elles le sont depuis le test de
+  continuité, section suivante). Elles décalent tout ce qui suit, et le recalage actuel
   ne cherche qu'un seul décalage pour tout l'enregistrement. Prochaine étape : un recalage *par morceaux*.
   Un saut du décalage d'un morceau au suivant signalerait la coupe et dirait où elle est. C'est le
   « test de continuité » de la Partie II, transposé au registre.
@@ -185,6 +186,37 @@ Quand un montage est détecté, l'appli dit *où* : la zone indiquée recoupe la
 - Le seuil « son jamais labellisé » a une marge nulle sur ce jeu : un son inconnu atteint 0,84 d'accord
   grossier, une copie téléphonique authentique 0,85. Les deux sons qui se ressemblent le plus sont deux
   sonneries de Windows. Il faudra un critère plus fin.
+
+## Coupes et insertions dans le son — test de continuité
+
+`python experience_coupes.py` (≈ 20 min ; `bilan` relit les données sans recalculer)
+
+Le son est ramené à 512 colonnes quelle que soit sa durée : une coupe crée un **saut**, mais aussi un
+**étirement** de tout le reste. `cantor_label/continuite.py` compare deux explications de la copie : un
+alignement unique, ou deux morceaux de même étirement séparés par un saut. Un saut vers l'avant est une
+insertion, vers l'arrière une coupe. L'empreinte ne change pas : **les certificats existants restent valables**.
+
+22 sons × 3 clés, montage placé entre 30 % et 70 % du son, validation croisée sur deux moitiés des sons,
+en supposant le bon certificat connu (avant : 0 sur 22 coupes et 0 sur 22 insertions, mesuré avec une clé,
+sur des montages de 1,5 s placés au milieu) :
+
+| montage | détecté | puis note vocale Opus |
+|---|---|---|
+| 1,5 s coupée | **65 / 66** | 65 / 66 |
+| 0,5 s coupée | **63 / 66** | 63 / 66 |
+| 1,5 s insérée | **66 / 66** | 66 / 66 |
+| 0,5 s insérée | **66 / 66** | 66 / 66 |
+
+Fausses alarmes de ce test : 1 sur 396 copies authentiques, et 3 sur 198 comparaisons avec des sons jamais
+labellisés. L'appli utilise des limites fixes plus prudentes : 0 sur 396 et 0 sur 198, 60 à 63 coupes sur
+66 et 66 insertions sur 66. Elles ont été choisies sur ces mêmes sons : ce n'est pas une mesure indépendante.
+
+**Lecture :** avec les limites de l'appli, les montages manqués sont tous des coupes dans des sonneries.
+Sans identifiant, un montage de 1,5 s fait souvent perdre la première place au bon certificat (46 à 48 cas
+sur 66) : pour un son non reconnu, l'appli essaie donc les 3 plus proches (60 à 63 sur 66 pour ces montages).
+Un seul montage est modélisé. **Le détecteur précédent dépend beaucoup de la clé** : sur un son et 6 clés,
+une copie authentique rognée a déclenché une fausse alarme avec 2 clés. Son taux de 1 sur 138, mesuré avec
+une seule clé, est donc sans doute trop optimiste. Détails : `research/PASSATION_2026-11-30.md`.
 
 ## Limites, énoncées franchement
 
