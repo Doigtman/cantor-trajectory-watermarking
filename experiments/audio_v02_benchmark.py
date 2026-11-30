@@ -42,6 +42,12 @@ def perturb_audio(sig, name, rng):
     raise ValueError(name)
 
 
+def finite_or_none(x):
+    """SNR infini (signal identique, ex. attaque « clean ») -> None, valide en JSON."""
+    x = float(x)
+    return x if np.isfinite(x) else None
+
+
 def score(sig, key):
     _, per, fused = wm.verify(sig, key, n_null=6)
     return {"mean_fused_z": float(np.mean(fused)),
@@ -88,7 +94,7 @@ def run():
         for delta in args.deltas:
             marked, fingerprint = wm.embed(orig, key, delta=delta)
             row = {"seed": seed, "delta": delta, "fingerprint": fingerprint,
-                   "snr_db": float(wm.snr_db(orig, marked)),
+                   "snr_db": finite_or_none(wm.snr_db(orig, marked)),
                    "unmarked_control": score(orig, key),
                    "wrong_key_control": score(marked, wrong),
                    "attacks": {}}
@@ -97,7 +103,7 @@ def run():
                     y = perturb_audio(marked, name, np.random.default_rng(seed + 719))
                     row["attacks"][name] = {
                         "score": score(y, key),
-                        "snr_to_marked_db": float(wm.snr_db(marked, y))}
+                        "snr_to_marked_db": finite_or_none(wm.snr_db(marked, y))}
                 except (FileNotFoundError, subprocess.CalledProcessError) as exc:
                     row["attacks"][name] = {
                         "status": "unavailable", "reason": str(exc)}
