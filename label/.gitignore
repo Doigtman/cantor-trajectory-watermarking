@@ -1,8 +1,8 @@
-# Clés secrètes et registre : NE JAMAIS PUBLIER
+# Clés de signature et registre de l'installation (sécurité : les publier permettrait de fabriquer de faux certificats)
 donnees/
 resultats/registre_*/
 *.pem
 .venv/
-# sons de test : regénérables (outils/voix_tts.ps1) ; sonneries Windows et enregistrement perso = ne pas publier
+# sons de test : regénérables (outils/voix_tts.ps1) ; les sonneries Windows appartiennent à Microsoft (non redistribuables)
 sons_test/
 __pycache__/

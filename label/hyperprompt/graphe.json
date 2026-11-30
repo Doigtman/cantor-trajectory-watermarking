@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Graphe hyperprompt du projet, version 0. Sommets, arêtes et poset sont du texte. Le poset qui mesure le degré de définition est lui-même un sommet du graphe (sommet 'poset.def'), avec son propre degré de définition : autoréférence minimale. Toute évolution de l'appli (nouvelle version de schéma, nouveau module) commence par un sommet ici. À trier avant publication : ce fichier ne contient pas la note hyperprompt privée.",
+  "_lisez_moi": "Graphe hyperprompt du projet, version 0. Sommets, arêtes et poset sont du texte. Le poset qui mesure le degré de définition est lui-même un sommet du graphe (sommet 'poset.def'), avec son propre degré de définition : autoréférence minimale. Toute évolution de l'appli (nouvelle version de schéma, nouveau module) commence par un sommet ici.",
   "poset": {
     "id": "poset.def",
     "elements": ["pressenti", "nommé", "défini", "implémenté", "mesuré-confirmé", "mesuré-réfuté", "ouvert-conflit"],

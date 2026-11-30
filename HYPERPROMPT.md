@@ -4,7 +4,7 @@
 **Origine :** note de recherche du 21 octobre 2026, intégrée au dépôt e-Soleau du 23 octobre 2026.  
 **Statut :** programme de recherche ; plusieurs propriétés visées restent à formaliser ou démontrer.
 
-> Cette page est une présentation publique adaptée de la note historique, et non sa transcription intégrale. La mention « privée » dans l'enveloppe d'origine décrivait l'intention de publication à cette date, désormais modifiée par l'auteur.
+> Cette page est une présentation publique adaptée de la note historique, et non sa transcription intégrale.
 
 ## 1. Définition
 
