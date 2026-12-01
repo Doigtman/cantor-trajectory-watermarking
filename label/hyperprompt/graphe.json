@@ -146,7 +146,30 @@
      "hypotheses": ["Des sauts surtout courts et parfois longs repèrent des incohérences locales et lointaines (non mesuré)."],
      "sources": ["outils/relecture.py", "research/REGLES_DE_TRAVAIL.md", "research/relectures/journal.md"],
      "risques": ["Les sommets isolés ne sont jamais atteints.", "Croire que tout est cohérent parce qu'une relecture n'a rien trouvé.", "Parler de propriété fractale avec si peu de données."],
-     "prochain_essai": "Faire la première relecture, puis compter les sommets que les sauts ne peuvent pas atteindre."}
+     "prochain_essai": "Faire la première relecture, puis compter les sommets que les sauts ne peuvent pas atteindre."},
+
+    {"id": "br.vote-cles",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Son : H = H_cléA ⊕ H_cléB ⊕ H_cléC. Chaque facteur est le détecteur par fenêtres avec sa propre clé ; alerte si au moins 2 sur 3 alertent.",
+     "parents": ["br.cle-son"],
+     "voisines": ["mod.audio"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Fixer l'interface : (spectrogramme, empreinte d'une clé, schéma) → alerte ou non. Les trois clés sont interchangeables.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Mesurer un vote (au moins 1, 2 ou 3 clés) sans changer le seuil : fausses alertes ET détections.", "dep": ["p0"]},
+        {"id": "p2", "parent": "p1", "prompt": "Tester la dépendance entre les trois clés, sons en commun compris.", "dep": ["p0", "p1"]},
+        {"id": "p3", "parent": "p1", "prompt": "Si l'idée est retenue : coût de trois empreintes, nouvelle version de schéma et compatibilité des anciens certificats, sans le contexte de p2.", "dep": ["p0", "p1"]}
+     ]},
+     "hypotheses": ["Le vote « au moins 2 sur 3 » réduit les fausses alertes sans perdre de détections : observé sur ces données.", "Les trois clés sont indépendantes entre elles : non, les mêmes sons sont difficiles pour plusieurs clés."],
+     "sources": ["label/experience_vote_cles.py", "label/resultats/vote_cles.txt", "label/experience_cles_son.py"],
+     "risques": ["Mêmes sons que pour les réglages ; 3 falsifications au plus par son ; moyenne sur des groupes de clés qui se recoupent.", "Trois empreintes par certificat : environ 3 × 5,5 Ko, trois fois le calcul, nouvelle version de schéma.", "Un faussaire qui connaît le vote peut viser les deux clés les plus faibles."],
+     "prochain_essai": "Refaire la mesure avec des sons indépendants (vraies voix) et d'autres types de falsification ; comparer au seuil plus haut du cycle 2 à coût égal.",
+     "somme_directe": {"facteurs": ["cle.son.a", "cle.son.b", "cle.son.c"], "interface": "chaque facteur lit la même copie avec sa propre empreinte de certificat (partitions dérivées de sa clé) et renvoie une alerte oui/non ; recombinaison : vote au moins 2 sur 3"},
+     "resultats": ["2026-12-02, experience_vote_cles.py (1140 groupes de 3 clés parmi 20, moyennes) : fausses alertes 0,95 % avec une clé, 0,12 % avec au moins 2 clés sur 3, 0 % avec 3 sur 3 ; détections 83,6 %, 86,9 % et 68,8 %.", "« Au moins 1 clé sur 3 » : 2,72 % de fausses alertes, donc pire qu'une seule clé (0,95 %).", "Limites : détecteur par fenêtres seulement (pas le test de continuité), bon certificat connu, mêmes 22 sons ; les seuils « ≥2/3 » et « 3/3 » ont été comparés sur les mêmes données."]},
+    {"id": "cle.son.a", "type": "module", "def": "pressenti", "texte": "Détecteur par fenêtres du son, lu avec la clé A. Les trois facteurs cle.son.a, b et c sont interchangeables."},
+    {"id": "cle.son.b", "type": "module", "def": "pressenti", "texte": "Détecteur par fenêtres du son, lu avec la clé B."},
+    {"id": "cle.son.c", "type": "module", "def": "pressenti", "texte": "Détecteur par fenêtres du son, lu avec la clé C."},
+    {"id": "dep.trois-cles", "type": "dépendance", "def": "pressenti", "texte": "Les alertes des trois clés tombent-elles sur les mêmes sons ? Dépendance étudiée à trois, dans le vote, et non deux à deux.", "facteurs": ["cle.son.a", "cle.son.b", "cle.son.c"], "statut": "dépendance observée", "test": "2026-12-02, experience_vote_cles.py : fréquence des votes « au moins 2 sur 3 », 1140 groupes de 3 clés. 0,117 % observé ; 0,051 % attendu si l'on permute des sons entiers pour chaque clé (2000 permutations), p = 0,0105, unilatéral, un seul test.", "limites": "Le test ne distingue pas un lien direct entre les clés d'une cause commune (sons ou copies difficiles). La statistique mélange des accords à deux et à trois : elle ne montre pas une dépendance à trois au-delà des dépendances deux à deux. Mêmes 22 sons, 25 alertes seulement."}
   ],
   "aretes": [
     {"de": "mod.empreinte", "vers": "mod.adressage", "type": "dépend_de", "def": "implémenté"},
@@ -195,6 +218,15 @@
     {"de": "br.montages-bords", "vers": "question.coupes-insertions", "type": "porte_sur", "def": "pressenti"},
     {"de": "br.montages-bords", "vers": "br.somme-verdict-son", "type": "vue", "def": "pressenti"},
     {"de": "br.lecture", "vers": "terme.partition-monochrome", "type": "enfant_de", "def": "pressenti"},
-    {"de": "br.lecture", "vers": "eco.auto-evolution", "type": "vue", "def": "pressenti"}
+    {"de": "br.lecture", "vers": "eco.auto-evolution", "type": "vue", "def": "pressenti"},
+    {"de": "br.vote-cles", "vers": "br.cle-son", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.vote-cles", "vers": "mod.audio", "type": "porte_sur", "def": "pressenti"},
+    {"de": "br.vote-cles", "vers": "dep.trois-cles", "type": "étudie", "def": "pressenti"},
+    {"de": "cle.son.a", "vers": "mod.audio", "type": "raffine", "def": "pressenti"},
+    {"de": "cle.son.b", "vers": "mod.audio", "type": "raffine", "def": "pressenti"},
+    {"de": "cle.son.c", "vers": "mod.audio", "type": "raffine", "def": "pressenti"},
+    {"de": "dep.trois-cles", "vers": "cle.son.a", "type": "relie", "def": "pressenti"},
+    {"de": "dep.trois-cles", "vers": "cle.son.b", "type": "relie", "def": "pressenti"},
+    {"de": "dep.trois-cles", "vers": "cle.son.c", "type": "relie", "def": "pressenti"}
   ]
 }
