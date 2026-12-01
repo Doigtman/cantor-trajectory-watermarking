@@ -1,0 +1,51 @@
+20 clés, 22 sons ; statistique = moyenne du produit des rangs (par son et copie)
+
+toutes les copies (132 strates)
+   moyenne × texture                +0.060   p = 0.2924
+   moyenne × orientation            -0.008   p = 0.8836
+   texture × orientation            +0.161   p = 0.0055
+   moyenne × texture × orientation  +0.081   p = 0.0325
+
+sans rognage (110 strates)
+   moyenne × texture                +0.004   p = 0.9540
+   moyenne × orientation            -0.052   p = 0.4003
+   texture × orientation            +0.132   p = 0.0325
+   moyenne × texture × orientation  +0.088   p = 0.0460
+
+MP3 ~64 kbit/s (22 strates)
+   moyenne × texture                +0.009   p = 0.9435
+   moyenne × orientation            -0.102   p = 0.3338
+   texture × orientation            +0.044   p = 0.6627
+   moyenne × texture × orientation  +0.165   p = 0.0505
+
+MP3 ~16 kbit/s (22 strates)
+   moyenne × texture                +0.077   p = 0.2244
+   moyenne × orientation            -0.034   p = 0.5767
+   texture × orientation            +0.174   p = 0.0265
+   moyenne × texture × orientation  -0.084   p = 0.0995
+
+Opus ~19 kbit/s (note vocale) (22 strates)
+   moyenne × texture                -0.072   p = 0.3423
+   moyenne × orientation            -0.020   p = 0.7846
+   texture × orientation            +0.126   p = 0.0680
+   moyenne × texture × orientation  +0.078   p = 0.1619
+
+téléphone (8 kHz) (22 strates)
+   moyenne × texture                +0.006   p = 0.9545
+   moyenne × orientation            -0.006   p = 0.9510
+   texture × orientation            +0.279   p = 0.0010
+   moyenne × texture × orientation  +0.151   p = 0.0470
+
+volume -10 dB + souffle 30 dB (22 strates)
+   moyenne × texture                +0.001   p = 0.9950
+   moyenne × orientation            -0.097   p = 0.3503
+   texture × orientation            +0.035   p = 0.7151
+   moyenne × texture × orientation  +0.129   p = 0.1214
+
+rognage 0,3 s début et fin (22 strates)
+   moyenne × texture                +0.341   p = 0.0005
+   moyenne × orientation            +0.213   p = 0.0005
+   texture × orientation            +0.309   p = 0.0005
+   moyenne × texture × orientation  +0.046   p = 0.3783
+
+32 tests, sans correction : environ 2 p ≤ 0,05 attendus par hasard. Avec la correction de Bonferroni, seuil de 0.0016.

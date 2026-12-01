@@ -125,6 +125,11 @@ def verifier(g):
                 err.append(f"{sid} : statut inconnu « {s.get('statut')} »")
             elif s["statut"] in STATUTS[2:] and not (s.get("test") and s.get("limites")):
                 err.append(f"{sid} : statut « {s['statut']} » sans test ou sans limites")
+            for sg in s.get("sous_groupes", []):     # statut propre à chaque sous-groupe étudié
+                if not set(sg.get("facteurs", [])) <= set(f) or len(sg.get("facteurs", [])) < 2:
+                    err.append(f"{sid} : sous-groupe {sg.get('facteurs')} hors des facteurs du sommet")
+                if sg.get("statut") not in STATUTS or (sg["statut"] in STATUTS[2:] and not sg.get("test")):
+                    err.append(f"{sid} : sous-groupe {sg.get('facteurs')} : statut inconnu ou sans test")
     isoles = sorted(i for i in ids if not adj[i])
     if isoles:
         avis.append(f"sommets isolés (jamais atteints par un saut) : {', '.join(isoles)}")
