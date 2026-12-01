@@ -1,0 +1,15 @@
+{
+ "prompts_depuis_relecture": 1,
+ "seuil": 5,
+ "graine_seuil": 2949413192630275053,
+ "numero": 0,
+ "constat_attendu": false,
+ "branche_courante": null,
+ "parcours": null,
+ "prompts": [
+  {
+   "date": "2026-12-02T00:18:40",
+   "quoi": "Message de l'auteur : reprise du projet, règles de travail"
+  }
+ ]
+}
