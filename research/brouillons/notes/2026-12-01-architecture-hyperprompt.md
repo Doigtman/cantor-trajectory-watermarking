@@ -1,6 +1,6 @@
 # Architecture hyperprompt : graphes, copies et références
 
-**Date :** 1er décembre 2026. **Origine :** D1, décrite dans `research/ROADMAP.md`, « Demandes à suivre ». **Thèmes :** hyperprompt, graph-friendly. **Statut :** idées de l'auteur reformulées, incomplètes et non vérifiées.
+**Date :** 1er décembre 2026. **Origine :** message de l'auteur du même jour (D1, décrite dans `research/ROADMAP.md`, « Demandes à suivre »). **Thèmes :** hyperprompt, graph-friendly. **Statut :** idées de l'auteur reformulées, incomplètes et non vérifiées.
 
 - Donner un label au graphe dans lequel on se situe.
 - Un objet est au minimum un graphe avec un sommet de référence.

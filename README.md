@@ -1,13 +1,13 @@
 # A General Framework for Cantor-Trajectory Signal Watermarking, and Audio as a First Instance
 
 **Author:** Jean Camille d'Ornano ("Doigtman")
-**Version:** v1.1 (November 2026) — general framework document · [Version française](README_fr.md)
+**Version:** v1.1 (November 2026) — general framework document
 
 **Status.** This document is a theoretical framework and a research roadmap. Its validated results are the two audio prototypes described in Part II, Section 8 (v0.1 and v0.2), tested on a synthetic signal. Everything else — the general definitions, the detector architecture, the ecosystem idea, the contextual registry of Section 5.1 — is a design proposal, stated as such throughout.
 
 **Working prototype (29 November 2026).** The folder [`label/`](label/) contains an authenticity-label app for photos and sounds built on this framework: an external signed registry plus a fingerprint read through secret Cantor products, with nothing written into the content. Its measured results and limits are in [`label/README.md`](label/README.md) (French). Session handoff: [`research/PASSATION_2026-11-29.md`](research/PASSATION_2026-11-29.md).
 
-**Licences.** This text is under CC BY-NC 4.0 (see `LICENSE-docs.md`); the code (`fractal_wm.py`) is under PolyForm Noncommercial 1.0.0 (see `LICENSE`). Commercial use of the text or the code requires a separate licence agreement with the author: jumelleat@gmail.com (or via GitHub: https://github.com/Doigtman).
+**Licences.** This text is under CC BY-NC 4.0 (see [`LICENSE-docs.md`](LICENSE-docs.md)); the code (`fractal_wm.py`) is under PolyForm Noncommercial 1.0.0 (see [`LICENSE`](LICENSE)). Commercial use of the text or the code requires a separate licence agreement with the author: jumelleat@gmail.com (or via GitHub: https://github.com/Doigtman).
 
 **Scope of the licences.** They cover this text and this code as written works. The ideas themselves are published here, with a date, so that they can be cited; if you build on them, please cite this paper (Part II, Section 10).
 
@@ -23,7 +23,9 @@ This document has two parts.
 
 **Part II** is the original concept paper (previously circulated as draft v0.3), developing one explicit, minimal instance of this framework for audio: a single continuous one-parameter family of symmetric Cantor sets, three concrete embedding axes, and a working prototype with measured results — including the method's own current weaknesses. It is kept as the first worked example, not rewritten to match Part I's generality: a general framework is only worth publishing alongside a concrete case that has actually been built and tested, and that is what Part II provides. Version 1.1 adds the results of prototype v0.2, which cumulates three processes with three independent fractals each.
 
-**Related public research note:** [Hyperprompt: tree-structured formalization (French)](HYPERPROMPT.md). This is a public overview adapted from the October 2026 research note.\n\n**A series, not a single paper.** This document is the first node of an extensible, tree-structured series of articles built around a notion the author calls the *hyperprompt*: a prompt that keeps track of the tree of prompts, results and further hyperprompts it comes from, and that also takes into account more strategic parameters (the direct-sum decomposition of Section 3, the symmetries of Section 6, and, at a more meta level, a graph-based language that refines itself). Later nodes will be added as branches; the watermarking framework below is one branch, written so that it can be read, cited and extended independently of the others.
+**Related public research note:** [Hyperprompt: tree-structured formalization (French)](HYPERPROMPT.md). This is a public overview adapted from the October 2026 research note.
+
+**A series, not a single paper.** This document is the first node of an extensible, tree-structured series of articles built around a notion the author calls the *hyperprompt*: a prompt that keeps track of the tree of prompts, results and further hyperprompts it comes from, and that also takes into account more strategic parameters (the direct-sum decomposition of Section 3, the symmetries of Section 6, and, at a more meta level, a graph-based language that refines itself). Later nodes will be added as branches; the watermarking framework below is one branch, written so that it can be read, cited and extended independently of the others.
 
 **This article is a prompt.** This document is equivalent to a prompt: an agent can be asked to create the best possible prototype that fits the article, given a state of the art. Contributing to that state of the art, and/or having the state-of-the-art information referenced in the hyperprompt, is the boundary between prompt and hyperprompt; but let us keep in mind that it is a prompt, and executing it and referencing it is encouraged. Possibly in other hyperprompt trees; but favouring an already rich tree seems a sensible default (barring an exceptional wish for independence, which is a detail). The tree-structured language used (highly typed by a sort of vagueness indicator, meant to acquire texture…) is the subject of an annex article.
 
