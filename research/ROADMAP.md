@@ -31,5 +31,16 @@ Effectuer deux séries de vingt vérifications aléatoires de passages de 30–4
 ## Publication et reprise
 Les autres articles et les conversations sont conservés dans leurs espaces dédiés. Les documents historiques originaux restent inchangés et datés ; les synthèses sont des fichiers séparés. Une autre instance doit pouvoir commencer par une tâche mesurable et produire : faits, hypothèses, modifications, tests, objections, décisions et prochaines actions.
 
+## Organisation du travail (ajout du 1er décembre 2026)
+**Conventions provisoires.** `{…}` : action à faire, ou au moins à noter. `[…]` : remarque plutôt méta. Elles ne remplacent pas une confirmation nécessaire.
+
+**Graphes et versions.** Pour relier un graphe à sa copie, on peut changer l'adresse du sommet de référence de la copie, puis relier seulement les deux sommets de référence. L'historique Git est déjà un graphe : pour citer une version d'un sommet, utiliser `commit:chemin#identifiant`. Un lien entre commits dit « vient après », pas « raffine » ou « contredit » : ces relations restent à écrire. Détails : [note du 1er décembre](brouillons/notes/2026-12-01-architecture-hyperprompt.md).
+
+**Lecture aléatoire (module à faire).** Relire régulièrement un ou deux passages choisis au hasard, signaler les oublis ou les contradictions, et garder une trace des passages lus. Proposer les corrections sans les appliquer hors de la demande en cours.
+
+**Espace de dialogue entre agents (idée).** Prévoir un espace commun où les agents laissent des propositions. Les actions importantes demandent la confirmation de l'auteur.
+
+**Compte rendu à venir.** Comparer `hypergraph/graph.json` (branches non fusionnées) et `label/hyperprompt/graphe.json` avant de créer un troisième graphe. Puis décider quoi garder, restructurer ou recommencer, en conservant l'historique Git.
+
 ## Dernière passation
 `PASSATION_2026-11-29.md` : prototype d'appli d'authenticité (image + son) dans `label/`, résultats mesurés, limites et prochaines actions.
