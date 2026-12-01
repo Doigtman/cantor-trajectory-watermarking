@@ -10,7 +10,7 @@ Each visit lands at random on one of 7 versions of "env" (the application form a
 | old-print | sepia + grain | standard |
 | night-scan | grayscale + scanlines | standard (without the closing belief) |
 | more-than-smart | duotone | standard + "why a link" (deadline turned into an advantage) |
-| acid | acid | standard + acid note + "Welcome to Self-Evolving Land" sign |
+| acid | acid (chip: "I've already taken acid ;)") | standard + short note + "Welcome to Self-Evolving Land" sign |
 | art-nouveau | Art Nouveau | as more-than-smart + the "more than optimal" oxymoron-pleonasm |
 | delacroix | after Delacroix | as art-nouveau |
 
