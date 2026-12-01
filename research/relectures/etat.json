@@ -1,11 +1,18 @@
 {
- "prompts_depuis_relecture": 5,
- "seuil": 5,
- "graine_seuil": 2949413192630275053,
- "numero": 0,
+ "prompts_depuis_relecture": 0,
+ "seuil": 4,
+ "graine_seuil": 14299291342502674032,
+ "numero": 1,
  "constat_attendu": false,
- "branche_courante": null,
- "parcours": null,
+ "branche_courante": "br.canaux-son",
+ "parcours": {
+  "gardes": [
+   0,
+   3
+  ],
+  "profondeur": 2,
+  "k": 2
+ },
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
