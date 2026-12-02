@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 2,
+ "prompts_depuis_relecture": 3,
  "seuil": 4,
  "graine_seuil": 12737068176621708640,
  "numero": 7,
@@ -145,6 +145,10 @@
   {
    "date": "2026-12-02T17:38:31",
    "quoi": "Scène parallèle : vie privée, rapports moyens par zone"
+  },
+  {
+   "date": "2026-12-02T17:48:04",
+   "quoi": "Scène parallèle : centres perturbés, copies réduites, 4 copies récursives, transformations, état de l'art"
   }
  ]
 }
