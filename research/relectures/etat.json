@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 3,
+ "prompts_depuis_relecture": 4,
  "seuil": 4,
  "graine_seuil": 15712085631411953441,
  "numero": 9,
@@ -178,6 +178,10 @@
   {
    "date": "2026-12-02T18:52:04",
    "quoi": "Abonnements 20 euros, Copilot gratuit, crédits ; textes de lancement ; réglages GitHub"
+  },
+  {
+   "date": "2026-12-02T18:54:06",
+   "quoi": "Accord : publier la version finale des jumelles"
   }
  ]
 }
