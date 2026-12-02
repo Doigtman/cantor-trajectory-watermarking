@@ -113,3 +113,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 9) :** Passage 1 (terme.client) : rien. Passage 2 (moteur.py l. 191-196) : pour un son monte, l'appli essaie les 3 premiers certificats candidats (CANDIDATS_SON = 3). Les mesures sur vraies voix (coupes 230/230) supposent le bon certificat connu ; la recherche sans identifiant n'a ete mesuree que sur les copies authentiques (273/276). Proposition pour br.zone-garantie : mesurer aussi les montages sans identifiant (le bon certificat est-il dans les 3 premiers ?).
 
+## Relecture 10 — 2026-12-02T18:54:28
+
+- Graine : 9155522135882449181 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `3813f3450870:label/hyperprompt/graphe.json`, sha256 15e50703767e ; 51 sommets accessibles sur 57
+- Rythme : 4 prompts depuis la dernière relecture, seuil 4 ; prochain seuil : 5
+- Parcours (nouveau tirage) : base 5, intervalles gardés [1, 3], profondeur 2, 4 cellules gardées ; de la cellule gardée 1 (n° 6) à la 2 (n° 8)
+- Trou franchi : taille 1 → distance voulue 1, distance réelle 1 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `br.zone-garantie` : label/experience_voix_reelles.py (sha256 8434868c5f84), lignes 80–83 (contexte lu 74–89) ; 533 unités, 3 fichier(s) cité(s), profondeur 3, cellule gardée n° 33 sur 125
+- Passage 2 (après le trou, saut) : `br.voix-reelles` : label/experience_voix_reelles.py (sha256 8434868c5f84), lignes 30–31 (contexte lu 24–37) ; 292 unités, 3 fichier(s) cité(s), profondeur 3, cellule gardée n° 31 sur 125
+
+**Constats (relecture 10) :** Passage 2 (experience_voix_reelles.py l. 30) : importe soundfile, absent de label/requirements.txt et de la consigne d'installation de research/JUMELLES.md (qui cite seulement scikit-image et matplotlib) : une jumelle dans le cloud aurait une erreur sur les experiences son. Corrige dans JUMELLES.md (travail en cours). Passage 1 (l. 80) : coupes et insertions placees entre 30 % et 70 % de la duree ; les montages proches des bords ne sont pas mesures (lien avec le rognage et br.montages-bords).
+
