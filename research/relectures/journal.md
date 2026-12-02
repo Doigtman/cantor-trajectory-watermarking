@@ -29,3 +29,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 2) :** Passage 1 : même passage qu'à la relecture 1 (experience_cles_son.py, ligne 139) ; coïncidence possible (environ 1 chance sur 16 avec 16 cellules gardées), mais elle montre que peu de cellules gardées font relire souvent les mêmes lignes. Proposition, non appliquée sans accord de l'auteur : donner la priorité aux cellules jamais lues (ROADMAP, br.lecture). Passage 2 : texte de dep.canaux-son dépassé (« dépendance éventuelle » alors que le statut est « dépendance observée ») ; corrigé, car c'est le travail en cours.
 
+## Relecture 3 — 2026-12-02T13:09:16
+
+- Graine : 2040430197284796129 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `6f74f2fa48aa:label/hyperprompt/graphe.json`, sha256 d7f3fe897d25 ; 38 sommets accessibles sur 46
+- Rythme : 4 prompts depuis la dernière relecture, seuil 4 ; prochain seuil : 4
+- Parcours (nouveau tirage) : base 5, intervalles gardés [0, 3], profondeur 2, 4 cellules gardées ; de la cellule gardée 2 (n° 3) à la 3 (n° 15)
+- Trou franchi : taille 2 → distance voulue 2, distance réelle 2 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `dep.canaux-son` : label/experience_canaux_son.py (sha256 54ce912dc056), lignes 16–17 (contexte lu 10–23) ; 65 unités, 1 fichier(s) cité(s), profondeur 2, cellule gardée n° 15 sur 25
+- Passage 2 (après le trou, saut) : `mod.empreinte` : sommet (dans label/hyperprompt/graphe.json), lignes 5–5 (contexte lu 1–6) ; 133 unités, 1 fichier(s) cité(s), profondeur 3, cellule gardée n° 3 sur 125
+
+**Constats (relecture 3) :** Passage 1 : rien a corriger ; le docstring rappelle que la dependance des canaux peut venir du recalage commun, coherent avec la piste 1 de la passation. Passage 2 : mod.empreinte est au degre mesure-confirme sans dire sur quelles donnees ; proposition (non appliquee) : preciser 'sons de synthese' et renvoyer a br.voix-reelles, ou les copies rognees de vraies voix sont accusees a tort (8 %).
+

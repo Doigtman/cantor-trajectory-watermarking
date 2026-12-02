@@ -1,11 +1,18 @@
 {
- "prompts_depuis_relecture": 1,
+ "prompts_depuis_relecture": 0,
  "seuil": 4,
- "graine_seuil": 15998812363698065363,
- "numero": 2,
+ "graine_seuil": 2040430197284796129,
+ "numero": 3,
  "constat_attendu": false,
- "branche_courante": "dep.canaux-son",
- "parcours": null,
+ "branche_courante": "mod.empreinte",
+ "parcours": {
+  "gardes": [
+   0,
+   3
+  ],
+  "profondeur": 2,
+  "k": 2
+ },
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
@@ -46,6 +53,18 @@
   {
    "date": "2026-12-02T02:25:25",
    "quoi": "Message de l'auteur : créer la pull request"
+  },
+  {
+   "date": "2026-12-02T13:05:19",
+   "quoi": "Question : faut-il confirmer la fusion de la PR 7 dans main ?"
+  },
+  {
+   "date": "2026-12-02T13:07:35",
+   "quoi": "Question : étoiles et vues du dépôt GitHub"
+  },
+  {
+   "date": "2026-12-02T13:09:12",
+   "quoi": "Question : comment passer à la session suivante"
   }
  ]
 }
