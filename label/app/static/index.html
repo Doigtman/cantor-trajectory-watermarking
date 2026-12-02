@@ -55,6 +55,7 @@ input[type=password]{width:100%;padding:9px 11px;border:1px solid var(--line);bo
 <body>
 <main>
 <h1>Cantor Label</h1>
+<p>Prototype de vérification. Un rognage audio peut déclencher une alerte. Conservez le fichier original et son identifiant de certificat.</p>
 <p class="sub">Labelliser une photo ou un son au moment où on l'enregistre, puis vérifier n'importe quelle copie, même compressée, recadrée ou convertie. Le registre ne garde pas le fichier, seulement une empreinte de quelques Ko, signée et datée.</p>
 <p class="demo">Version pilote, en test entre amis : les certificats n'ont aucune valeur juridique et le registre peut être remis à zéro. N'envoyez pas de photos que vous ne voulez pas confier à un serveur de test (elles ne sont pas conservées, mais elles y transitent).</p>
 <div class="card" id="porte" style="display:none">
@@ -221,8 +222,8 @@ $("#go-lab").onclick = async () => {
 
 $("#go-ver").onclick = async () => {
   const j = await envoyer("/api/verifier", () => formulaire("ver", {id: $("#i-ver").value}), $("#r-ver"), $("#go-ver")); if(!j) return;
-  const B = {identique:["b-ok","✓ Identique"], authentique:["b-ok","✓ Authentique"],
-             retouche:["b-warn","⚠ Retouche détectée"], inconnu:["b-bad","✕ Non reconnue"]}[j.verdict];
+  const B = {identique:["b-ok","✓ Identique"], authentique:["b-ok","✓ Aucune retouche détectée"],
+             retouche:["b-warn","⚠ Alerte de retouche"], inconnu:["b-bad","✕ Non reconnue"]}[j.verdict];
   let h = `<div class="card"><span class="badge ${B[0]}">${B[1]}</span><p>${esc(j.message)}</p>`;
   if(j.certificat){
     const c = j.certificat;

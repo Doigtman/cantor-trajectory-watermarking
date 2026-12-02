@@ -328,8 +328,8 @@ def verifier(raw: bytes, cid: str | None = None, pcm: bytes | None = None):
         quoi = ("compression, conversion, volume, léger rognage…" if media == "son"
                 else "compression, redimensionnement, léger recadrage…")
         out.update(verdict="authentique",
-                   message=f"Contenu authentique ; le fichier a été transformé ({quoi}) "
-                           "mais aucune retouche locale n'est détectée." + note)
+                   message=f"Copie compatible avec le certificat. Aucune retouche locale détectée "
+                           f"(transformations possibles : {quoi})." + note)
     return out
 
 

@@ -1,18 +1,11 @@
 {
- "prompts_depuis_relecture": 1,
- "seuil": 4,
- "graine_seuil": 15510012724049340880,
- "numero": 12,
+ "prompts_depuis_relecture": 0,
+ "seuil": 5,
+ "graine_seuil": 14055745173797060016,
+ "numero": 13,
  "constat_attendu": false,
- "branche_courante": "br.sans-confiance",
- "parcours": {
-  "gardes": [
-   0,
-   4
-  ],
-  "profondeur": 2,
-  "k": 2
- },
+ "branche_courante": "eco.partenariats",
+ "parcours": null,
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
@@ -233,6 +226,18 @@
   {
    "date": "2026-12-02T21:22:37",
    "quoi": "Cycle : contrôle du rognage de bord sur les deux WAV courts"
+  },
+  {
+   "date": "2026-12-02T21:29:30",
+   "quoi": "Message de l’auteur : livrer rapidement une appli testable"
+  },
+  {
+   "date": "2026-12-02T21:29:30",
+   "quoi": "Message de l’auteur : relire les critères et les travaux précédents"
+  },
+  {
+   "date": "2026-12-02T21:29:30",
+   "quoi": "Cycle : lancement local, libellés de verdict et test intégré"
   }
  ]
 }

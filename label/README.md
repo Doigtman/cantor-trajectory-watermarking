@@ -19,6 +19,16 @@ python figures.py
 
 ## L'appli (démo)
 
+Sous Windows, décompresser l’archive dans un dossier accessible en écriture. Avec Python 3 installé,
+ouvrir le dossier `label` et double-cliquer sur `Lancer-Cantor-Label.cmd`. Le premier démarrage
+installe les dépendances si nécessaire, puis ouvre [Cantor Label](http://127.0.0.1:8000) dans le navigateur.
+Garder la fenêtre de lancement ouverte durant l’utilisation. Les certificats et les clés locales sont
+créés dans `label/donnees/`. Conserver ce dossier pour retrouver les certificats au prochain lancement.
+
+Pour essayer l’audio, labelliser un WAV original, noter l’identifiant du certificat, puis vérifier
+l’original et une copie dont une seconde a été coupée au milieu. Un rognage en bord peut aussi
+déclencher une alerte. Une alerte appelle une vérification avec l’original.
+
 ```
 python -m uvicorn app.serveur:app --port 8000     # puis ouvrir http://localhost:8000
 python tests/test_appli.py                        # test de bout en bout (images)
@@ -28,8 +38,8 @@ python tests/test_son.py                          # test de bout en bout (son)
 - **Labelliser** : prendre une photo (sur téléphone, l'appareil photo s'ouvre directement), enregistrer un son
   au micro, ou choisir une image ou un son (MP3, M4A, Opus, WAV…, décodés par le navigateur).
   On reçoit un certificat signé et daté. Le fichier n'est pas conservé, seulement une empreinte de 5,5 Ko.
-- **Vérifier** : n'importe quelle copie. Le verdict est « identique », « authentique » (compressée, réduite,
-  légèrement recadrée), « retouche détectée » avec la carte des zones, ou « non reconnue ».
+- **Vérifier** : n'importe quelle copie. Le verdict est « identique », « aucune retouche détectée » (copie compatible avec le certificat),
+  « alerte de retouche » avec la carte des zones, ou « non reconnue ».
   L'identifiant du certificat est facultatif : l'appli retrouve le certificat par les niveaux grossiers.
 - **Feuille de route** : le graphe hyperprompt du projet (`hyperprompt/graphe.json`), affiché dans l'appli.
 - **Conçue pour évoluer** : chaque certificat garde la version du schéma qui l'a produit. Les partitions

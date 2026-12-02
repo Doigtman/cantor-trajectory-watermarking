@@ -25,3 +25,7 @@ Six images et deux pistes audio extraites localement. Un essai avec seuils fixé
 ## Témoin de texture locale
 
 Les moyennes de quadrants centrées localisent 18/18 réflexions de bloc. Le collage localise 6/18 retouches lorsque les moyennes des quatre quadrants sont conservées. Relecture n° 12 consignée. Continuité audio : 8/8 coupes, 8/8 insertions, 0/20 alertes sur les contrôles dont huit rognages. La passation tire br.canaux-son pour la suite.
+
+## Pilote local téléchargeable
+
+Priorité donnée au parcours de l’utilisateur après relecture de la feuille de route et des bilans. Le lanceur Windows ouvre l’appli sur 127.0.0.1. Le moteur conserve ses seuils, ses identifiants de verdict et ses certificats. L’interface décrit les alertes et annonce la limite du rognage audio. Les essais HTTP avec registre temporaire passent pour le WAV original, une coupe centrale d’une seconde, le PNG original et sa copie JPEG. Lanceur Python testé, démarrage du fichier CMD et installation des dépendances sur Windows à vérifier. Aucun média personnel dans la livraison. Relecture n° 13 consignée. La reprise recherche sur `br.canaux-son` reste indiquée dans la passation précédente.
