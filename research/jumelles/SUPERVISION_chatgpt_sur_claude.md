@@ -23,3 +23,14 @@ Script Claude relancé sans modification, depuis un répertoire temporaire, avec
 | Vidéo courte | 108/141 | 107/141 | 0/141 |
 
 Les seuils recalculés sont 6,37 et 6,08, contre 6,37 et 6,01 dans le compte rendu détaillé. La cause exacte de l’écart n’a pas été isolée. Avec persistance, la copie locale et l’éclaircissement ressortent sur 15/15 images dans les deux vidéos aux deux CRF testés (23 et 30). Le flou ressort sur 0/15 partout. La conclusion expérimentale est reproduite, avec un léger écart numérique sur la vidéo courte.
+
+## Reproduction avec les deux corrections
+
+Même script et mêmes entrées. Après quantification de la retouche, le masque géométrique est intersecté avec `(y != frames).reshape(n, H // B, B, W // B, B).any((2, 4))`. Le taux persistant est calculé par `(P if m is None else P[~m]).mean()` dans le texte et le JSON.
+
+| Flou simulé | Occurrences de blocs selon l’ancien masque | Occurrences de blocs réellement modifiés | Images détectées avec persistance, CRF 23 et 30 |
+|---|---:|---:|---:|
+| Vidéo longue | 114 | 238 | 0/15 à chaque CRF |
+| Vidéo courte | 99 | 180 | 0/15 à chaque CRF |
+
+L’ancien critère excluait donc 205 des 418 occurrences de blocs réellement modifiés par le flou. Après correction, la copie locale et l’éclaircissement restent signalés sur 15/15 images dans chacune des quatre combinaisons vidéo–CRF. Les lignes sur les copies intactes sont identiques à celles de la première reproduction. Les deux corrections changent le périmètre des taux, et les conclusions par image tiennent sur ce corpus. La validation sur des prises inédites reste ouverte.

@@ -43,3 +43,5 @@ Prototype mathématique autonome dans `maths/trad/`. Une extension de grille aff
 ## Supervision croisée
 
 Le compte rendu Claude est disponible. La [première supervision](SUPERVISION_chatgpt_sur_claude.md) reproduit l’effet de la persistance vidéo et propose deux corrections de mesure. Suite : comparer une règle figée sur des prises indépendantes ou examiner le volet audio de Claude.
+
+Les deux corrections de mesure ont été appliquées dans une reproduction temporaire du script Claude. Le masque initial excluait 205 des 418 occurrences de blocs réellement modifiés par le flou. La conclusion par image tient sur les deux prises. Voir la section « Reproduction avec les deux corrections » de la supervision.

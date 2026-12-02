@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 1,
+ "prompts_depuis_relecture": 2,
  "seuil": 4,
  "graine_seuil": 6758038807422479857,
  "numero": 14,
@@ -269,6 +269,10 @@
   {
    "date": "2026-12-02T22:54:34",
    "quoi": "Cycle : supervision croisée de l’expérience vidéo H.264 de Claude"
+  },
+  {
+   "date": "2026-12-02T23:41:00",
+   "quoi": "Cycle : appliquer les corrections de mesure à la reproduction vidéo de Claude"
   }
  ]
 }
