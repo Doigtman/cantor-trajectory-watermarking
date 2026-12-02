@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 0,
+ "prompts_depuis_relecture": 1,
  "seuil": 5,
  "graine_seuil": 3308025489187096179,
  "numero": 8,
@@ -153,6 +153,10 @@
   {
    "date": "2026-12-02T18:05:57",
    "quoi": "Récursivité cohérente ; zones similaires liées ; retouches héréditaires"
+  },
+  {
+   "date": "2026-12-02T18:22:38",
+   "quoi": "Relecture 8 expliquée ; continuité dans le temps ; double couche tatouage + pseudo-tatouage"
   }
  ]
 }
