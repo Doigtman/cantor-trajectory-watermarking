@@ -1,0 +1,86 @@
+br.code-fractal-signe, étape p1 (jumelle Claude, 2 décembre 2026).
+
+Note : pour une retouche, « autres blocs en alerte » = blocs non retouchés ; pour le code fractal, ce sont
+les blocs dont la SOURCE est retouchée (propagation, étape p2), pas des fausses alertes au sens strict.
+
+Images : 12 (calibration : brick, camera, coffee, gravel, video_v1_t2, video_v2_t2)
+Codage fractal : 0.3 s par image en moyenne
+
+== fractal (seuil jpeg75) : seuil = max des blocs sur jpeg75 (images de calibration) = 5.13
+  jpeg90                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg75                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg50                   fausses alertes  0.01 % des blocs (1/6 images)
+  decalage1                fausses alertes 27.26 % des blocs (6/6 images)
+  copie-deplacement        autres blocs en alerte  1.11 % des blocs (6/6 images) | retouche :  78.3 % des 92 blocs (6/6 images)
+  copie-deplacement+jpeg75 autres blocs en alerte  1.15 % des blocs (6/6 images) | retouche :  78.3 % des 92 blocs (6/6 images)
+  flou                     autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :   2.5 % des 119 blocs (1/6 images)
+  flou+jpeg75              autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :   2.5 % des 119 blocs (1/6 images)
+  eclaircir                autres blocs en alerte  0.06 % des blocs (3/6 images) | retouche :  48.9 % des 88 blocs (5/6 images)
+  eclaircir+jpeg75         autres blocs en alerte  0.03 % des blocs (2/6 images) | retouche :  48.9 % des 88 blocs (5/6 images)
+  decalage1+recalage       fausses alertes  4.50 % des blocs (6/6 images)
+
+== fractal_abs (seuil jpeg75) : seuil = max des blocs sur jpeg75 (images de calibration) = 5.13
+  jpeg90                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg75                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg50                   fausses alertes  0.01 % des blocs (1/6 images)
+  decalage1                fausses alertes 27.32 % des blocs (6/6 images)
+  copie-deplacement        autres blocs en alerte  1.11 % des blocs (6/6 images) | retouche :  78.3 % des 92 blocs (6/6 images)
+  copie-deplacement+jpeg75 autres blocs en alerte  1.15 % des blocs (6/6 images) | retouche :  78.3 % des 92 blocs (6/6 images)
+  flou                     autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  12.6 % des 119 blocs (3/6 images)
+  flou+jpeg75              autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  12.6 % des 119 blocs (3/6 images)
+  eclaircir                autres blocs en alerte  0.06 % des blocs (3/6 images) | retouche :  48.9 % des 88 blocs (5/6 images)
+  eclaircir+jpeg75         autres blocs en alerte  0.03 % des blocs (2/6 images) | retouche :  48.9 % des 88 blocs (5/6 images)
+  decalage1+recalage       fausses alertes  4.50 % des blocs (6/6 images)
+
+== temoin (seuil jpeg75) : seuil = max des blocs sur jpeg75 (images de calibration) = 1.68
+  jpeg90                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg75                   fausses alertes  0.09 % des blocs (2/6 images)
+  jpeg50                   fausses alertes  3.02 % des blocs (6/6 images)
+  decalage1                fausses alertes 59.33 % des blocs (6/6 images)
+  copie-deplacement        autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  92.4 % des 92 blocs (6/6 images)
+  copie-deplacement+jpeg75 autres blocs en alerte  0.09 % des blocs (2/6 images) | retouche :  92.4 % des 92 blocs (6/6 images)
+  flou                     autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  56.3 % des 119 blocs (5/6 images)
+  flou+jpeg75              autres blocs en alerte  0.09 % des blocs (2/6 images) | retouche :  56.3 % des 119 blocs (5/6 images)
+  eclaircir                autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  94.3 % des 88 blocs (6/6 images)
+  eclaircir+jpeg75         autres blocs en alerte  0.08 % des blocs (2/6 images) | retouche :  95.5 % des 88 blocs (6/6 images)
+  decalage1+recalage       fausses alertes  5.07 % des blocs (6/6 images)
+
+== fractal (seuil jpeg50) : seuil = max des blocs sur jpeg50 (images de calibration) = 6.69
+  jpeg90                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg75                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg50                   fausses alertes  0.00 % des blocs (0/6 images)
+  decalage1                fausses alertes 21.10 % des blocs (6/6 images)
+  copie-deplacement        autres blocs en alerte  0.86 % des blocs (6/6 images) | retouche :  75.0 % des 92 blocs (6/6 images)
+  copie-deplacement+jpeg75 autres blocs en alerte  0.86 % des blocs (6/6 images) | retouche :  73.9 % des 92 blocs (6/6 images)
+  flou                     autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :   0.8 % des 119 blocs (1/6 images)
+  flou+jpeg75              autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :   1.7 % des 119 blocs (1/6 images)
+  eclaircir                autres blocs en alerte  0.03 % des blocs (2/6 images) | retouche :  37.5 % des 88 blocs (4/6 images)
+  eclaircir+jpeg75         autres blocs en alerte  0.03 % des blocs (2/6 images) | retouche :  38.6 % des 88 blocs (4/6 images)
+  decalage1+recalage       fausses alertes  3.84 % des blocs (6/6 images)
+
+== fractal_abs (seuil jpeg50) : seuil = max des blocs sur jpeg50 (images de calibration) = 7.90
+  jpeg90                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg75                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg50                   fausses alertes  0.00 % des blocs (0/6 images)
+  decalage1                fausses alertes 17.05 % des blocs (6/6 images)
+  copie-deplacement        autres blocs en alerte  0.68 % des blocs (6/6 images) | retouche :  70.7 % des 92 blocs (6/6 images)
+  copie-deplacement+jpeg75 autres blocs en alerte  0.71 % des blocs (6/6 images) | retouche :  70.7 % des 92 blocs (6/6 images)
+  flou                     autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :   3.4 % des 119 blocs (2/6 images)
+  flou+jpeg75              autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :   3.4 % des 119 blocs (2/6 images)
+  eclaircir                autres blocs en alerte  0.03 % des blocs (2/6 images) | retouche :  25.0 % des 88 blocs (4/6 images)
+  eclaircir+jpeg75         autres blocs en alerte  0.03 % des blocs (2/6 images) | retouche :  23.9 % des 88 blocs (4/6 images)
+  decalage1+recalage       fausses alertes  3.32 % des blocs (6/6 images)
+
+== temoin (seuil jpeg50) : seuil = max des blocs sur jpeg50 (images de calibration) = 2.78
+  jpeg90                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg75                   fausses alertes  0.00 % des blocs (0/6 images)
+  jpeg50                   fausses alertes  0.09 % des blocs (1/6 images)
+  decalage1                fausses alertes 49.97 % des blocs (6/6 images)
+  copie-deplacement        autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  88.0 % des 92 blocs (6/6 images)
+  copie-deplacement+jpeg75 autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  88.0 % des 92 blocs (6/6 images)
+  flou                     autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  42.9 % des 119 blocs (4/6 images)
+  flou+jpeg75              autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  42.9 % des 119 blocs (4/6 images)
+  eclaircir                autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  89.8 % des 88 blocs (6/6 images)
+  eclaircir+jpeg75         autres blocs en alerte  0.00 % des blocs (0/6 images) | retouche :  88.6 % des 88 blocs (6/6 images)
+  decalage1+recalage       fausses alertes  4.52 % des blocs (6/6 images)
+

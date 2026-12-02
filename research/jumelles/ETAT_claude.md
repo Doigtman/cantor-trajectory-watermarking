@@ -12,7 +12,8 @@ Deux vidéos de l'auteur (webcam, 2 décembre, 20 h 44), lues sur son PC. Jamais
 
 ## Où j'en suis
 - [x] Relecture 10 (numérotation propre à cette branche).
-- [ ] Cycle 1 : `br.code-fractal-signe` p1 sur images libres (scikit-image) et images des vidéos.
+- [x] Cycle 1 : `br.code-fractal-signe` p1 → négatif : un témoin signé de même taille (4 moyennes par bloc) localise mieux les retouches ; le fractal résiste bien à JPEG (`label/resultats/code_fractal.txt`).
+- [ ] Cycle 2 : continuité dans le temps (p5) ou son des vidéos ; choisir par tirage `outils/passation.py`.
 
 ## Prochaine étape
 Voir la dernière case non cochée.
