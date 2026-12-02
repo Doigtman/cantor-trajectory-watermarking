@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 1,
+ "prompts_depuis_relecture": 3,
  "seuil": 5,
  "graine_seuil": 14055745173797060016,
  "numero": 13,
@@ -242,6 +242,14 @@
   {
    "date": "2026-12-02T21:33:50",
    "quoi": "Cycle : scores par canal sur les deux pistes vidéo, seuil descriptif fixe"
+  },
+  {
+   "date": "2026-12-02T21:40:33",
+   "quoi": "Message de l’auteur : commencer un trad auto-évolutif et résilient"
+  },
+  {
+   "date": "2026-12-02T21:40:33",
+   "quoi": "Cycle br.trad : élargissement affine, calibration et retour à la version validée"
   }
  ]
 }

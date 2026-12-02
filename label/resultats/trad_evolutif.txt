@@ -1,0 +1,7 @@
+Promotion automatique : True ; deuxième proposition : False ; version active après deuxième proposition : 1
+Validation de la promotion
+v0, géométries=1, seuil=0.522 : justes 9/24, erronées 0/24, ambigu 0/24, rien 15/24, alertes sur bruit 0/36
+v1, géométries=9, seuil=0.522 : justes 18/24, erronées 0/24, ambigu 0/24, rien 6/24, alertes sur bruit 0/36
+Test séparé
+v0, géométries=1, seuil=0.522 : justes 14/48, erronées 1/48, ambigu 0/48, rien 33/48, alertes sur bruit 0/120
+v1, géométries=9, seuil=0.522 : justes 36/48, erronées 0/48, ambigu 0/48, rien 12/48, alertes sur bruit 1/120

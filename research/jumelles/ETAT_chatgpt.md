@@ -33,3 +33,7 @@ Priorité donnée au parcours de l’utilisateur après relecture de la feuille 
 ## Canaux audio sur pistes courtes
 
 L’essai demandé par la passation est réalisé dans [CANAUX_VIDEO_chatgpt.md](CANAUX_VIDEO_chatgpt.md). Avec le repère descriptif 30 par canal, aucun déclenchement simultané de deux canaux. Le total dépasse 30 sur 2/16 montages et 1/20 témoins. Prochain essai distinct : comparer, sur les rognages, le recalage commun au décalage connu. Le compte rendu de Claude était absent à la vérification par noms.
+
+## Trad évolutif
+
+Prototype mathématique autonome dans `maths/trad/`. Une extension de grille affine est promue sur validation, la suivante est rejetée. Sur le lot séparé : 14/48 à 36/48 identifications correctes, et 0/120 à 1/120 alertes sur bruit. Voir le protocole et la suite dans `maths/trad/README.md`.
