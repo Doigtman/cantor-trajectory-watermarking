@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 0,
+ "prompts_depuis_relecture": 1,
  "seuil": 5,
  "graine_seuil": 12919385057677291322,
  "numero": 4,
@@ -74,6 +74,10 @@
   {
    "date": "2026-12-02T14:40:53",
    "quoi": "Fignoler, noter dans l'architecture, préparer la session suivante"
+  },
+  {
+   "date": "2026-12-02T14:44:23",
+   "quoi": "Accord : pousser les commits de fin de session"
   }
  ]
 }
