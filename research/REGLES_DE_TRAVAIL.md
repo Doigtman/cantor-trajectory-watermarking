@@ -6,7 +6,7 @@ Répondre en français, simplement, et dire quand quelque chose n'est pas crucia
 
 ## 1. Démarrage
 - Travailler dans un dossier durable et dans une branche Git à part ; regarder l'état réel, y compris les branches non fusionnées.
-- `PASSATION_2026-11-29.md` date du 29/11 : en cas d'écart, vérifier l'état actuel. Lire aussi `ROADMAP.md`, `brouillons/notes/2026-12-01-architecture-hyperprompt.md`, `HYPERPROMPT.md` et `label/README.md`.
+- `PASSATION_2026-11-29.md` date du 29/11 : en cas d'écart, vérifier l'état actuel. Lire aussi `ROADMAP.md`, `research/brouillons/notes/2026-12-01-architecture-hyperprompt.md`, `HYPERPROMPT.md` et `label/README.md`.
 - L'auteur doit pouvoir tester l'appli de `label/` dans son navigateur, sans utiliser le shell.
 - Noter ces règles dans le projet, pour que les sessions suivantes les retrouvent.
 - Tout le projet est public : ne pas ajouter de mention « privé ». Seules exceptions, à ne jamais publier : les clés et le registre (`label/donnees/`), les codes d'accès et les sonneries Microsoft.

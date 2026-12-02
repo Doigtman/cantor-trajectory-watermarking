@@ -11,7 +11,7 @@ Faits, hypothèses, mesures et décisions restent séparés ; les résultats né
 ## 2. Décisions de l'auteur
 - **Un seul graphe de travail : `label/hyperprompt/graphe.json`** (« oui garde celui la », 2 décembre). `hypergraph/` reste dans l'historique Git. Non décidé : reprendre des règles de `hypergraph/` ou convertir ses sommets S0, A1, H1 et P1.
 - Publier sur GitHub « dès que résultats concluants ». Chaque publication demande quand même son accord explicite, une action à la fois (règles, § 2).
-- Ses enregistrements personnels ne vont pas dans le dépôt : seuls les chiffres y vont (choix de l'agent, conforme à la note `brouillons/notes/2026-12-01-architecture-hyperprompt.md`).
+- Ses enregistrements personnels ne vont pas dans le dépôt : seuls les chiffres y vont (choix de l'agent, conforme à la note `research/brouillons/notes/2026-12-01-architecture-hyperprompt.md`).
 
 ## 3. Outils
 | Outil | Rôle |
@@ -49,12 +49,14 @@ Deux enregistrements de l'auteur (`OneDrive\Documents\Enregistrements audio\Enre
 **Lecture.** Résultat concluant : le test de continuité tient sur de vraies voix. Résultat négatif : le détecteur par fenêtres accuse à tort des copies simplement rognées, et beaucoup plus avec certaines clés. La clé réelle de l'appli n'a pas été testée : cela demande de toucher aux clés, donc l'accord de l'auteur. Limites : une seule voix, un seul micro, extraits non indépendants.
 
 ## 6. Publication et points à surveiller
-- Le 2 décembre, l'auteur a demandé de publier (« je veux du résultat publié »). La branche `exploration/hyperprompts-cantor` est poussée sur GitHub comme nouvelle branche ; **`main` n'est pas modifiée**. Fusionner dans `main` demande un nouvel accord.
+- Le 2 décembre, l'auteur a demandé de publier (« je veux du résultat publié »). La branche `exploration/hyperprompts-cantor` est poussée sur GitHub, et l'auteur a ouvert la **pull request n° 7** (https://github.com/Doigtman/cantor-trajectory-watermarking/pull/7), prête à fusionner, **non fusionnée** en fin de session. Fusionner dans `main` reste la décision de l'auteur. Tant que ce n'est pas fait, une session qui part de `main` (par exemple dans le cloud) doit partir de cette branche.
 - L'adresse e-mail du commit `3035c90` est déjà publique (`README.md`, `LICENSE-docs.md` et 11 commits de `origin/main`) : l'historique n'a donc pas été réécrit, et les identifiants de commits cités restent valables.
 - L'ancienne instance de l'appli (port 8010, lancée le 30/11 à 12 h 48) tourne encore avec l'ancien code ; elle n'a pas été arrêtée.
 - Calculs lourds : 16 processus occupent tout le processeur ; l'expérience sur les vraies voix a pris 55 min.
 
 ## 7. Prochaines actions conseillées
+**Souhait de l'auteur en fin de session (2 décembre) :** passer à un **autre aspect** du projet ; la session suivante choisit elle-même un nœud du graphe (cohérent avec le tirage « choix libre » de la section 8). Les pistes ci-dessous restent disponibles, sans priorité imposée.
+
 1. **Copies rognées** : comprendre pourquoi le détecteur par fenêtres les accuse (piste : `br.canaux-son`, recalage commun). Corriger sans perdre les détections, puis remesurer sur les vraies voix **et** sur d'autres voix, pour ne pas régler sur un seul jeu.
 2. `br.qualite-cle` : une clé mauvaise sur un jeu de sons l'est-elle aussi sur un autre ? Puis, avec l'accord de l'auteur, tester la clé réelle de l'appli.
 3. `br.vote-cles` : nouvelle version de schéma à trois empreintes, si l'auteur le décide.
@@ -69,6 +71,6 @@ Règle de l'auteur (`REGLES_DE_TRAVAIL.md` § 7) : une fois sur deux, le choix e
 ## 9. Relecture aléatoire (section héréditaire : à recopier dans toute passation)
 Règle : `REGLES_DE_TRAVAIL.md` § 5. Une relecture tous les 4 ou 5 prompts, tirage par script, sauts entre branches selon une partition de Cantor (intervalle gardé = lire ici ; trou = sauter). Compter chaque message de l'auteur et chaque cycle avec `outils/relecture.py prompt "…"`.
 
-**État au 2 décembre :** 2 relectures faites (journal `research/relectures/journal.md`), compteur remis à 0, prochain seuil 4 ; le départ de la prochaine est `dep.canaux-son`. Constat de méthode en attente de l'accord de l'auteur : favoriser les passages jamais lus (la relecture 2 a relu le même passage que la relecture 1).
+**État en fin de session (2 décembre) :** 4 relectures faites (journal `research/relectures/journal.md`), compteur remis à 0, prochain seuil 5 ; le départ de la prochaine est `br.canaux-son`. Constat de la relecture 3 appliqué (texte de `mod.empreinte` précisé) ; relecture 4 sans constat. Constat de méthode en attente de l'accord de l'auteur : favoriser les passages jamais lus (la relecture 2 a relu le même passage que la relecture 1). La boucle complète est décrite dans `research/brouillons/notes/2026-12-01-architecture-hyperprompt.md` (ajout du 2 décembre).
 
 **Ces deux sections (8 et 9), et la consigne de les recopier, doivent figurer dans chaque passation suivante.**

@@ -18,7 +18,7 @@
     {"id": "terme.trou", "type": "vocabulaire", "def": "défini", "texte": "Composante connexe de U (intervalle ouvert retiré), à chaque niveau, mise à l'échelle. En 2D : bandes en croix."},
 
     {"id": "mod.adressage", "type": "module", "def": "mesuré-confirmé", "texte": "Adresses de Cantor en base b ; produit F_y × F_x avec partitions distinctes par axe. cantor_label/cantor.py"},
-    {"id": "mod.empreinte", "type": "module", "def": "mesuré-confirmé", "texte": "Détecteur technique : bits « cellule vs sœurs » pour 3 mesures (moyenne, texture, orientation). cantor_label/empreinte.py"},
+    {"id": "mod.empreinte", "type": "module", "def": "mesuré-confirmé", "texte": "Détecteur technique : bits « cellule vs sœurs » pour 3 mesures (moyenne, texture, orientation). cantor_label/empreinte.py. Degré repris de main, données de la mesure non précisées ici. Limite sur le son : voir br.voix-reelles (copies rognées de vraies voix accusées à tort 19 fois sur 230 par le détecteur par fenêtres, qui utilise ce module)."},
     {"id": "mod.registre", "type": "module", "def": "implémenté", "texte": "Codeur : empreinte + SHA-256 + date, signés Ed25519 ; partitions re-dérivées de la clé maîtresse et de la version. app/moteur.py"},
     {"id": "mod.verif", "type": "module", "def": "mesuré-confirmé", "texte": "Détecteur abstrait : recalage grossier→fin, score de contraste par canal, carte des retouches. cantor_label/verif.py"},
     {"id": "mod.reconstituteur", "type": "module", "def": "pressenti", "texte": "Reconstituteur abstrait de partition monochrome : retrouver U depuis une fractale tronquée perturbée."},

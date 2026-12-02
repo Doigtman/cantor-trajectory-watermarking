@@ -41,3 +41,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 3) :** Passage 1 : rien a corriger ; le docstring rappelle que la dependance des canaux peut venir du recalage commun, coherent avec la piste 1 de la passation. Passage 2 : mod.empreinte est au degre mesure-confirme sans dire sur quelles donnees ; proposition (non appliquee) : preciser 'sons de synthese' et renvoyer a br.voix-reelles, ou les copies rognees de vraies voix sont accusees a tort (8 %).
 
+## Relecture 4 — 2026-12-02T14:40:56
+
+- Graine : 12919385057677291322 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `0f5eacc86aa5:label/hyperprompt/graphe.json`, sha256 d7f3fe897d25 ; 38 sommets accessibles sur 46
+- Rythme : 4 prompts depuis la dernière relecture, seuil 4 ; prochain seuil : 5
+- Parcours (en cours) : base 5, intervalles gardés [0, 3], profondeur 2, 4 cellules gardées ; de la cellule gardée 3 (n° 15) à la 4 (n° 18)
+- Trou franchi : taille 1 → distance voulue 1, distance réelle 1 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `mod.empreinte` : label/cantor_label/empreinte.py (sha256 c5f0c45b1f76), lignes 119–120 (contexte lu 113–126) ; 133 unités, 1 fichier(s) cité(s), profondeur 3, cellule gardée n° 93 sur 125
+- Passage 2 (après le trou, saut) : `br.canaux-son` : label/experience_cles_son.py (sha256 eec7e719f971), lignes 139–139 (contexte lu 133–145) ; 712 unités, 6 fichier(s) cité(s), profondeur 4, cellule gardée n° 378 sur 625
+
+**Constats (relecture 4) :** Aucun constat. Passage 1 : calcul des bits 'cellule vs soeurs' (ecart a la moyenne du bloc b x b), conforme au texte de mod.empreinte. Passage 2 : nombre de processus = coeurs - 4, coherent avec la note de passation sur la charge du processeur.
+
