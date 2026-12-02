@@ -137,3 +137,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 11) :** Le passage sur le rognage doit se lire dans le périmètre des essais voix déjà rapportés ; aucun constat nouveau sur terme.client. Le journal cite un instantané partiel du graphe GitHub d4fbccf40be2.
 
+## Relecture 12 — 2026-12-02T21:21:30
+
+- Graine : 15510012724049340880 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `9f41e8f17455:label/hyperprompt/graphe.json`, sha256 9c184935672c ; 51 sommets accessibles sur 57
+- Rythme : 4 prompts depuis la dernière relecture, seuil 4 ; prochain seuil : 4
+- Parcours (nouveau tirage) : base 5, intervalles gardés [0, 4], profondeur 2, 4 cellules gardées ; de la cellule gardée 2 (n° 4) à la 3 (n° 20)
+- Trou franchi : taille 2 → distance voulue 2, distance réelle 2 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `br.zone-garantie` : label/app/moteur.py (sha256 4ebd7809142e), lignes 323–326 (contexte lu 317–332) ; 533 unités, 3 fichier(s) cité(s), profondeur 3, cellule gardée n° 120 sur 125
+- Passage 2 (après le trou, saut) : `br.sans-confiance` : label/README.md (sha256 0753066d333e), lignes 128–131 (contexte lu 122–137) ; 540 unités, 2 fichier(s) cité(s), profondeur 3, cellule gardée n° 104 sur 125
+
+**Constats (relecture 12) :** Le message Contenu authentique conclut davantage que la mesure aucune retouche locale détectée et devrait refléter la zone de garantie. Le README fournit un précédent témoin à texture fine, utile pour le prochain protocole. Instantané Git local du graphe publié à 9f0eb368fa08.
+

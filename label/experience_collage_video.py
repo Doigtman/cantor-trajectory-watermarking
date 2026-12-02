@@ -17,17 +17,22 @@ def scores(image):
     liens = ajuster(image, N)
 
     def cartes(z):
-        return np.array([
-            z.reshape(h//N, N, w//N, N).mean(axis=(1, 3)).ravel(),
-            np.sqrt(np.mean(residus(z, liens, N)**2, axis=(1, 2))),
-        ])
+        demi = N//2
+        quadrants = z.reshape(h//N, 2, demi, w//N, 2, demi).mean(axis=(2, 5))
+        quadrants = quadrants.transpose(0, 2, 1, 3).reshape(-1, 4)
+        moyenne = quadrants.mean(axis=1)
+        texture = quadrants - moyenne[:, None]
+        collage = np.sqrt(np.mean(residus(z, liens, N)**2, axis=(1, 2)))
+        return moyenne, collage, texture
 
-    reference = cartes(image)
+    m_ref, c_ref, t_ref = cartes(image)
 
     def variation(z):
-        delta = cartes(z) - reference
-        delta[0] = np.abs(delta[0])
-        return delta
+        moyenne, collage, texture = cartes(z)
+        return np.array([
+            np.abs(moyenne - m_ref), collage - c_ref,
+            np.sqrt(np.mean((texture - t_ref)**2, axis=1)),
+        ])
 
     return variation
 
@@ -41,18 +46,24 @@ def seuils_calibration():
     return np.max(maxima, axis=0)
 
 
-def mesures(image, seuils):
+def mesures(image, seuils, conserver_quadrants):
     variation = scores(image)
     temoins = sum((variation(jpeg(image, q)) > seuils[:, None]).sum(axis=1)
                   for q in QUALITES)
     # Modifier seulement la texture : la réflexion reste dans le même bloc.
     y, x = 5*N, 5*N
     retouche = image.copy()
-    retouche[y:y+N, x:x+N] = image[y:y+N, x:x+N][:, ::-1]
+    bloc = retouche[y:y+N, x:x+N]
+    if conserver_quadrants:
+        demi = N//2
+        bloc[:, :demi] = bloc[:, :demi][:, ::-1]
+        bloc[:, demi:] = bloc[:, demi:][:, ::-1]
+    else:
+        bloc[:] = bloc[:, ::-1]
     ecart = np.sqrt(np.mean((retouche[y:y+N, x:x+N]-image[y:y+N, x:x+N])**2))
     index = (y//N)*(image.shape[1]//N)+x//N
-    touches = np.zeros(2, dtype=int)
-    hors = np.zeros(2, dtype=int)
+    touches = np.zeros(len(seuils), dtype=int)
+    hors = np.zeros(len(seuils), dtype=int)
     essais = 0
     if ecart:
         for q in QUALITES:
@@ -66,16 +77,19 @@ def mesures(image, seuils):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("images", nargs="+")
+    parser.add_argument("--conserver-quadrants", action="store_true",
+                        help="réfléchir séparément les deux moitiés horizontales du bloc")
     args = parser.parse_args()
+    print("Retouche : réflexion " + ("dans chaque demi-bloc" if args.conserver_quadrants else "du bloc entier"))
     seuils = seuils_calibration()
-    print(f"Seuils p1 (moyenne, collage) : {seuils[0]:.4f}, {seuils[1]:.4f}")
-    print(f"Qualités JPEG : {QUALITES}. Comptages dans l’ordre moyenne, collage.")
-    total = np.zeros((3, 2), dtype=int)
+    print("Seuils p1 (moyenne, collage, texture locale) : " + ", ".join(f"{s:.4f}" for s in seuils))
+    print(f"Qualités JPEG : {QUALITES}. Comptages dans l’ordre moyenne, collage, texture locale.")
+    total = np.zeros((3, len(seuils)), dtype=int)
     n_essais = 0
     n_blocs_temoins = 0
     for i, chemin in enumerate(args.images, 1):
         image = photo(chemin)
-        temoins, touches, hors, essais, ecart = mesures(image, seuils)
+        temoins, touches, hors, essais, ecart = mesures(image, seuils, args.conserver_quadrants)
         total += [temoins, touches, hors]
         n_essais += essais
         n_blocs_temoins += len(QUALITES)*image.size//N**2

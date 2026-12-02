@@ -21,3 +21,7 @@ Suite choisie : p2, distinguer la portée effective des erreurs de celle des lie
 ## Vidéos fournies
 
 Six images et deux pistes audio extraites localement. Un essai avec seuils fixés sur p1 donne 12 détections sur 18 pour le collage et 0 sur 18 pour la moyenne sur des retouches à moyenne conservée. Voir [le protocole et ses limites](VIDEOS_chatgpt.md). Relecture fractale n° 11 consignée. Suite image : comparaison avec un descripteur de texture local.
+
+## Témoin de texture locale
+
+Les moyennes de quadrants centrées localisent 18/18 réflexions de bloc. Le collage localise 6/18 retouches lorsque les moyennes des quatre quadrants sont conservées. Relecture n° 12 consignée. L’essai audio est en cours.

@@ -19,3 +19,18 @@ Reproduction : extraire les images en PNG aux trois temps indiqués avec FFmpeg,
 ## Audio
 
 Deux pistes extraites localement en WAV PCM, stéréo à 48 kHz. Durées de 9,05 s et 11,69 s. Le filtre FFmpeg `volumedetect` mesure des niveaux moyens de −43,9 et −39,5 dBFS, avec des crêtes de −21,5 et 0,0 dBFS à la précision affichée. Elles conviennent à un essai court et de faible niveau. La présence d’une crête à 0,0 dBFS ne suffit pas à diagnostiquer un écrêtage. Aucun score de montage audio mesuré dans ce cycle.
+
+## Comparaison avec un témoin de texture locale
+
+Le témoin conserve les quatre moyennes de quadrants centrées par la moyenne du bloc. Le score est la RMSE entre le vecteur original et le vecteur courant. Son seuil est fixé par les deux images de calibration de p1, avec les mêmes trois qualités JPEG.
+
+| Retouche | Méthode | Bloc touché signalé | Alertes hors bloc |
+|---|---|---:|---:|
+| Réflexion du bloc entier | Texture locale | 18/18 | 0 |
+| Réflexion du bloc entier | Collage | 12/18 | 18 |
+| Réflexion séparée dans chaque moitié, conservant les moyennes des quadrants | Texture locale | 0/18 | 0 |
+| Réflexion séparée dans chaque moitié, conservant les moyennes des quadrants | Collage | 6/18 | 9 |
+
+Sous JPEG seul, zéro alerte pour ces deux scores sur les 2 592 occurrences de blocs. Les retouches qui conservent les moyennes des quadrants sont aussi de moindre amplitude dans la plupart des images. Leur comparaison ne permet donc pas d’isoler l’effet de cette conservation sur le collage. Les tailles des références diffèrent, et le témoin a été proposé après le premier essai sur ces six images. Le résultat motive une comparaison avec des descripteurs locaux à fréquence plus fine et taille de référence comparable, sur des images indépendantes.
+
+Sorties `label/resultats/collage_video_texture.txt` et `label/resultats/collage_video_quadrants.txt`. La seconde utilise `--conserver-quadrants`.

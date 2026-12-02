@@ -1,11 +1,18 @@
 {
  "prompts_depuis_relecture": 0,
  "seuil": 4,
- "graine_seuil": 18197796925694242122,
- "numero": 11,
+ "graine_seuil": 15510012724049340880,
+ "numero": 12,
  "constat_attendu": false,
- "branche_courante": "br.zone-garantie",
- "parcours": null,
+ "branche_courante": "br.sans-confiance",
+ "parcours": {
+  "gardes": [
+   0,
+   4
+  ],
+  "profondeur": 2,
+  "k": 2
+ },
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
@@ -206,6 +213,22 @@
   {
    "date": "2026-12-02T20:46:50",
    "quoi": "Cycle : p1 sur images inédites et inventaire audio"
+  },
+  {
+   "date": "2026-12-02T21:21:14",
+   "quoi": "Message de l’auteur : poursuivre la feuille de route en autonomie"
+  },
+  {
+   "date": "2026-12-02T21:21:14",
+   "quoi": "Cycle : témoin de texture à quatre quadrants"
+  },
+  {
+   "date": "2026-12-02T21:21:15",
+   "quoi": "Cycle : continuité sur WAV courts, deux schémas de test"
+  },
+  {
+   "date": "2026-12-02T21:21:30",
+   "quoi": "Cycle : contrôle image à moyennes de quadrants conservées"
   }
  ]
 }
