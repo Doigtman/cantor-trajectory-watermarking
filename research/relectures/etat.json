@@ -1,18 +1,11 @@
 {
- "prompts_depuis_relecture": 3,
- "seuil": 4,
- "graine_seuil": 11581343116482617204,
- "numero": 5,
+ "prompts_depuis_relecture": 1,
+ "seuil": 5,
+ "graine_seuil": 948358148462533586,
+ "numero": 6,
  "constat_attendu": false,
- "branche_courante": "mod.registre",
- "parcours": {
-  "gardes": [
-   0,
-   4
-  ],
-  "profondeur": 2,
-  "k": 2
- },
+ "branche_courante": "mod.tatoueur",
+ "parcours": null,
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
@@ -113,6 +106,14 @@
   {
    "date": "2026-12-02T16:00:40",
    "quoi": "Ajouter la variante signal+RSA+extracteur flou et le rôle du client"
+  },
+  {
+   "date": "2026-12-02T16:16:34",
+   "quoi": "Questions : risques de pousser ; raffiner les fractales (droites -> fonctions)"
+  },
+  {
+   "date": "2026-12-02T16:23:37",
+   "quoi": "Pousser ; paraboles ; programme trad ; appli commercialisable"
   }
  ]
 }

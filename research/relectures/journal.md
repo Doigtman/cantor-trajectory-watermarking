@@ -65,3 +65,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 5) :** Pas d'erreur. Passage 2 (moteur.py) : les partitions sont derivees de la cle maitresse et de la VERSION, pas du fichier : reveler une partition exposerait tous les certificats de cette version. Utile pour l'idee de l'auteur (se passer de confiance) : une partition par fichier, engagee a l'avance et revelee a la verification, limiterait l'exposition. Passage 1 (README v0.2) : coherent avec br.canaux-son (6 partitions independantes, canaux visant des zones differentes).
 
+## Relecture 6 — 2026-12-02T16:16:34
+
+- Graine : 948358148462533586 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `15006a42d06b:label/hyperprompt/graphe.json`, sha256 0dd002958218 ; 44 sommets accessibles sur 50
+- Rythme : 4 prompts depuis la dernière relecture, seuil 4 ; prochain seuil : 5
+- Parcours (en cours) : base 5, intervalles gardés [0, 4], profondeur 2, 4 cellules gardées ; de la cellule gardée 3 (n° 20) à la 4 (n° 24)
+- Trou franchi : taille 1 → distance voulue 1, distance réelle 1 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `mod.registre` : label/app/moteur.py (sha256 4ebd7809142e), lignes 7–9 (contexte lu 1–15) ; 307 unités, 1 fichier(s) cité(s), profondeur 3, cellule gardée n° 4 sur 125
+- Passage 2 (après le trou, saut) : `mod.tatoueur` : fractal_wm.py (sha256 883e8b040ce6), lignes 271–273 (contexte lu 265–279) ; 296 unités, 1 fichier(s) cité(s), profondeur 3, cellule gardée n° 100 sur 125
+
+**Constats (relecture 6) :** Passage 1 : meme passage que la relecture 5 (moteur.py l. 7-9) ; deuxieme repetition, argument de plus pour la proposition 'favoriser les passages jamais lus'. Passage 2 : fractal_wm.py est un prototype de TATOUAGE audio (v0.2, trajectoires de Cantor, 3 processus x 3 fractales, detection par Stouffer). Correction de l'agent : il a dit a l'auteur que le tatoueur 'n'existe pas encore' ; exact pour l'appli label/, faux pour le depot (prototype present, non branche sur l'appli, SNR seul teste).
+
