@@ -7,6 +7,8 @@ Réponds à l'auteur en français, simplement, et dis quand quelque chose n'est 
 Python : `label/.venv/Scripts/python` sur le PC de l'auteur (Windows, ajouter `-X utf8`) ; ailleurs (cloud, Linux), `python3`. Les outils `outils/*.py` n'utilisent que la bibliothèque standard.
 
 Ne sois jamais complaisant (demande de l'auteur) : dis clairement où il a raison et où ça coince.
+
+Crédits limités (abonnement à 20 € par mois, Copilot gratuit, pas de clé d'API) : enregistrer souvent, économiser, voir `research/JUMELLES.md`, section « Moyens de l'auteur ».
 2. Vérifier l'état réel du dépôt : branches non fusionnées, commits non publiés, fichiers non enregistrés.
 3. Pour chaque message de l'auteur et chaque cycle autonome : `label/.venv/Scripts/python outils/relecture.py prompt "description courte"` (compteur ; le script dit quand une relecture est due, puis `relecture.py lire`).
 4. Après toute modification du graphe : `label/.venv/Scripts/python outils/graphe.py verifier`.

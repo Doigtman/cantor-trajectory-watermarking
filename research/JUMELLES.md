@@ -13,13 +13,24 @@ Au départ, les deux branches ont **exactement le même contenu** (même commit)
 ## Lancer (pour l'auteur)
 1. **Claude :** ouvrir https://claude.ai/code, choisir le dépôt `Doigtman/cantor-trajectory-watermarking` et la branche `jumelle/claude-2026-12-02`.
 2. **ChatGPT :** ouvrir https://chatgpt.com/codex, choisir le même dépôt et la branche `jumelle/chatgpt-2026-12-02`.
-3. Dans les deux, coller **la même phrase** :
+3. Coller le texte correspondant (les deux ne diffèrent que par le nom de l'agent, de la branche et du fichier de consignes) :
 
-   > Lis research/JUMELLES.md puis suis CLAUDE.md (ou AGENTS.md). Travaille seulement sur ta branche jumelle et pousse tes résultats sur elle. Sois le plus autonome possible. Demande-moi des sons et des images quand il t'en faut. Plus tard, toi et l'instance jumelle vous superviserez l'une l'autre : ton but sera d'être un meilleur superviseur que l'autre n'est créateur (voir la section « Supervision croisée »).
+   **Pour Claude :**
+   > Tu es l'instance jumelle Claude du projet cantor-trajectory-watermarking. Travaille sur la branche jumelle/claude-2026-12-02 (si tu n'y es pas, bascule dessus avec git checkout jumelle/claude-2026-12-02). Lis research/JUMELLES.md, puis suis CLAUDE.md. Travaille seulement sur ta branche et pousse tes résultats sur elle, souvent. Sois le plus autonome possible, économise mes crédits (abonnement à 20 €, Copilot gratuit) et demande-moi des sons et des images quand il t'en faut. Une instance ChatGPT fait le même travail sur une branche jumelle : ne la lis pas avant la phase de supervision croisée. Ensuite, vous vous superviserez l'une l'autre, en alliées : ton but est d'être un meilleur superviseur que l'autre n'est créateur. Commence maintenant.
+
+   **Pour ChatGPT :**
+   > Tu es l'instance jumelle ChatGPT du projet cantor-trajectory-watermarking. Travaille sur la branche jumelle/chatgpt-2026-12-02 (si tu n'y es pas, bascule dessus avec git checkout jumelle/chatgpt-2026-12-02). Lis research/JUMELLES.md, puis suis AGENTS.md. Travaille seulement sur ta branche et pousse tes résultats sur elle, souvent. Sois le plus autonome possible, économise mes crédits (abonnement à 20 €, Copilot gratuit) et demande-moi des sons et des images quand il t'en faut. Une instance Claude fait le même travail sur une branche jumelle : ne la lis pas avant la phase de supervision croisée. Ensuite, vous vous superviserez l'une l'autre, en alliées : ton but est d'être un meilleur superviseur que l'autre n'est créateur. Commence maintenant.
 
 4. Pour comparer : sur GitHub, page « Compare », `jumelle/claude-2026-12-02...jumelle/chatgpt-2026-12-02`, ou demander à une troisième session de lire les deux fichiers `research/jumelles/COMPTE_RENDU_*.md`.
 
 Le nom exact des menus peut changer selon les versions des deux services : il faut seulement choisir le dépôt et la branche.
+
+## Moyens de l'auteur : crédits limités (2 décembre 2026)
+L'auteur a un **abonnement à 20 € par mois** et **Copilot gratuit** (Copilot Free) sur GitHub. Il n'a pas de clé d'API payante. Donc :
+- **Les crédits sont limités** : chaque session a un plafond d'usage qui se recharge avec le temps ; Copilot Free a peu de requêtes par mois. Une session peut s'arrêter au milieu d'un travail.
+- **Enregistrer souvent** : faire un commit et pousser sur sa branche jumelle après chaque résultat, et tenir à jour un fichier d'état court (`research/jumelles/ETAT_<agent>.md` : où j'en suis, prochaine étape). Une session coupée doit pouvoir reprendre sans rien perdre.
+- **Économiser** : petits essais d'abord ; ne pas relire de gros fichiers en entier sans raison ; pas de calculs de plusieurs heures ; pas de sous-agents inutiles ; regrouper les demandes au juge Copilot (quelques-unes seulement, aux moments importants).
+- **Fonctionnement des modèles de langage, à garder en tête** : mémoire de travail limitée (le contexte se résume et perd des détails, d'où l'écrit dans le dépôt) ; aucune mémoire d'une session à l'autre en dehors du dépôt ; tendance à inventer un chiffre ou une référence plausibles (tout chiffre vient d'un script, toute référence citée de mémoire est marquée « à vérifier ») ; tendance à approuver l'interlocuteur (ne jamais être complaisant) ; deux modèles peuvent se tromper de la même façon.
 
 ## Règles pour chaque instance jumelle
 1. **Indépendance.** Ne pas lire l'autre branche jumelle, ni ses commits, ni ses résultats, avant la phase de supervision croisée (section suivante).
@@ -57,6 +68,8 @@ Une instance peut s'en écarter : elle note pourquoi, et cet écart est lui-mêm
 - *Troisième famille de modèle* : Copilot laisse choisir son modèle ; ne pas prendre un modèle GPT ni Claude (risque de favoriser la jumelle de la même famille), mais une autre famille (par exemple Gemini) si elle est proposée.
 - Copilot donne un avis ; **l'auteur reste juge final**.
 - Consignes du juge : `.github/copilot-instructions.md`. Le juge applique lui aussi la **relecture aléatoire fractale** (tirage par `outils/relecture.py`, jamais refait) ; s'il ne peut pas lancer le script, l'instance qui le sollicite fait le tirage pour lui et le lui donne.
+
+*Copilot Free* : peu de requêtes par mois, et la relecture automatique des pull requests n'est peut-être pas incluse ; à vérifier, sans compter dessus. Si elle manque, demander l'avis de Copilot dans son chat sur github.com, ou laisser l'auteur juger.
 
 **Saisir Copilot dès que c'est utile (auteur, 2 décembre).** Chaque instance peut demander l'avis de Copilot quand elle le juge opportun, sans attendre la fin : par exemple en ouvrant, depuis sa branche, une pull request **en brouillon** vers `exploration/hyperprompts-cantor`, titrée `[NE PAS FUSIONNER] avis demandé : …`, et en demandant la relecture de Copilot. Si l'outil ne le permet pas, le noter et demander à l'auteur. Garder chaque avis reçu (fichier dans `research/jumelles/`).
 

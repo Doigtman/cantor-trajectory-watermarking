@@ -6,4 +6,6 @@ Cela comprend la **relecture aléatoire « fractale »** (`research/REGLES_DE_TR
 
 Si tu travailles sur une branche `jumelle/…` : lire d'abord `research/JUMELLES.md` (indépendance, sa branche seulement, compte rendu).
 
+Crédits limités (abonnement à 20 € par mois, Copilot gratuit) : enregistrer et pousser souvent, économiser, voir `research/JUMELLES.md`, section « Moyens de l'auteur ».
+
 Réponds à l'auteur en français, simplement, et dis quand quelque chose n'est pas crucial. Ne sois jamais complaisant : dis clairement où l'auteur a raison et où ça coince.
