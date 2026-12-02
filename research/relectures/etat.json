@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 2,
+ "prompts_depuis_relecture": 4,
  "seuil": 5,
  "graine_seuil": 948358148462533586,
  "numero": 6,
@@ -118,6 +118,14 @@
   {
    "date": "2026-12-02T16:30:42",
    "quoi": "Remarques : moyens proportionnels au succès ; trad n'est pas une arme"
+  },
+  {
+   "date": "2026-12-02T16:33:39",
+   "quoi": "Question : éviter d'accuser à tort si le signal est peu dégradé"
+  },
+  {
+   "date": "2026-12-02T16:36:05",
+   "quoi": "Accord : ajouter la branche zone de garantie"
   }
  ]
 }

@@ -271,7 +271,24 @@
      "hypotheses": ["Des bords courbes secrets ne s'alignent plus sur les blocs d'un faussaire et réduisent la faille des blocs de 4 px : non testé.", "Fonction connue → changement de coordonnées → auto-similarité et recalage conservés : vrai par construction pour la lecture ; effet sur la compression (qui agit sur la grille réelle) non mesuré."],
      "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session)", "label/cantor_label/cantor.py", "label/experience_faussaire.py"],
      "risques": ["Cellules qui mélangent temps et fréquence : localisation des montages dans le temps peut-être moins nette.", "Gain sur la taille de clé non crucial : elle est déjà grande.", "Nouvelle version de schéma si retenu."],
-     "prochain_essai": "p1 sur les images de experience_faussaire.py, avant tout essai sur le son."}
+     "prochain_essai": "p1 sur les images de experience_faussaire.py, avant tout essai sur le son."},
+
+    {"id": "br.zone-garantie",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Exigence de l'auteur (2 décembre 2026) : le client ne doit pas être accusé à tort de falsification si son signal n'est pas trop dégradé ; au-delà, c'est aussi sa responsabilité. Proposition : trois verdicts (authentique / falsification détectée / impossible de conclure, copie trop dégradée) et une zone de garantie publiée (liste des transformations couvertes, avec un taux de fausses alertes mesuré).",
+     "parents": ["br.voix-reelles"],
+     "voisines": ["br.vote-cles", "terme.client"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Écrire la zone de garantie : transformations couvertes (compression minimale, rognage, volume, bruit, rééchantillonnage) et leurs limites chiffrées.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Corriger d'abord le rognage (19/230 fausses alertes sur vraies voix), qui est dans la zone et ne peut pas être reproché au client.", "dep": ["p0"]},
+        {"id": "p2", "parent": "p1", "prompt": "Définir le verdict « impossible de conclure » : mesure de dégradation, seuil, et vérifier qu'aucune copie hors zone ne reçoit « falsification détectée ».", "dep": ["p0", "p1"]},
+        {"id": "p3", "parent": "p2", "prompt": "Mesurer dans la zone, sur des voix indépendantes : taux de fausses alertes avec intervalle, vote 2 clés sur 3 compris ; le texte des conditions d'utilisation reprend ce chiffre.", "dep": ["p0", "p1", "p2"]}
+     ]},
+     "hypotheses": ["Signal peu dégradé : 0 fausse alerte sur 920 copies authentiques de vraies voix (MP3 64 kbit/s, téléphone, volume et souffle, 5 clés) ; une seule voix, essais liés, donc pas une preuve de risque nul.", "Le verdict à trois issues évite d'accuser une copie trop dégradée : l'appli renvoie déjà « inconnu » (4/230 en téléphone)."],
+     "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session)", "label/resultats/voix_reelles.txt", "label/experience_voix_reelles.py", "label/app/moteur.py"],
+     "risques": ["Le rognage est la principale cause de fausses alertes et il est banal : tant qu'il n'est pas corrigé, la zone de garantie ne peut pas l'inclure.", "Certaines falsifications (mots remplacés, 1 s muette) ne sont vues que par le détecteur par fenêtres : exiger l'accord de deux détecteurs les ferait manquer.", "Un risque nul n'existe pas : promettre un taux mesuré, pas zéro."],
+     "prochain_essai": "p3 dépend de p1 : commencer par p1 (comprendre pourquoi le détecteur par fenêtres accuse les copies rognées)."}
   ],
   "aretes": [
     {"de": "mod.empreinte", "vers": "mod.adressage", "type": "dépend_de", "def": "implémenté"},
@@ -349,6 +366,9 @@
     {"de": "br.sans-confiance", "vers": "terme.client", "type": "vue", "def": "pressenti"},
     {"de": "br.bords-courbes", "vers": "mod.adressage", "type": "enfant_de", "def": "pressenti"},
     {"de": "br.bords-courbes", "vers": "faille.moy-ecart-type-4px", "type": "étudie", "def": "pressenti"},
-    {"de": "br.bords-courbes", "vers": "hyp.recalage-autosimilaire", "type": "vue", "def": "pressenti"}
+    {"de": "br.bords-courbes", "vers": "hyp.recalage-autosimilaire", "type": "vue", "def": "pressenti"},
+    {"de": "br.zone-garantie", "vers": "br.voix-reelles", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.zone-garantie", "vers": "br.vote-cles", "type": "vue", "def": "pressenti"},
+    {"de": "br.zone-garantie", "vers": "terme.client", "type": "vue", "def": "pressenti"}
   ]
 }
