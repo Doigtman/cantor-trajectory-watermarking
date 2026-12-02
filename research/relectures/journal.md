@@ -161,3 +161,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 13) :** Aucune incohérence dans les deux passages. Le graphe du tirage est un instantané local partiel du graphe publié à bfc00442e1c9.
 
+## Relecture 14 — 2026-12-02T21:47:03
+
+- Graine : 6758038807422479857 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `1f3a786fb87a:label/hyperprompt/graphe.json`, sha256 8d37d363a276 ; 51 sommets accessibles sur 57
+- Rythme : 5 prompts depuis la dernière relecture, seuil 5 ; prochain seuil : 4
+- Parcours (nouveau tirage) : base 5, intervalles gardés [1, 3], profondeur 2, 4 cellules gardées ; de la cellule gardée 1 (n° 6) à la 2 (n° 8)
+- Trou franchi : taille 1 → distance voulue 1, distance réelle 1 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `eco.partenariats` : sommet (dans label/hyperprompt/graphe.json), lignes 2–5 (contexte lu 1–6) ; 4 unités, 0 fichier(s) cité(s), profondeur 0, cellule gardée n° 0 sur 1
+- Passage 2 (après le trou, saut) : `br.sans-confiance` : label/README.md (sha256 7fff47a0cabc), lignes 24–29 (contexte lu 18–35) ; 548 unités, 2 fichier(s) cité(s), profondeur 3, cellule gardée n° 83 sur 125
+
+**Constats (relecture 14) :** Le README distingue déjà l’alerte et la vérification avec l’original ; le lancement CMD reste à confirmer sous Windows. Aucun changement lié au sommet partenariats. Instantané de graphe correspondant à d4c8cc925787.
+

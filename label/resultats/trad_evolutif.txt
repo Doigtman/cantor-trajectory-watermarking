@@ -1,3 +1,4 @@
+Contrainte de symétrie : ambigu → identifie, partition (4, (0, 3))
 Promotion automatique : True ; deuxième proposition : False ; version active après deuxième proposition : 1
 Validation de la promotion
 v0, géométries=1, seuil=0.522 : justes 9/24, erronées 0/24, ambigu 0/24, rien 15/24, alertes sur bruit 0/36

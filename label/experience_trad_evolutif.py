@@ -44,7 +44,36 @@ def mesure(modele, positifs, negatifs):
           f"ambigu {ambigus}/{n}, rien {rien}/{n}, alertes sur bruit {faux}/{len(negatifs)}")
 
 
+def verifier_contrainte():
+    symetrique, autre = (4, (0, 3)), (4, (0, 2))
+    modele = Trad((symetrique, autre), profondeurs=(1,), seuil=0.5)
+    y = masque(X, symetrique, 1).astype(float)
+    y[X >= 0.5] = np.nan
+    observation = Observation(X, y)
+
+    def symetrie(partition):
+        base, chiffres = partition
+        return set(chiffres) == {base - 1 - d for d in chiffres}
+
+    restreint = modele.restreindre(symetrie)
+    libre, contraint = modele.predire(observation), restreint.predire(observation)
+    assert libre.statut == "ambigu"
+    assert contraint.statut == "identifie" and contraint.candidats[0][0] == symetrique
+    assert contraint.candidats[0][1] == dict(libre.candidats)[symetrique]
+    assert restreint.seuil == modele.seuil
+    assert restreint.predire(Observation(X, np.full(len(X), np.nan))).statut == "rien"
+    assert len(modele.famille) == 2
+    try:
+        modele.restreindre(lambda partition: partition[0] == 5)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Une contrainte incompatible doit être signalée")
+    print(f"Contrainte de symétrie : {libre.statut} → {contraint.statut}, partition {symetrique}")
+
+
 def main():
+    verifier_contrainte()
     famille = famille_entieres()
     calibration = list(fonds(np.random.default_rng(413), 48))
     base = Trad(famille).calibrer(calibration)

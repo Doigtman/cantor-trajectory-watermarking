@@ -1,11 +1,18 @@
 {
- "prompts_depuis_relecture": 3,
- "seuil": 5,
- "graine_seuil": 14055745173797060016,
- "numero": 13,
+ "prompts_depuis_relecture": 0,
+ "seuil": 4,
+ "graine_seuil": 6758038807422479857,
+ "numero": 14,
  "constat_attendu": false,
- "branche_courante": "eco.partenariats",
- "parcours": null,
+ "branche_courante": "br.sans-confiance",
+ "parcours": {
+  "gardes": [
+   1,
+   3
+  ],
+  "profondeur": 2,
+  "k": 1
+ },
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
@@ -250,6 +257,14 @@
   {
    "date": "2026-12-02T21:40:33",
    "quoi": "Cycle br.trad : élargissement affine, calibration et retour à la version validée"
+  },
+  {
+   "date": "2026-12-02T21:47:03",
+   "quoi": "Message de l’auteur : choisir sous contrainte sur la partition monochrome"
+  },
+  {
+   "date": "2026-12-02T21:47:03",
+   "quoi": "Cycle br.trad : restriction de la famille et test d’identifiabilité"
   }
  ]
 }

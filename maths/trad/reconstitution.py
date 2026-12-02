@@ -1,5 +1,6 @@
 """Reconstituer une partition fermée dans une famille finie de modèles de Cantor."""
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import combinations, product
@@ -71,6 +72,15 @@ class Trad:
             raise ValueError("Géométries finies à échelle positive requises")
         if self.minimum < 2 or not (0 <= self.marge <= 2 and -1 <= self.seuil <= 1):
             raise ValueError("Minimum, marge ou seuil hors domaine")
+
+    def restreindre(self, admissible: Callable[[Partition], bool]) -> "Trad":
+        """Appliquer une contrainte dure aux chiffres conservés, avant classement."""
+        famille = tuple(partition for partition in self.famille if admissible(partition))
+        if not famille:
+            raise ValueError("Aucune partition de la famille ne satisfait la contrainte")
+        if famille == self.famille:
+            return self
+        return replace(self, famille=famille)
 
     def classer(self, observation):
         x, y = np.asarray(observation.x, dtype=np.float64), np.asarray(observation.y, dtype=float)
