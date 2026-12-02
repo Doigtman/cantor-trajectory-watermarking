@@ -1,0 +1,47 @@
+Vidéo : le témoin signé simple (4 moyennes 4x4 par bloc 8x8, gagnant de experience_code_fractal.py) sous un
+
+Images par vidéo : [141, 181] ; blocs par image : 3600
+
+Seuil = max des blocs de la vidéo 1 réencodée CRF 23 = 6.37 ; test sur la vidéo 2
+   crf18                    (886 Kio)  fausses alertes  0.000 % des blocs, 0/181 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images
+   crf23                    (365 Kio)  fausses alertes  0.000 % des blocs, 0/181 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images
+   crf30                    (133 Kio)  fausses alertes  0.107 % des blocs, 148/181 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images
+   crf38                    (56 Kio)  fausses alertes  3.104 % des blocs, 181/181 images
+                            avec persistance >= 8 : fausses alertes  0.336 % des blocs, 180/181 images
+   copie-deplacement+crf23  (365 Kio)  fausses alertes  0.000 % des blocs, 0/181 images | retouche : 100.0 % des 240 blocs, vue dans 15/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images | retouche : 100.0 % des blocs, vue dans 15/15 images
+   copie-deplacement+crf30  (134 Kio)  fausses alertes  0.111 % des blocs, 147/181 images | retouche : 100.0 % des 240 blocs, vue dans 15/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images | retouche : 100.0 % des blocs, vue dans 15/15 images
+   eclaircir+crf23          (365 Kio)  fausses alertes  0.000 % des blocs, 0/181 images | retouche :  64.6 % des 240 blocs, vue dans 15/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images | retouche :  56.2 % des blocs, vue dans 15/15 images
+   eclaircir+crf30          (133 Kio)  fausses alertes  0.103 % des blocs, 142/181 images | retouche :  56.2 % des 240 blocs, vue dans 15/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images | retouche :  55.4 % des blocs, vue dans 15/15 images
+   flou+crf23               (364 Kio)  fausses alertes  0.000 % des blocs, 0/181 images | retouche :   0.0 % des 114 blocs, vue dans 0/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images | retouche :   0.0 % des blocs, vue dans 0/15 images
+   flou+crf30               (134 Kio)  fausses alertes  0.107 % des blocs, 147/181 images | retouche :   0.0 % des 114 blocs, vue dans 0/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/181 images | retouche :   0.0 % des blocs, vue dans 0/15 images
+
+Seuil = max des blocs de la vidéo 2 réencodée CRF 23 = 6.01 ; test sur la vidéo 1
+   crf18                    (614 Kio)  fausses alertes  0.000 % des blocs, 0/141 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images
+   crf23                    (238 Kio)  fausses alertes  0.000 % des blocs, 1/141 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images
+   crf30                    (83 Kio)  fausses alertes  0.091 % des blocs, 108/141 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images
+   crf38                    (35 Kio)  fausses alertes  2.531 % des blocs, 141/141 images
+                            avec persistance >= 8 : fausses alertes  0.410 % des blocs, 141/141 images
+   copie-deplacement+crf23  (239 Kio)  fausses alertes  0.001 % des blocs, 3/141 images | retouche : 100.0 % des 180 blocs, vue dans 15/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images | retouche : 100.0 % des blocs, vue dans 15/15 images
+   copie-deplacement+crf30  (82 Kio)  fausses alertes  0.084 % des blocs, 112/141 images | retouche : 100.0 % des 180 blocs, vue dans 15/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images | retouche : 100.0 % des blocs, vue dans 15/15 images
+   eclaircir+crf23          (238 Kio)  fausses alertes  0.000 % des blocs, 2/141 images | retouche :  68.8 % des 240 blocs, vue dans 15/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images | retouche :  68.8 % des blocs, vue dans 15/15 images
+   eclaircir+crf30          (82 Kio)  fausses alertes  0.084 % des blocs, 108/141 images | retouche :  57.1 % des 240 blocs, vue dans 15/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images | retouche :  49.6 % des blocs, vue dans 15/15 images
+   flou+crf23               (238 Kio)  fausses alertes  0.000 % des blocs, 2/141 images | retouche :   0.0 % des 99 blocs, vue dans 0/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images | retouche :   0.0 % des blocs, vue dans 0/15 images
+   flou+crf30               (82 Kio)  fausses alertes  0.087 % des blocs, 107/141 images | retouche :   0.0 % des 99 blocs, vue dans 0/15 images
+                            avec persistance >= 8 : fausses alertes  0.000 % des blocs, 0/141 images | retouche :   0.0 % des blocs, vue dans 0/15 images
