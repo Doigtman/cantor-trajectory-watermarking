@@ -113,3 +113,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 9) :** Passage 1 (terme.client) : rien. Passage 2 (moteur.py l. 191-196) : pour un son monte, l'appli essaie les 3 premiers certificats candidats (CANDIDATS_SON = 3). Les mesures sur vraies voix (coupes 230/230) supposent le bon certificat connu ; la recherche sans identifiant n'a ete mesuree que sur les copies authentiques (273/276). Proposition pour br.zone-garantie : mesurer aussi les montages sans identifiant (le bon certificat est-il dans les 3 premiers ?).
 
+## Relecture 10 — 2026-12-02T21:29:37
+
+- Graine : 9355132092352866742 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `8831f51428b0:label/hyperprompt/graphe.json`, sha256 15e50703767e ; 51 sommets accessibles sur 57
+- Rythme : 5 prompts depuis la dernière relecture, seuil 4 ; prochain seuil : 5
+- Parcours (nouveau tirage) : base 5, intervalles gardés [0, 3], profondeur 2, 4 cellules gardées ; de la cellule gardée 2 (n° 3) à la 3 (n° 15)
+- Trou franchi : taille 2 → distance voulue 2, distance réelle 2 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `br.zone-garantie` : sommet (dans label/hyperprompt/graphe.json), lignes 2–5 (contexte lu 1–11) ; 533 unités, 3 fichier(s) cité(s), profondeur 3, cellule gardée n° 0 sur 125
+- Passage 2 (après le trou, saut) : `dep.trois-cles` : label/experience_vote_cles.py (sha256 c3c1210b0b6c), lignes 55–57 (contexte lu 49–63) ; 81 unités, 1 fichier(s) cité(s), profondeur 2, cellule gardée n° 18 sur 25
+
+**Constats (relecture 10) :** Jumelle Claude. Passage 1 (br.zone-garantie, texte) : rien de faux ; a relier aux deux videos de l'auteur (un client qui reencode sa video entre-t-il dans la zone ?). Passage 2 (experience_vote_cles.py l. 55-57) : rien de faux, l'avertissement 'cause commune' est present. Constat de methode : cette relecture porte le numero 10, comme la relecture 10 de exploration/hyperprompts-cantor (5f9fecd) ; la divergence des journaux est voulue, mais deux 'Relecture 10' differentes devront etre renommees (ex. 10-claude) si les branches sont fusionnees.
+

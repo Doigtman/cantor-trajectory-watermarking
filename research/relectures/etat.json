@@ -1,11 +1,18 @@
 {
- "prompts_depuis_relecture": 4,
- "seuil": 4,
- "graine_seuil": 15712085631411953441,
- "numero": 9,
+ "prompts_depuis_relecture": 0,
+ "seuil": 5,
+ "graine_seuil": 9355132092352866742,
+ "numero": 10,
  "constat_attendu": false,
- "branche_courante": "br.zone-garantie",
- "parcours": null,
+ "branche_courante": "dep.trois-cles",
+ "parcours": {
+  "gardes": [
+   0,
+   3
+  ],
+  "profondeur": 2,
+  "k": 2
+ },
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
@@ -182,6 +189,10 @@
   {
    "date": "2026-12-02T18:54:06",
    "quoi": "Accord : publier la version finale des jumelles"
+  },
+  {
+   "date": "2026-12-02T21:29:33",
+   "quoi": "Auteur : lancer la jumelle Claude ici, deux videos fournies"
   }
  ]
 }

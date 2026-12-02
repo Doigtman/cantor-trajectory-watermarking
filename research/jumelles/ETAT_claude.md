@@ -1,0 +1,18 @@
+# État de la jumelle Claude
+
+**Instance :** Claude Opus 5.5, appli Claude (onglet Code), sur le PC de l'auteur. Lancée le 2 décembre 2026 vers 21 h 30.
+
+## Indépendance : écart à déclarer
+Avant de devenir la jumelle Claude, cette session a d'abord reçu par erreur le texte de lancement ChatGPT ; elle s'est arrêtée et l'a signalé. Ensuite, pour vérifier si l'autre jumelle travaillait, elle a vu **les titres et les heures** des 6 premiers commits de `jumelle/chatgpt-2026-12-02` (rien d'autre : ni contenu, ni fichiers). Titres vus : protocole image fixé avant mesure ; collage fractal sous JPEG, retouche et décalage ; propagation et témoin simple ; images inédites de deux vidéos ; témoin de texture locale ; continuité sur pistes courtes. C'est une contamination légère (des idées d'essais), à prendre en compte dans la comparaison.
+
+Autre écart : cette branche a reçu `soundfile` dans la consigne d'installation (commit 8831f51), pas la branche ChatGPT.
+
+## Matériel
+Deux vidéos de l'auteur (webcam, 2 décembre, 20 h 44), lues sur son PC. Jamais copiées dans le dépôt : seuls les chiffres y vont.
+
+## Où j'en suis
+- [x] Relecture 10 (numérotation propre à cette branche).
+- [ ] Cycle 1 : `br.code-fractal-signe` p1 sur images libres (scikit-image) et images des vidéos.
+
+## Prochaine étape
+Voir la dernière case non cochée.
