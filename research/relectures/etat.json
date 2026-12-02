@@ -1,11 +1,18 @@
 {
  "prompts_depuis_relecture": 1,
- "seuil": 5,
- "graine_seuil": 12919385057677291322,
- "numero": 4,
+ "seuil": 4,
+ "graine_seuil": 11581343116482617204,
+ "numero": 5,
  "constat_attendu": false,
- "branche_courante": "br.canaux-son",
- "parcours": null,
+ "branche_courante": "mod.registre",
+ "parcours": {
+  "gardes": [
+   0,
+   4
+  ],
+  "profondeur": 2,
+  "k": 2
+ },
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
@@ -78,6 +85,26 @@
   {
    "date": "2026-12-02T14:44:23",
    "quoi": "Accord : pousser les commits de fin de session"
+  },
+  {
+   "date": "2026-12-02T14:45:19",
+   "quoi": "Question : tatouage ou métadonnées ?"
+  },
+  {
+   "date": "2026-12-02T14:47:37",
+   "quoi": "Idée de l'auteur : nombre indéfini de clés, double chiffrement"
+  },
+  {
+   "date": "2026-12-02T15:27:03",
+   "quoi": "Question : codage qui dispense de nous faire confiance"
+  },
+  {
+   "date": "2026-12-02T15:46:44",
+   "quoi": "Question : nombres premiers et factorisation pour se passer de confiance"
+  },
+  {
+   "date": "2026-12-02T15:50:42",
+   "quoi": "Accord : ajouter au graphe les trois idées (clés multiples, sans confiance, partition par fichier)"
   }
  ]
 }

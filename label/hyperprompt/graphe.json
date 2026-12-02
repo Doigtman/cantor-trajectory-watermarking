@@ -204,7 +204,55 @@
      "hypotheses": ["Une clé mauvaise sur un jeu de sons l'est aussi sur un autre : non testé.", "La clé réelle de l'appli peut être une mauvaise clé : possible, non vérifié (vérifier demande de lire la clé maîtresse ; accord de l'auteur nécessaire)."],
      "sources": ["label/resultats/voix_reelles.txt", "label/app/moteur.py"],
      "risques": ["Toucher aux clés : accord de l'auteur nécessaire.", "Rejeter des clés réduit l'espace des clés (effet sur la sécurité à évaluer)."],
-     "prochain_essai": "Avec les données existantes : la clé 0 est-elle aussi la plus mauvaise sur les 22 sons de synthèse ? (Graines différentes : il faut recalculer avec les graines 3000 à 3004.)"}
+     "prochain_essai": "Avec les données existantes : la clé 0 est-elle aussi la plus mauvaise sur les 22 sons de synthèse ? (Graines différentes : il faut recalculer avec les graines 3000 à 3004.)"},
+
+    {"id": "br.cles-multiples",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Idée de l'auteur (2 décembre 2026) : utiliser un nombre indéfini de clés, chacune n'ayant « pour seule mémoire qu'elle-même », pour mieux sécuriser et mieux retrouver l'original. Les clés se dérivent déjà toutes d'une clé maîtresse (HMAC) : leur nombre ne coûte pas de stockage, seulement du calcul.",
+     "parents": ["br.vote-cles"],
+     "voisines": ["mod.registre"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Fixer l'interface : k clés dérivées de la clé maîtresse → k alertes oui/non → une règle de vote.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Mesurer le gain quand k augmente (3, 5, 9 clés) : fausses alertes, détections, temps de calcul.", "dep": ["p0"]},
+        {"id": "p2", "parent": "p1", "prompt": "Chercher des clés dont les erreurs tombent sur des sons différents (par exemple des clés qui lisent des zones différentes du spectrogramme).", "dep": ["p0", "p1"]},
+        {"id": "p3", "parent": "p2", "prompt": "Comparer à k égal : clés quelconques contre clés de p2.", "dep": ["p0", "p1", "p2"]}
+     ]},
+     "hypotheses": ["Ajouter des clés améliore la fiabilité, mais de moins en moins, car les erreurs des clés tombent souvent sur les mêmes sons (dep.trois-cles) : non mesuré au-delà de 3 clés.", "Des clés qui lisent des zones différentes se tromperaient de façon plus indépendante : non testé."],
+     "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session) ; réponses de l'agent dans la même session", "label/app/moteur.py", "label/resultats/vote_cles.txt", "label/resultats/voix_reelles.txt"],
+     "risques": ["Le coût de calcul croît avec k (5 clés sur les vraies voix : 55 min).", "Toutes les clés dérivent d'une seule clé maîtresse : si elle est volée, toutes tombent ; plus de clés ne protège pas contre ce risque.", "Confondre « plus de clés » et chiffrement : l'empreinte ne cache rien, elle sert à reconnaître."],
+     "prochain_essai": "Avec les données de experience_cles_son.py (20 clés), recalculer le vote pour k = 3, 5, 7, 9 sans nouveau calcul d'empreinte."},
+    {"id": "br.sans-confiance",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Idée de l'auteur (2 décembre 2026) : un codage qui dispense de faire confiance à l'éditeur du label. Trois questions séparées : (1) le certificat vient de nous et n'a pas changé — déjà vérifiable par tous (signature Ed25519) ; (2) il existait à telle date — demande un journal public où l'on ne peut qu'ajouter ; (3) le fichier correspond au certificat — demande aujourd'hui la clé secrète.",
+     "parents": ["mod.registre"],
+     "voisines": ["eco.partenariats"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Écrire, pour chacune des trois questions, qui doit faire confiance à qui aujourd'hui.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Question 2 : publier régulièrement un résumé (hash) du registre dans un journal public ; mesurer la taille et la fréquence.", "dep": ["p0"]},
+        {"id": "p2", "parent": "p0", "prompt": "Question 3 : lister les solutions (promettre puis révéler, partition par fichier avec preuve, clés partagées entre plusieurs gardiens, preuve à divulgation nulle) avec leur coût, sans le contexte de p1.", "dep": ["p0"]}
+     ]},
+     "hypotheses": ["Les questions 1 et 2 peuvent se passer de confiance avec des outils standard : signature (déjà là) et horodatage public (non fait).", "La question 3 se heurte à un conflit : publier la partition aide le faussaire, la garder secrète oblige à faire confiance."],
+     "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session) ; réponses de l'agent dans la même session", "label/app/moteur.py", "label/README.md"],
+     "risques": ["Antidater ou réécrire le registre reste possible tant qu'aucun résumé n'est publié.", "Une preuve à divulgation nulle sur un spectrogramme peut être trop lourde à calculer.", "Publier un résumé du registre ne doit révéler ni empreinte ni clé (seulement un hash)."],
+     "prochain_essai": "Écrire le tableau de p0 (qui fait confiance à qui), puis calculer un hash du registre de test, sans rien publier."},
+    {"id": "br.partition-par-fichier",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Idée de l'auteur (2 décembre 2026) : s'appuyer sur un problème difficile (factorisation, nombres premiers) pour se passer de confiance. Forme proposée : une fonction aléatoire vérifiable (VRF, RSA ou courbes elliptiques) fixe au moment du label une partition propre à chaque fichier ; à la vérification, on la révèle avec une preuve qu'elle vient de la clé et qu'elle était fixée dès le départ ; le vérificateur recalcule l'empreinte lui-même.",
+     "parents": ["br.sans-confiance", "br.cles-multiples"],
+     "voisines": ["mod.adressage", "hyp.partition-secrete"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Fixer l'interface : (clé secrète, identifiant du fichier) → partition + preuve ; (clé publique, identifiant, partition, preuve) → valide ou non.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Estimer ce qu'un faussaire gagne quand la partition d'un fichier est révélée (rejouer experience_faussaire.py avec la partition connue).", "dep": ["p0"]},
+        {"id": "p2", "parent": "p1", "prompt": "Parade : plusieurs partitions par fichier (br.cles-multiples), révélées une à une ; combien en faut-il ?", "dep": ["p0", "p1"]},
+        {"id": "p3", "parent": "p0", "prompt": "Effet sur l'appli : aujourd'hui les partitions dépendent de la clé maîtresse et de la VERSION, pas du fichier ; nouvelle version de schéma et compatibilité, sans le contexte de p1 et p2.", "dep": ["p0"]}
+     ]},
+     "hypotheses": ["Une partition par fichier, fixée et prouvable à l'avance, permet une vérification sans confiance pour un faux fabriqué avant la révélation : non testé.", "Révéler la partition d'un fichier n'expose pas les autres fichiers (contrairement à aujourd'hui, où la partition est commune à une version) : par construction, à vérifier."],
+     "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session) ; réponses de l'agent dans la même session", "label/app/moteur.py", "research/relectures/journal.md", "label/experience_faussaire.py"],
+     "risques": ["Après révélation, un faussaire peut viser ce fichier (hyp.partition-secrete : grille connue 1/15 détections).", "Mal implémenter une VRF : utiliser une bibliothèque reconnue (RFC 9381), ne pas l'écrire soi-même.", "Toucher au schéma des clés : accord de l'auteur nécessaire avant tout changement de l'appli."],
+     "prochain_essai": "p1 : mesurer, avec le faussaire adaptatif existant, les détections quand la partition du fichier est connue du faussaire."}
   ],
   "aretes": [
     {"de": "mod.empreinte", "vers": "mod.adressage", "type": "dépend_de", "def": "implémenté"},
@@ -269,6 +317,15 @@
     {"de": "br.voix-reelles", "vers": "br.vote-cles", "type": "vue", "def": "pressenti"},
     {"de": "br.qualite-cle", "vers": "br.voix-reelles", "type": "enfant_de", "def": "pressenti"},
     {"de": "br.qualite-cle", "vers": "br.vote-cles", "type": "vue", "def": "pressenti"},
-    {"de": "br.qualite-cle", "vers": "br.cle-son", "type": "porte_sur", "def": "pressenti"}
+    {"de": "br.qualite-cle", "vers": "br.cle-son", "type": "porte_sur", "def": "pressenti"},
+    {"de": "br.cles-multiples", "vers": "br.vote-cles", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.cles-multiples", "vers": "mod.registre", "type": "porte_sur", "def": "pressenti"},
+    {"de": "br.cles-multiples", "vers": "dep.trois-cles", "type": "étudie", "def": "pressenti"},
+    {"de": "br.sans-confiance", "vers": "mod.registre", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.sans-confiance", "vers": "eco.partenariats", "type": "vue", "def": "pressenti"},
+    {"de": "br.partition-par-fichier", "vers": "br.sans-confiance", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.partition-par-fichier", "vers": "br.cles-multiples", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.partition-par-fichier", "vers": "mod.adressage", "type": "porte_sur", "def": "pressenti"},
+    {"de": "br.partition-par-fichier", "vers": "hyp.partition-secrete", "type": "vue", "def": "pressenti"}
   ]
 }

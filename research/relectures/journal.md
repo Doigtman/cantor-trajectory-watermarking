@@ -53,3 +53,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 4) :** Aucun constat. Passage 1 : calcul des bits 'cellule vs soeurs' (ecart a la moyenne du bloc b x b), conforme au texte de mod.empreinte. Passage 2 : nombre de processus = coeurs - 4, coherent avec la note de passation sur la charge du processeur.
 
+## Relecture 5 — 2026-12-02T15:46:45
+
+- Graine : 11581343116482617204 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `e462577f30bd:label/hyperprompt/graphe.json`, sha256 60ea2c9fa0e6 ; 38 sommets accessibles sur 46
+- Rythme : 5 prompts depuis la dernière relecture, seuil 5 ; prochain seuil : 4
+- Parcours (nouveau tirage) : base 5, intervalles gardés [0, 4], profondeur 2, 4 cellules gardées ; de la cellule gardée 2 (n° 4) à la 3 (n° 20)
+- Trou franchi : taille 2 → distance voulue 2, distance réelle 2 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `br.canaux-son` : label/README.md (sha256 0753066d333e), lignes 93–93 (contexte lu 87–99) ; 712 unités, 6 fichier(s) cité(s), profondeur 4, cellule gardée n° 520 sur 625
+- Passage 2 (après le trou, saut) : `mod.registre` : label/app/moteur.py (sha256 4ebd7809142e), lignes 7–9 (contexte lu 1–15) ; 307 unités, 1 fichier(s) cité(s), profondeur 3, cellule gardée n° 4 sur 125
+
+**Constats (relecture 5) :** Pas d'erreur. Passage 2 (moteur.py) : les partitions sont derivees de la cle maitresse et de la VERSION, pas du fichier : reveler une partition exposerait tous les certificats de cette version. Utile pour l'idee de l'auteur (se passer de confiance) : une partition par fichier, engagee a l'avance et revelee a la verification, limiterait l'exposition. Passage 1 (README v0.2) : coherent avec br.canaux-son (6 partitions independantes, canaux visant des zones differentes).
+
