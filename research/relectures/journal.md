@@ -113,3 +113,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 9) :** Passage 1 (terme.client) : rien. Passage 2 (moteur.py l. 191-196) : pour un son monte, l'appli essaie les 3 premiers certificats candidats (CANDIDATS_SON = 3). Les mesures sur vraies voix (coupes 230/230) supposent le bon certificat connu ; la recherche sans identifiant n'a ete mesuree que sur les copies authentiques (273/276). Proposition pour br.zone-garantie : mesurer aussi les montages sans identifiant (le bon certificat est-il dans les 3 premiers ?).
 
+## Relecture 10 — 2026-12-02T18:56:45
+
+- Graine : 2366270991573178714 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `fe3b2b28d3e0:label/hyperprompt/graphe.json`, sha256 15e50703767e ; 51 sommets accessibles sur 57
+- Rythme : 5 prompts depuis la dernière relecture, seuil 4 ; prochain seuil : 5
+- Parcours (nouveau tirage) : base 5, intervalles gardés [1, 3], profondeur 2, 4 cellules gardées ; de la cellule gardée 3 (n° 16) à la 4 (n° 18)
+- Trou franchi : taille 1 → distance voulue 1, distance réelle 1 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `br.zone-garantie` : label/app/moteur.py (sha256 4ebd7809142e), lignes 148–154 (contexte lu 142–160) ; 533 unités, 3 fichier(s) cité(s), profondeur 3, cellule gardée n° 83 sur 125
+- Passage 2 (après le trou, saut) : `terme.client` : sommet (dans label/hyperprompt/graphe.json), lignes 2–5 (contexte lu 1–6) ; 4 unités, 0 fichier(s) cité(s), profondeur 0, cellule gardée n° 0 sur 1
+
+**Constats (relecture 10) :** moteur.py ajoute media et duree_s après signature et insertion ; préciser au besoin dans le contrat de zone de garantie quelles données sont authentifiées. Le passage terme.client est cohérent. Le journal cite un instantané Git local partiel ; graphe et fichiers cités proviennent du commit GitHub 3813f3450870.
+
