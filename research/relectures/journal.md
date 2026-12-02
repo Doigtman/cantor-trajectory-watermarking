@@ -125,3 +125,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 10) :** moteur.py ajoute media et duree_s après signature et insertion ; préciser au besoin dans le contrat de zone de garantie quelles données sont authentifiées. Le passage terme.client est cohérent. Le journal cite un instantané Git local partiel ; graphe et fichiers cités proviennent du commit GitHub 3813f3450870.
 
+## Relecture 11 — 2026-12-02T20:46:50
+
+- Graine : 18197796925694242122 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `859cdf5f12c6:label/hyperprompt/graphe.json`, sha256 9f1d33181481 ; 51 sommets accessibles sur 57
+- Rythme : 5 prompts depuis la dernière relecture, seuil 5 ; prochain seuil : 4
+- Parcours (nouveau tirage) : base 5, intervalles gardés [0, 2], profondeur 2, 4 cellules gardées ; de la cellule gardée 3 (n° 10) à la 4 (n° 12)
+- Trou franchi : taille 1 → distance voulue 1, distance réelle 1 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `terme.client` : sommet (dans label/hyperprompt/graphe.json), lignes 2–5 (contexte lu 1–6) ; 4 unités, 0 fichier(s) cité(s), profondeur 0, cellule gardée n° 0 sur 1
+- Passage 2 (après le trou, saut) : `br.zone-garantie` : sommet (dans label/hyperprompt/graphe.json), lignes 61–64 (contexte lu 55–67) ; 533 unités, 3 fichier(s) cité(s), profondeur 3, cellule gardée n° 10 sur 125
+
+**Constats (relecture 11) :** Le passage sur le rognage doit se lire dans le périmètre des essais voix déjà rapportés ; aucun constat nouveau sur terme.client. Le journal cite un instantané partiel du graphe GitHub d4fbccf40be2.
+

@@ -17,3 +17,7 @@ Suite choisie : p2, distinguer la portée effective des erreurs de celle des lie
 ## État après trois cycles
 
 [Compte rendu](COMPTE_RENDU_chatgpt.md) et [passation](../PASSATION_2026-12-02_jumelle-chatgpt.md) disponibles. Continuer sur p1 avec les photos et une validation indépendante, ou lancer la supervision dès que le compte rendu Claude est présent.
+
+## Vidéos fournies
+
+Six images et deux pistes audio extraites localement. Un essai avec seuils fixés sur p1 donne 12 détections sur 18 pour le collage et 0 sur 18 pour la moyenne sur des retouches à moyenne conservée. Voir [le protocole et ses limites](VIDEOS_chatgpt.md). Relecture fractale n° 11 consignée. Suite image : comparaison avec un descripteur de texture local.

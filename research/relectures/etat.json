@@ -1,10 +1,10 @@
 {
- "prompts_depuis_relecture": 3,
- "seuil": 5,
- "graine_seuil": 2366270991573178714,
- "numero": 10,
+ "prompts_depuis_relecture": 0,
+ "seuil": 4,
+ "graine_seuil": 18197796925694242122,
+ "numero": 11,
  "constat_attendu": false,
- "branche_courante": "terme.client",
+ "branche_courante": "br.zone-garantie",
  "parcours": null,
  "prompts": [
   {
@@ -198,6 +198,14 @@
   {
    "date": "2026-12-02T18:59:08",
    "quoi": "Cycle 3 : br.code-fractal-signe p1, témoin avec une moyenne par bloc"
+  },
+  {
+   "date": "2026-12-02T20:46:50",
+   "quoi": "Message de l’auteur : deux vidéos de test"
+  },
+  {
+   "date": "2026-12-02T20:46:50",
+   "quoi": "Cycle : p1 sur images inédites et inventaire audio"
   }
  ]
 }

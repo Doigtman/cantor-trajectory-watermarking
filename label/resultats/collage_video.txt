@@ -1,0 +1,9 @@
+Seuils p1 (moyenne, collage) : 1.9531, 3.6489
+Qualités JPEG : (90, 75, 50). Comptages dans l’ordre moyenne, collage.
+Image 1 : RMSE de la retouche 16.04 ; JPEG seul [0, 0] ; touchés [0, 3]/3 ; hors zone [0, 0]
+Image 2 : RMSE de la retouche 6.17 ; JPEG seul [1, 0] ; touchés [0, 0]/3 ; hors zone [1, 0]
+Image 3 : RMSE de la retouche 8.54 ; JPEG seul [1, 0] ; touchés [0, 3]/3 ; hors zone [1, 0]
+Image 4 : RMSE de la retouche 67.79 ; JPEG seul [0, 0] ; touchés [0, 3]/3 ; hors zone [0, 18]
+Image 5 : RMSE de la retouche 10.53 ; JPEG seul [0, 0] ; touchés [0, 3]/3 ; hors zone [0, 0]
+Image 6 : RMSE de la retouche 7.78 ; JPEG seul [0, 0] ; touchés [0, 0]/3 ; hors zone [0, 0]
+Total : JPEG seul [2, 0]/2592 ; touchés [0, 12]/18 ; hors zone [2, 18]
