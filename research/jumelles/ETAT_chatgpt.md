@@ -7,3 +7,9 @@ Origine `3813f3450870:label/hyperprompt/graphe.json#br.code-fractal-signe`, éta
 Décision visée : conserver ou écarter, sur ce test, la hausse de RMSE locale sous un code figé comme signal de retouche en présence de JPEG. Pour chaque image, ajuster le code sur l'original en niveaux de gris. Comparer JPEG seul (qualités 90, 75, 50), décalage d'un pixel, retouche locale et retouche suivie de JPEG. Employer la hausse de RMSE par rapport à l'original, ce qui suppose la carte de référence conservée. Le recouvrement entre blocs retouchés et JPEG seul sera mesuré par le rang des blocs et la fraction des blocs retouchés au-dessus du maximum JPEG de la même image. Le décalage est un contrôle distinct. Échantillon exploratoire, sans seuil opérationnel.
 
 Prochaine étape : coder la mesure reproductible, vérifier sur une photo du domaine public et un témoin synthétique. Aucun besoin de son pour p1.
+
+## Cycle 1 terminé
+
+Photo de Grace Hopper, portrait de James S. Davis, domaine public aux États-Unis ([source](https://commons.wikimedia.org/wiki/File:Grace_hopper.jpg)), fourni parmi les exemples Matplotlib, et une texture synthétique déterministe. Aucun fichier image ajouté. Résultats dans `label/resultats/collage_image.txt`. Un bloc touché arrive premier dans chaque essai, y compris après JPEG. D'autres blocs dépassent parfois le maximum JPEG. Un décalage d'un pixel dépasse largement ce maximum. La statistique utilise une carte calculée sur l'original et le seuil décrit les témoins déjà vus. L'essai porte sur une seule photo réelle et un seul type de retouche (copie de patch). La signature reste hors de l'expérience.
+
+Suite choisie : p2, distinguer la portée effective des erreurs de celle des liens dans le graphe.

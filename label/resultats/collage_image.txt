@@ -1,0 +1,29 @@
+NumPy 2.3.5, image 96×96, cible 8×8, JPEG (90, 75, 50)
+
+Grace Hopper : RMSE de référence médiane 18.04, hausse maximale JPEG 3.65, décalage 36.06
+  (16,16) Q=None : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 1
+  (16,16) Q=  90 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 1
+  (16,16) Q=  75 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 1
+  (16,16) Q=  50 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 1
+  (39,43) Q=None : meilleur rang   1/144, touchés > max JPEG 5/9, hors retouche > max JPEG 0
+  (39,43) Q=  90 : meilleur rang   1/144, touchés > max JPEG 5/9, hors retouche > max JPEG 0
+  (39,43) Q=  75 : meilleur rang   1/144, touchés > max JPEG 5/9, hors retouche > max JPEG 0
+  (39,43) Q=  50 : meilleur rang   1/144, touchés > max JPEG 5/9, hors retouche > max JPEG 0
+  (64,64) Q=None : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 9
+  (64,64) Q=  90 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 9
+  (64,64) Q=  75 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 9
+  (64,64) Q=  50 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 9
+
+Synthèse : RMSE de référence médiane 7.53, hausse maximale JPEG 2.22, décalage 11.52
+  (16,16) Q=None : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 5
+  (16,16) Q=  90 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 5
+  (16,16) Q=  75 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 5
+  (16,16) Q=  50 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 5
+  (39,43) Q=None : meilleur rang   1/144, touchés > max JPEG 7/9, hors retouche > max JPEG 0
+  (39,43) Q=  90 : meilleur rang   1/144, touchés > max JPEG 9/9, hors retouche > max JPEG 0
+  (39,43) Q=  75 : meilleur rang   1/144, touchés > max JPEG 7/9, hors retouche > max JPEG 0
+  (39,43) Q=  50 : meilleur rang   1/144, touchés > max JPEG 7/9, hors retouche > max JPEG 0
+  (64,64) Q=None : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 12
+  (64,64) Q=  90 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 12
+  (64,64) Q=  75 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 10
+  (64,64) Q=  50 : meilleur rang   1/144, touchés > max JPEG 4/4, hors retouche > max JPEG 9

@@ -328,9 +328,10 @@
         {"id": "p6", "parent": "p0", "prompt": "Double couche (auteur) : vrai tatouage (clé de tatouage) + pseudo-tatouage signé (clé de signature), gardées séparément, cumulés avec l'adressage de Cantor. Ordre imposé : tatouer d'abord, puis calculer et signer le code sur l'image tatouée. Mesurer ce que chaque couche apporte seule : la signature empêche déjà de fabriquer de fausses métadonnées ; le tatouage sert quand les métadonnées sont effacées ou si la clé de signature est volée.", "dep": ["p0"]}
      ]},
      "hypotheses": ["Avec un code signé, une retouche cohérente doit faire de l'image retouchée le point fixe du même code : impossible sauf retouche triviale (à démontrer).", "Sans secret ni signature, la récursivité ne protège pas : le faussaire relance le même programme et toutes les copies redeviennent cohérentes. La difficulté vient de la clé ou de la signature, pas du nombre de niveaux.", "Lier des zones d'intensité identique est fragile à la compression (les intensités bougent) ; des zones semblables à une transformation près (contraste, luminosité) le sont moins : à mesurer."],
-     "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session)", "label/app/moteur.py"],
+     "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session)", "label/app/moteur.py",
+    "label/resultats/collage_image.txt"],
      "risques": ["Compression fractale lente (recherche du bloc source) : coût à mesurer.", "Zones plates (ciel, mur) : beaucoup de blocs semblables mais peu d'information ; préférer les zones texturées.", "Références (Jacquin 1992 ; tatouage par code fractal, Puate et Jordan 1996) citées de mémoire : à vérifier."],
-     "prochain_essai": "p1, en Python, sans toucher à l'appli."}
+     "prochain_essai": "p2 : mesurer l'effet direct des sources et vérifier si une retouche inchangée ailleurs affecte les descendants à distance supérieure à un."}
   ],
   "aretes": [
     {"de": "mod.empreinte", "vers": "mod.adressage", "type": "dépend_de", "def": "implémenté"},
