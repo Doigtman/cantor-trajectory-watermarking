@@ -1,0 +1,3 @@
+Bloc (72, 24) : 15 dépendants directs, 58 à distance exactement deux
+  Motif constant : cible 1, directs 15, indirects 0, autres 0
+  Motif à moyenne nulle : cible 1, directs 0, indirects 0, autres 0

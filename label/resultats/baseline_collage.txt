@@ -1,0 +1,20 @@
+Grace Hopper : maxima JPEG, moyenne 1.95, collage 3.65
+  (16,16) Q=90 : moyenne 4/4 + 0 hors cible, collage 4/4 + 1 hors cible
+  (16,16) Q=75 : moyenne 4/4 + 0 hors cible, collage 4/4 + 1 hors cible
+  (16,16) Q=50 : moyenne 4/4 + 0 hors cible, collage 4/4 + 1 hors cible
+  (39,43) Q=90 : moyenne 6/9 + 0 hors cible, collage 5/9 + 0 hors cible
+  (39,43) Q=75 : moyenne 7/9 + 0 hors cible, collage 5/9 + 0 hors cible
+  (39,43) Q=50 : moyenne 8/9 + 0 hors cible, collage 5/9 + 0 hors cible
+  (64,64) Q=90 : moyenne 4/4 + 0 hors cible, collage 4/4 + 9 hors cible
+  (64,64) Q=75 : moyenne 4/4 + 0 hors cible, collage 4/4 + 9 hors cible
+  (64,64) Q=50 : moyenne 4/4 + 0 hors cible, collage 4/4 + 9 hors cible
+Synthèse : maxima JPEG, moyenne 0.98, collage 2.22
+  (16,16) Q=90 : moyenne 4/4 + 0 hors cible, collage 4/4 + 5 hors cible
+  (16,16) Q=75 : moyenne 4/4 + 0 hors cible, collage 4/4 + 5 hors cible
+  (16,16) Q=50 : moyenne 4/4 + 0 hors cible, collage 4/4 + 5 hors cible
+  (39,43) Q=90 : moyenne 8/9 + 0 hors cible, collage 9/9 + 0 hors cible
+  (39,43) Q=75 : moyenne 9/9 + 0 hors cible, collage 7/9 + 0 hors cible
+  (39,43) Q=50 : moyenne 8/9 + 0 hors cible, collage 7/9 + 0 hors cible
+  (64,64) Q=90 : moyenne 4/4 + 0 hors cible, collage 4/4 + 12 hors cible
+  (64,64) Q=75 : moyenne 4/4 + 0 hors cible, collage 4/4 + 10 hors cible
+  (64,64) Q=50 : moyenne 4/4 + 0 hors cible, collage 4/4 + 9 hors cible

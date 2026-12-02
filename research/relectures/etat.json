@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 1,
+ "prompts_depuis_relecture": 3,
  "seuil": 5,
  "graine_seuil": 2366270991573178714,
  "numero": 10,
@@ -190,6 +190,14 @@
   {
    "date": "2026-12-02T18:57:54",
    "quoi": "Cycle 1 : br.code-fractal-signe p1, collage sous JPEG et décalage"
+  },
+  {
+   "date": "2026-12-02T18:58:49",
+   "quoi": "Cycle 2 : br.code-fractal-signe p2, portée et noyau des liens"
+  },
+  {
+   "date": "2026-12-02T18:59:08",
+   "quoi": "Cycle 3 : br.code-fractal-signe p1, témoin avec une moyenne par bloc"
   }
  ]
 }

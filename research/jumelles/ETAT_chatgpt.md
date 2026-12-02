@@ -13,3 +13,7 @@ Prochaine étape : coder la mesure reproductible, vérifier sur une photo du dom
 Photo de Grace Hopper, portrait de James S. Davis, domaine public aux États-Unis ([source](https://commons.wikimedia.org/wiki/File:Grace_hopper.jpg)), fourni parmi les exemples Matplotlib, et une texture synthétique déterministe. Aucun fichier image ajouté. Résultats dans `label/resultats/collage_image.txt`. Un bloc touché arrive premier dans chaque essai, y compris après JPEG. D'autres blocs dépassent parfois le maximum JPEG. Un décalage d'un pixel dépasse largement ce maximum. La statistique utilise une carte calculée sur l'original et le seuil décrit les témoins déjà vus. L'essai porte sur une seule photo réelle et un seul type de retouche (copie de patch). La signature reste hors de l'expérience.
 
 Suite choisie : p2, distinguer la portée effective des erreurs de celle des liens dans le graphe.
+
+## État après trois cycles
+
+[Compte rendu](COMPTE_RENDU_chatgpt.md) et [passation](../PASSATION_2026-12-02_jumelle-chatgpt.md) disponibles. Continuer sur p1 avec les photos et une validation indépendante, ou lancer la supervision dès que le compte rendu Claude est présent.
