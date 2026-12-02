@@ -1,0 +1,32 @@
+durée 22.0 min
+22 sons × 20 clés ; 2640 copies authentiques, 880 falsifications
+
+1) Règle actuelle de l'appli (seuil 30), copies authentiques
+   copie                              fausse alerte  « inconnu »
+   MP3 ~64 kbit/s                           5 / 440      0 / 440
+   MP3 ~16 kbit/s                           2 / 440      0 / 440
+   Opus ~19 kbit/s (note vocale)            1 / 440      0 / 440
+   téléphone (8 kHz)                        2 / 440     11 / 440
+   volume -10 dB + souffle 30 dB            1 / 440      0 / 440
+   rognage 0,3 s début et fin              14 / 440     13 / 440
+   total                                   25 / 2640     24 / 2640
+   fausses alertes par clé : 3 0 0 2 2 1 1 1 1 1 4 0 4 1 0 1 0 0 3 0 (min 0, médiane 1.0, max 4, sur 132 copies par clé)
+   sons les plus touchés : Ring01 6, Ring04 4, en1 3, en4 3, Ring10 2, fr8 2, en2 1, fr1 1
+   falsifications (alerte / « inconnu ») :
+     0,6 s remplacées par un passage du même son 382 / 7  sur 440
+     1 s rendue muette                           354 / 20  sur 440
+
+2) Seuil refait, validation croisée à deux facteurs (clés ET sons séparés)
+   seuil   39.6 : fausses alertes 2/660, falsifications en alerte 162/220
+   seuil   44.0 : fausses alertes 0/660, falsifications en alerte 164/220
+   seuil   40.6 : fausses alertes 1/660, falsifications en alerte 159/220
+   seuil   44.0 : fausses alertes 0/660, falsifications en alerte 170/220
+   total : fausses alertes 3/2640, falsifications en alerte 655/880
+
+3) Part de la clé et du son dans le score « total » (log, copies authentiques reconnues)
+   MP3 ~64 kbit/s                     clé 0.04, son 0.79, reste (dont leur interaction) 0.17
+   MP3 ~16 kbit/s                     clé 0.22, son 0.17, reste (dont leur interaction) 0.62
+   Opus ~19 kbit/s (note vocale)      clé 0.10, son 0.36, reste (dont leur interaction) 0.54
+   téléphone (8 kHz)                  clé 0.18, son 0.28, reste (dont leur interaction) 0.54
+   volume -10 dB + souffle 30 dB      clé 0.12, son 0.58, reste (dont leur interaction) 0.30
+   rognage 0,3 s début et fin         clé 0.07, son 0.22, reste (dont leur interaction) 0.71

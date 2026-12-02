@@ -1,0 +1,51 @@
+{
+ "prompts_depuis_relecture": 1,
+ "seuil": 4,
+ "graine_seuil": 15998812363698065363,
+ "numero": 2,
+ "constat_attendu": false,
+ "branche_courante": "dep.canaux-son",
+ "parcours": null,
+ "prompts": [
+  {
+   "date": "2026-12-02T00:18:40",
+   "quoi": "Message de l'auteur : reprise du projet, règles de travail"
+  },
+  {
+   "date": "2026-12-02T00:23:35",
+   "quoi": "Cycle 1 : br.trad, premier essai synthétique"
+  },
+  {
+   "date": "2026-12-02T00:42:29",
+   "quoi": "Cycle 2 : br.cle-son, 20 clés"
+  },
+  {
+   "date": "2026-12-02T00:43:18",
+   "quoi": "Cycle 3 : br.canaux-son, dépendances deux à deux et à trois"
+  },
+  {
+   "date": "2026-12-02T00:45:23",
+   "quoi": "Cycle 4 : br.vote-cles, vote de 3 clés"
+  },
+  {
+   "date": "2026-12-02T01:00:00",
+   "quoi": "Cycle 5 : br.somme-verdict-son, fenêtres ⊕ continuité"
+  },
+  {
+   "date": "2026-12-02T01:14:13",
+   "quoi": "Message de l'auteur : 2 enregistrements, garder graphe.json, GitHub et passation"
+  },
+  {
+   "date": "2026-12-02T02:12:59",
+   "quoi": "Cycle : br.voix-reelles, mesure sur les vraies voix de l'auteur"
+  },
+  {
+   "date": "2026-12-02T02:23:37",
+   "quoi": "Message de l'auteur : publier, règle héréditaire des passations"
+  },
+  {
+   "date": "2026-12-02T02:25:25",
+   "quoi": "Message de l'auteur : créer la pull request"
+  }
+ ]
+}

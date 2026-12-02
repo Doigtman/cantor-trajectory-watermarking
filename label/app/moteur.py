@@ -20,9 +20,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
 
 from cantor_label import CantorAddressing, Canal, Schema, fingerprint, carte_pixels
-from cantor_label.empreinte import pack, unpack, N_CANON
+from cantor_label.empreinte import pack, unpack, normalize, N_CANON
 from cantor_label.verif import aligner, scores_par_canal, taux_par_niveau, profondeur_authenticite
-from cantor_label import son
+from cantor_label import son, continuite
 
 DATA = Path(os.environ.get("CANTOR_DATA", Path(__file__).resolve().parent.parent / "donnees"))
 DATA.mkdir(parents=True, exist_ok=True)
@@ -167,10 +167,10 @@ def _public(rec):
 
 
 # ---------- vérifier ----------
-def _rechercher(im, media="image"):
+def _rechercher(im, media="image", k=1):
     """Sans identifiant : on compare les niveaux 1-2 du canal d'index à tout le registre
-    du même média."""
-    best, best_s = None, -1.0
+    du même média. Renvoie les identifiants des k certificats les plus proches."""
+    notes = []
     q_par_version = {}
     with _db() as c:
         rows = c.execute("SELECT id, version, empreinte FROM certificats").fetchall()
@@ -183,9 +183,52 @@ def _rechercher(im, media="image"):
         q, ref = q_par_version[version], unpack(blob, sch)
         keys = [("moyenne", 1), ("moyenne", 2)]
         s = np.mean([np.mean(q[k][0][ref[k][2]] == ref[k][0][ref[k][2]]) for k in keys])
-        if s > best_s:
-            best, best_s = cid, s
-    return best, best_s
+        notes.append((float(s), cid))
+    notes.sort(key=lambda t: -t[0])
+    return [cid for _, cid in notes[:k]]
+
+
+# Une coupe ou une insertion décale tout ce qui suit : le bon certificat n'est plus toujours
+# le plus proche aux niveaux grossiers. Pour un son non reconnu, on essaie les premiers candidats.
+CANDIDATS_SON = 3
+
+
+def _montage_son(im, duree, cids):
+    """Cherche une coupe ou une insertion par rapport aux certificats `cids`.
+    -> (certificat, résultat de continuite.analyser) ou None."""
+    trouves = []
+    for cid in cids:
+        rec = certificat(cid)
+        if rec is None or VERSIONS.get(rec["version"], {}).get("media") != "son":
+            continue
+        sch = VERSIONS[rec["version"]]["schema"]
+        r = continuite.analyser(im, unpack(rec["empreinte"], sch), sch, duree)
+        if continuite.montage(r):
+            trouves.append((rec, r))
+    return max(trouves, key=lambda t: t[1]["accord2"]) if trouves else None
+
+
+def _reponse_montage(im, duree, rec, r):
+    """Verdict pour une coupe ou une insertion. Le recalage global n'a pas de sens ici (il ne
+    peut pas suivre le saut) : on montre la copie elle-même, avec une bande à l'endroit du montage."""
+    t0, t1, d = r["instant_s"], r["fin_s"], r["saut_s"]
+    col = lambda t: t / duree * N_CANON
+    bande = np.zeros(N_CANON)
+    a, b = int(col(t0)), int(np.ceil(col(t1)))
+    bande[max(0, a - 3):min(N_CANON, b + 3)] = 1.0
+    if r["type"] == "coupe":
+        quoi = f"Il manque probablement un passage d'environ {d:.1f} s, coupé vers {t0:.1f} s"
+    else:
+        quoi = f"Un passage d'environ {d:.1f} s a probablement été ajouté, vers {t0:.1f} s – {t1:.1f} s"
+    return {"verdict": "retouche", "media": "son",
+            "message": f"Montage détecté. {quoi} (en orange ; le temps, dans la copie, va de gauche à "
+                       "droite, les aigus sont en haut). Le reste n'a pas été contrôlé en détail.",
+            "certificat": _public(rec), "signature_valide": _sig_ok(rec),
+            "duree_s": round(duree, 2), "zone_temps_s": [round(t0, 1), round(t1, 1)],
+            "montage": {"type": r["type"], "duree_s": round(d, 2)},
+            "continuite": {"score": round(r["score"], 2), "accord": round(r["accord2"], 3)},
+            "alertes": {"continuite": round(r["score"], 2)},
+            "carte": _carte_png(normalize(im), None, bande)}
 
 
 def _carte_png(x, carte, profil=None):
@@ -216,8 +259,8 @@ def verifier(raw: bytes, cid: str | None = None, pcm: bytes | None = None):
                 "certificat": _public(rec), "signature_valide": _sig_ok(rec)}
 
     media, im, duree = _lire_media(raw, pcm)
-    if cid is None:
-        cid, _ = _rechercher(im, media)
+    candidats = [cid] if cid else _rechercher(im, media, CANDIDATS_SON if media == "son" else 1)
+    cid = candidats[0] if candidats else None
     rec = certificat(cid) if cid else None
     if rec is None or rec["version"] not in VERSIONS:
         return {"verdict": "inconnu", "message": "Aucun certificat correspondant dans le registre."}
@@ -233,6 +276,9 @@ def verifier(raw: bytes, cid: str | None = None, pcm: bytes | None = None):
     acc_fin = np.mean([taux[("moyenne", 3)][0], taux[("moyenne", 4)][0]])
     s_g, s_f = V["inconnu"]
     if acc_grossier < s_g or acc_fin < s_f:
+        m = _montage_son(im, duree, candidats) if media == "son" else None
+        if m:
+            return _reponse_montage(im, duree, *m)
         return {"verdict": "inconnu",
                 "message": "Le contenu ne correspond pas assez au certificat le plus proche.",
                 "proximite": round(float(acc_grossier), 3)}
@@ -244,6 +290,13 @@ def verifier(raw: bytes, cid: str | None = None, pcm: bytes | None = None):
     else:
         scores = scores_par_canal(ref, q, sch)
     alertes = {c: round(scores[c], 3) for c, s in V["seuils"].items() if scores[c] > s}
+    if media == "son" and not alertes:
+        # rien d'anormal fenêtre par fenêtre : reste à exclure une coupe ou une insertion.
+        # (S'il y a déjà une alerte, son explication est gardée : un remplacement peut
+        # ressembler à une petite insertion ; voir resultats/coupes.txt.)
+        m = _montage_son(im, duree, [cid])
+        if m:
+            return _reponse_montage(im, duree, *m)
     carte, _ = carte_pixels(ref, q, sch)
     prof = profondeur_authenticite({l: v for (c, l), v in taux.items() if c == "moyenne"})
     out = {"certificat": _public(rec), "signature_valide": _sig_ok(rec),

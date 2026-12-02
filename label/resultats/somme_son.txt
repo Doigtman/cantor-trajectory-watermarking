@@ -1,0 +1,18 @@
+durée 17.7 min
+1320 copies authentiques (10 clés × 22 sons × 6 copies)
+
+1) Fausses alertes, limites actuelles de l'appli, bon certificat connu
+   H_fenêtres seul                              12 / 1320
+   H_continuité seul (appliqué à toutes les copies) 1 / 1320
+   les deux sur la même copie                   0 / 1320 (attendu si indépendants : 0.01)
+   recombinés (au moins une alerte)             13 / 1320
+   Trop peu d'alertes d'un côté pour juger la dépendance des ALERTES : on regarde les SCORES.
+
+2) Dépendance des scores selon la clé, à son et copie fixés (permutation de clés entières)
+   toutes les copies                  corrélation des rangs +0.043, p = 0.6112 (132 strates)
+   MP3 ~64 kbit/s                     corrélation des rangs +0.100, p = 0.5167 (22 strates)
+   MP3 ~16 kbit/s                     corrélation des rangs -0.113, p = 0.3818 (22 strates)
+   Opus ~19 kbit/s (note vocale)      corrélation des rangs +0.147, p = 0.1914 (22 strates)
+   téléphone (8 kHz)                  corrélation des rangs +0.093, p = 0.4658 (22 strates)
+   volume -10 dB + souffle 30 dB      corrélation des rangs +0.137, p = 0.3168 (22 strates)
+   rognage 0,3 s début et fin         corrélation des rangs -0.106, p = 0.3133 (22 strates)

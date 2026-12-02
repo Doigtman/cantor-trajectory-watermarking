@@ -1,0 +1,33 @@
+durée 55.1 min
+46 extraits de 2 enregistrements (une seule voix) × 5 clés nouvelles
+
+1) Copies authentiques : fausses alertes (intervalle à 95 %, trop étroit car essais liés)
+   MP3 ~64 kbit/s                   fenêtres 0/230 = 0.0 % [0.0 ; 1.6]  continuité 0/230 = 0.0 % [0.0 ; 1.6]  signalé 0/230   « inconnu » 0
+   MP3 ~16 kbit/s                   fenêtres 4/230 = 1.7 % [0.5 ; 4.4]  continuité 0/230 = 0.0 % [0.0 ; 1.6]  signalé 4/230   « inconnu » 0
+   Opus ~19 kbit/s (note vocale)    fenêtres 1/230 = 0.4 % [0.0 ; 2.4]  continuité 0/230 = 0.0 % [0.0 ; 1.6]  signalé 1/230   « inconnu » 0
+   téléphone (8 kHz)                fenêtres 0/230 = 0.0 % [0.0 ; 1.6]  continuité 0/230 = 0.0 % [0.0 ; 1.6]  signalé 0/230   « inconnu » 4
+   volume -10 dB + souffle 30 dB    fenêtres 0/230 = 0.0 % [0.0 ; 1.6]  continuité 0/230 = 0.0 % [0.0 ; 1.6]  signalé 0/230   « inconnu » 0
+   rognage 0,3 s début et fin       fenêtres 19/230 = 8.3 % [5.0 ; 12.6] continuité 0/230 = 0.0 % [0.0 ; 1.6]  signalé 19/230   « inconnu » 0
+   TOTAL                            fenêtres 24/1380 = 1.7 % [1.1 ; 2.6] continuité 0/1380 = 0.0 % [0.0 ; 0.3] signalé 24/1380   « inconnu » 4
+   par enregistrement : {'a423': 10, 'a424': 14} ; par clé : {0: 18, 1: 1, 2: 0, 3: 3, 4: 2}
+
+2) Falsifications : signalées (fenêtres / continuité / au moins un) et « inconnu »
+   0,6 s remplacées par un passage du même son             215 /   0 / 215 sur 230   inconnu 0
+   1 s rendue muette                                       204 /   0 / 204 sur 230   inconnu 2
+   2 s remplacées par l'autre enregistrement (même voix)   218 /   0 / 218 sur 230   inconnu 4
+   1,5 s coupées                                             1 / 230 / 230 sur 230   inconnu 0
+   1,5 s insérées                                            0 / 230 / 230 sur 230   inconnu 0
+
+3) Vote « au moins 2 clés sur 3 » sur l'alerte fenêtres (continuité non comprise), tous les groupes de 3 clés
+   fausses alertes  1 clé   1.7 %   vote ≥2/3   0.1 %
+   détections       1 clé  55.5 %   vote ≥2/3  57.6 %
+
+4) Recherche sans identifiant (registre de 46 extraits, une clé) : bon certificat 1er / dans les 3 premiers
+   MP3 ~64 kbit/s                   46/46   46/46
+   MP3 ~16 kbit/s                   45/46   46/46
+   Opus ~19 kbit/s (note vocale)    46/46   46/46
+   téléphone (8 kHz)                45/46   45/46
+   volume -10 dB + souffle 30 dB    46/46   46/46
+   rognage 0,3 s début et fin       45/46   46/46
+
+5) Extrait jamais labellisé, comparé au plus proche des autres (même voix) : accepté comme connu 0/46, pris pour un montage 0/46 ; accord grossier max 0.821 (seuil 0,845)

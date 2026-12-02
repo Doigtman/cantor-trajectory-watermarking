@@ -1,0 +1,33 @@
+22 sons, 3 clés ; 396 copies authentiques, 198 comparaisons de sons inconnus (3 par son)
+Scores des copies authentiques, les plus hauts : 0.4, 0.3, 0.3, 0.3, 0.3, 0.3
+  clé 0 : max 0.4
+  clé 1 : max 0.3
+  clé 2 : max 0.0
+  MP3 ~64 kbit/s                   max 0.3
+  MP3 ~16 kbit/s                   max 0.2
+  Opus ~19 kbit/s (note vocale)    max 0.3
+  téléphone (8 kHz)                max 0.3
+  volume -10 dB + souffle 30 dB    max 0.4
+  rognage 0,3 s début et fin       max 0.3
+Inconnus : score max 9.2, accord2 max 0.26
+Limites fixées sur la moitié 1 : score > 0.33, accord2 > 0.237
+Limites fixées sur la moitié 2 : score > 0.42, accord2 > 0.260
+
+Fausses alarmes (autre moitié) : 1/396   inconnus pris pour un montage : 3/198
+Limites fixes de l'appli (score > 1.5, accord2 > 0.3) : fausses alarmes 0/396, inconnus 0/198
+  2 s remplacées par un autre son : pris pour une coupe ou une insertion 6/66
+  0,6 s remplacées par un passage du même son : pris pour une coupe ou une insertion 0/66
+  1 s rendue muette : pris pour une coupe ou une insertion 1/66
+
+montage                      détecté  bon type  à 0,5 s  limites appli  certificat 1er  dans les 3
+coupe 1.5 s, direct            65/66        65       65          63/66              48          63
+coupe 1.5 s, Opus              65/66        64       64          61/66              47          62
+coupe 0.5 s, direct            63/66        63       63          61/66              66          66
+coupe 0.5 s, Opus              63/66        63       63          60/66              66          66
+insertion 1.5 s, direct        66/66        66       66          66/66              46          60
+insertion 1.5 s, Opus          66/66        66       66          66/66              48          60
+insertion 0.5 s, direct        66/66        66       66          66/66              65          66
+insertion 0.5 s, Opus          66/66        66       66          66/66              65          66
+(bon type et instant : comptés parmi les détections ; « limites appli » : avec les limites fixes ; certificat 1er / dans les 3 : rang sans identifiant,
+ par les niveaux 1-2, comme dans l'appli ; la détection, elle, suppose le bon certificat)
+durée de l'expérience : 6.7 min
