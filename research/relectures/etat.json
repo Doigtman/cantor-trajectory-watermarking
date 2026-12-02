@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 2,
+ "prompts_depuis_relecture": 3,
  "seuil": 5,
  "graine_seuil": 3308025489187096179,
  "numero": 8,
@@ -161,6 +161,10 @@
   {
    "date": "2026-12-02T18:31:50",
    "quoi": "Rognage accepté si dit ; passer le flambeau, branches jumelles Claude/ChatGPT, modules de maths pures"
+  },
+  {
+   "date": "2026-12-02T18:38:11",
+   "quoi": "Jumelles : demander sons et images, autonomie, supervision croisée"
   }
  ]
 }

@@ -15,15 +15,16 @@ Au départ, les deux branches ont **exactement le même contenu** (même commit)
 2. **ChatGPT :** ouvrir https://chatgpt.com/codex, choisir le même dépôt et la branche `jumelle/chatgpt-2026-12-02`.
 3. Dans les deux, coller **la même phrase** :
 
-   > Lis research/JUMELLES.md puis suis CLAUDE.md (ou AGENTS.md). Travaille seulement sur ta branche jumelle et pousse tes résultats sur elle.
+   > Lis research/JUMELLES.md puis suis CLAUDE.md (ou AGENTS.md). Travaille seulement sur ta branche jumelle et pousse tes résultats sur elle. Sois le plus autonome possible. Demande-moi des sons et des images quand il t'en faut. Plus tard, toi et l'instance jumelle vous superviserez l'une l'autre : ton but sera d'être un meilleur superviseur que l'autre n'est créateur (voir la section « Supervision croisée »).
 
 4. Pour comparer : sur GitHub, page « Compare », `jumelle/claude-2026-12-02...jumelle/chatgpt-2026-12-02`, ou demander à une troisième session de lire les deux fichiers `research/jumelles/COMPTE_RENDU_*.md`.
 
 Le nom exact des menus peut changer selon les versions des deux services : il faut seulement choisir le dépôt et la branche.
 
 ## Règles pour chaque instance jumelle
-1. **Indépendance.** Ne pas lire l'autre branche jumelle, ni ses commits, ni ses résultats, tant que l'auteur n'a pas demandé la comparaison.
-2. **Sa branche seulement.** Travailler et pousser uniquement sur sa propre branche jumelle. Ne jamais pousser sur `main`, sur `exploration/hyperprompts-cantor` ni sur l'autre jumelle. Pousser sur sa propre branche jumelle est autorisé par l'auteur pour ce travail ; tout le reste de `REGLES_DE_TRAVAIL.md` § 2 s'applique.
+1. **Indépendance.** Ne pas lire l'autre branche jumelle, ni ses commits, ni ses résultats, avant la phase de supervision croisée (section suivante).
+2. **Autonomie maximale (souhait de l'auteur, 2 décembre).** Enchaîner les cycles sans attendre ; ne poser une question que si c'est vraiment nécessaire. Pousser sur **sa propre branche jumelle** est autorisé par l'auteur pour ce travail, sans redemander à chaque fois. Ne jamais pousser sur `main`, sur `exploration/hyperprompts-cantor` ni sur l'autre jumelle. Le reste de `REGLES_DE_TRAVAIL.md` § 2 s'applique : accord de l'auteur, une action à la fois, pour fusionner, payer, créer un compte, envoyer un message, supprimer quelque chose de difficile à récupérer, toucher aux clés ou sortir du projet.
+2 bis. **Demander des sons et des images à l'auteur.** Il peut en fournir (voix, vidéos, photos). Dire précisément ce qu'il faut (durée, type, nombre, pourquoi). En attendant sa réponse, ne pas bloquer : continuer avec des données synthétiques ou libres de droits. Ses enregistrements personnels ne vont jamais dans le dépôt, seulement les chiffres.
 3. **Mêmes règles que tout le projet** : `research/REGLES_DE_TRAVAIL.md` (graphe unique, degrés, sommes directes, relectures aléatoires, passations héréditaires), `research/GUIDE_INSTANCES.md`.
 4. **Python** : `python outils/...` (ou `python3`). Les outils `outils/*.py` n'utilisent que la bibliothèque standard. Les expériences demandent `pip install -r label/requirements.txt` plus `scikit-image matplotlib`.
 5. **Matériel** : les sons de test et les voix de l'auteur ne sont pas dans le dépôt. Fabriquer des signaux synthétiques difficiles ou utiliser des données libres de droits (noter source et licence).
@@ -35,3 +36,19 @@ Tirage de la passation du soir : **choix libre**. Pour que la comparaison ait un
 > **`br.code-fractal-signe`, étape p1**, en s'appuyant sur un module de maths pures (`research/MODULES_MATH.md`) : sur quelques images libres de droits, calculer un code fractal (bloc → bloc source, transformation, contraste, luminosité), puis l'erreur de collage par bloc après (a) compression JPEG, (b) décalage d'un pixel, (c) retouche locale. Dire avant l'essai quelle décision il éclaire. La retouche ressort-elle nettement au-dessus de la compression ?
 
 Une instance peut s'en écarter : elle note pourquoi, et cet écart est lui-même un résultat de la comparaison. Ensuite, au plus 5 cycles, puis un bilan court, comme le veulent les règles.
+
+## Supervision croisée (souhait de l'auteur, 2 décembre 2026)
+**L'idée de l'auteur, à garder telle quelle :** à un certain stade, les deux instances se supervisent l'une l'autre, en concurrence mais **dans le but d'améliorer**. Le but de chacune est d'être **un meilleur superviseur que l'autre n'est créateur**, « quoi que ça puisse vouloir dire et quelle que soit la façon dont on pourrait mesurer ça ». Le sens exact et la mesure ne sont pas fixés par l'auteur : ne pas les trancher à sa place, mais proposer des lectures.
+
+**Quand :** dès que la branche de l'autre contient son compte rendu (`research/jumelles/COMPTE_RENDU_<autre>.md`). Le vérifier sans rien lire d'autre, par exemple avec `git ls-remote` puis `git fetch origin jumelle/<autre>-2026-12-02` et `git ls-tree`. Avant ce moment, l'indépendance s'applique.
+
+**Comment :**
+- Lire la branche de l'autre **sans jamais y pousser**. Écrire la supervision sur sa propre branche : `research/jumelles/SUPERVISION_<soi>_sur_<autre>.md`.
+- Pour chaque point : ce qui est faux ou non prouvé, avec la preuve (commande relancée, chiffre recalculé, passage cité en `commit:chemin`) ; ce qui manque ; ce qui est bon et mérite d'être repris. Ne jamais être complaisant, ni dénigrer sans preuve.
+- Proposer des corrections et des essais. L'autre instance les lit et répond dans sa propre branche, puis le cycle reprend.
+
+**Lectures possibles de « meilleur superviseur que l'autre n'est créateur »** (propositions de l'agent, non décidées) :
+1. Les erreurs trouvées chez l'autre et confirmées (par l'autre, ou en relançant le calcul) pèsent plus que les erreurs que l'autre trouve chez soi.
+2. Les corrections proposées améliorent un résultat mesuré de l'autre (moins de fausses alertes, plus de détections) davantage que l'autre n'a amélioré son propre point de départ.
+3. Un tiers (l'auteur ou une troisième session) juge, sans savoir qui a écrit quoi.
+Chaque instance note la lecture qu'elle retient et pourquoi ; l'auteur tranchera s'il le souhaite.

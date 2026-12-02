@@ -15,7 +15,7 @@ Ordre de lecture : `CLAUDE.md` (ou `AGENTS.md`), `research/REGLES_DE_TRAVAIL.md`
 - Trad n'est pas « l'arme du faussaire » : objet mathématique, constructible par n'importe qui (Kerckhoffs).
 - Les instances suivantes **doivent pouvoir tirer parti des modules de maths pures** : trad et ses deux homologues, le lecteur de tatouage et l'évaluateur de partition (`research/MODULES_MATH.md`).
 - Mélanger toutes les idées (carte en couches : `GUIDE_INSTANCES.md` § 4).
-- Comparer Claude et ChatGPT sur des branches jumelles distinctes de la branche hyperprompt (`research/JUMELLES.md`).
+- Comparer Claude et ChatGPT sur des branches jumelles distinctes de la branche hyperprompt (`research/JUMELLES.md`). Les jumelles sont le plus autonomes possible, demandent à l'auteur des sons et des images, puis se supervisent l'une l'autre : le but de chacune est d'être un meilleur superviseur que l'autre n'est créateur (sens et mesure non fixés par l'auteur).
 
 ## 3. Branches nouvelles (toutes « pressenties »)
 `br.cles-multiples`, `br.sans-confiance`, `br.partition-par-fichier`, `br.bords-courbes`, `br.zone-garantie`, `br.scene-parallele`, `br.code-fractal-signe` ; modules `mod.lecteur-tatouage`, `mod.evaluateur-partition` ; dépendance `dep.modules-math` (statut « inconnu ») ; terme `terme.client`.
