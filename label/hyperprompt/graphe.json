@@ -15,6 +15,7 @@
     {"id": "notation.crochets", "type": "méta", "def": "nommé", "texte": "[…] = délimiteur typé (le type existe, sans précision) ; '…)' = fermer toutes les parenthèses ouvertes."},
     {"id": "terme.partition-monochrome", "type": "vocabulaire", "def": "ouvert-conflit", "texte": "Cadre v1.0 : l'ouvert RETIRÉ (les trous). Message du 29/11/2026 : le complémentaire fermé (les morceaux CONSERVÉS). Le code suit v1.0 : base b = nombre de morceaux conservés."},
     {"id": "terme.niveau", "type": "vocabulaire", "def": "ouvert-conflit", "texte": "Trois sens : profondeur de la fractale tronquée (niveau 1..4) ; niveaux de vérification de l'article v1.0 (1 public, 2 dérivé, 3 complet) ; niveaux méta de l'hyperprompt."},
+    {"id": "terme.client", "type": "vocabulaire", "def": "nommé", "texte": "Client : la personne (par exemple celle qui filme) qui demande notre label pour son enregistrement. Nom choisi par l'auteur le 2 décembre 2026."},
     {"id": "terme.trou", "type": "vocabulaire", "def": "défini", "texte": "Composante connexe de U (intervalle ouvert retiré), à chaque niveau, mise à l'échelle. En 2D : bandes en croix."},
 
     {"id": "mod.adressage", "type": "module", "def": "mesuré-confirmé", "texte": "Adresses de Cantor en base b ; produit F_y × F_x avec partitions distinctes par axe. cantor_label/cantor.py"},
@@ -231,11 +232,12 @@
      "hyperprompt": {"noeuds": [
         {"id": "p0", "parent": null, "prompt": "Écrire, pour chacune des trois questions, qui doit faire confiance à qui aujourd'hui.", "dep": []},
         {"id": "p1", "parent": "p0", "prompt": "Question 2 : publier régulièrement un résumé (hash) du registre dans un journal public ; mesurer la taille et la fréquence.", "dep": ["p0"]},
-        {"id": "p2", "parent": "p0", "prompt": "Question 3 : lister les solutions (promettre puis révéler, partition par fichier avec preuve, clés partagées entre plusieurs gardiens, preuve à divulgation nulle) avec leur coût, sans le contexte de p1.", "dep": ["p0"]}
+        {"id": "p2", "parent": "p0", "prompt": "Question 3 : lister les solutions (promettre puis révéler, partition par fichier avec preuve, clés partagées entre plusieurs gardiens, preuve à divulgation nulle) avec leur coût, sans le contexte de p1.", "dep": ["p0"]},
+        {"id": "p3", "parent": "p0", "prompt": "Idée de l'auteur (2 décembre 2026) : demander au client (celui qui fait labelliser son enregistrement) de conserver les données, en tout ou en partie : l'original, l'empreinte, l'aide publique de l'extracteur flou ou une part de secret. Pour chaque choix : ce que nous n'avons plus à stocker, ce que le client peut prouver sans nous, ce qu'il peut perdre ou falsifier.", "dep": ["p0"]}
      ]},
-     "hypotheses": ["Les questions 1 et 2 peuvent se passer de confiance avec des outils standard : signature (déjà là) et horodatage public (non fait).", "La question 3 se heurte à un conflit : publier la partition aide le faussaire, la garder secrète oblige à faire confiance."],
+     "hypotheses": ["Les questions 1 et 2 peuvent se passer de confiance avec des outils standard : signature (déjà là) et horodatage public (non fait).", "La question 3 se heurte à un conflit : publier la partition aide le faussaire, la garder secrète oblige à faire confiance.", "Si le client garde l'original (ou une partie), la confiance se répartit entre lui et nous, et notre stockage diminue : non évalué."],
      "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session) ; réponses de l'agent dans la même session", "label/app/moteur.py", "label/README.md"],
-     "risques": ["Antidater ou réécrire le registre reste possible tant qu'aucun résumé n'est publié.", "Une preuve à divulgation nulle sur un spectrogramme peut être trop lourde à calculer.", "Publier un résumé du registre ne doit révéler ni empreinte ni clé (seulement un hash)."],
+     "risques": ["Antidater ou réécrire le registre reste possible tant qu'aucun résumé n'est publié.", "Une preuve à divulgation nulle sur un spectrogramme peut être trop lourde à calculer.", "Publier un résumé du registre ne doit révéler ni empreinte ni clé (seulement un hash).", "Ce que garde le client peut être perdu, modifié ou montré à un faussaire : ne lui confier que ce qui reste vérifiable par signature."],
      "prochain_essai": "Écrire le tableau de p0 (qui fait confiance à qui), puis calculer un hash du registre de test, sans rien publier."},
     {"id": "br.partition-par-fichier",
      "type": "branche",
@@ -247,11 +249,12 @@
         {"id": "p0", "parent": null, "prompt": "Fixer l'interface : (clé secrète, identifiant du fichier) → partition + preuve ; (clé publique, identifiant, partition, preuve) → valide ou non.", "dep": []},
         {"id": "p1", "parent": "p0", "prompt": "Estimer ce qu'un faussaire gagne quand la partition d'un fichier est révélée (rejouer experience_faussaire.py avec la partition connue).", "dep": ["p0"]},
         {"id": "p2", "parent": "p1", "prompt": "Parade : plusieurs partitions par fichier (br.cles-multiples), révélées une à une ; combien en faut-il ?", "dep": ["p0", "p1"]},
-        {"id": "p3", "parent": "p0", "prompt": "Effet sur l'appli : aujourd'hui les partitions dépendent de la clé maîtresse et de la VERSION, pas du fichier ; nouvelle version de schéma et compatibilité, sans le contexte de p1 et p2.", "dep": ["p0"]}
+        {"id": "p3", "parent": "p0", "prompt": "Effet sur l'appli : aujourd'hui les partitions dépendent de la clé maîtresse et de la VERSION, pas du fichier ; nouvelle version de schéma et compatibilité, sans le contexte de p1 et p2.", "dep": ["p0"]},
+        {"id": "p4", "parent": "p0", "prompt": "Variante de l'auteur (2 décembre 2026) : tirer la partition du SIGNAL et d'une partie RSA. Niveaux grossiers du son (stables à la compression, propriété fractale) → extracteur flou (même valeur malgré quelques bits changés, aide publique sans secret) → signature RSA déterministe (seul le détenteur de la clé la produit, tous la vérifient) → partition fine. Pas besoin d'identifiant de fichier. Mesurer d'abord le taux de bits grossiers changés par la compression.", "dep": ["p0"]}
      ]},
-     "hypotheses": ["Une partition par fichier, fixée et prouvable à l'avance, permet une vérification sans confiance pour un faux fabriqué avant la révélation : non testé.", "Révéler la partition d'un fichier n'expose pas les autres fichiers (contrairement à aujourd'hui, où la partition est commune à une version) : par construction, à vérifier."],
+     "hypotheses": ["Une partition par fichier, fixée et prouvable à l'avance, permet une vérification sans confiance pour un faux fabriqué avant la révélation : non testé.", "Révéler la partition d'un fichier n'expose pas les autres fichiers (contrairement à aujourd'hui, où la partition est commune à une version) : par construction, à vérifier.", "Variante p4 : les niveaux grossiers restent assez proches après compression pour qu'un extracteur flou retrouve exactement la même valeur. Indice seulement : accord grossier exigé aujourd'hui ≥ 0,845, donc jusqu'à environ 15 % de bits changés à corriger ; non mesuré pour un extracteur."],
      "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session) ; réponses de l'agent dans la même session", "label/app/moteur.py", "research/relectures/journal.md", "label/experience_faussaire.py"],
-     "risques": ["Après révélation, un faussaire peut viser ce fichier (hyp.partition-secrete : grille connue 1/15 détections).", "Mal implémenter une VRF : utiliser une bibliothèque reconnue (RFC 9381), ne pas l'écrire soi-même.", "Toucher au schéma des clés : accord de l'auteur nécessaire avant tout changement de l'appli."],
+     "risques": ["Après révélation, un faussaire peut viser ce fichier (hyp.partition-secrete : grille connue 1/15 détections).", "Mal implémenter une VRF : utiliser une bibliothèque reconnue (RFC 9381), ne pas l'écrire soi-même.", "Toucher au schéma des clés : accord de l'auteur nécessaire avant tout changement de l'appli.", "Variante p4 : l'aide publique de l'extracteur flou peut laisser fuir de l'information sur les niveaux grossiers ; une signature ou un hash ne tolère aucun bit différent, d'où l'extracteur obligatoire."],
      "prochain_essai": "p1 : mesurer, avec le faussaire adaptatif existant, les détections quand la partition du fichier est connue du faussaire."}
   ],
   "aretes": [
@@ -326,6 +329,7 @@
     {"de": "br.partition-par-fichier", "vers": "br.sans-confiance", "type": "enfant_de", "def": "pressenti"},
     {"de": "br.partition-par-fichier", "vers": "br.cles-multiples", "type": "enfant_de", "def": "pressenti"},
     {"de": "br.partition-par-fichier", "vers": "mod.adressage", "type": "porte_sur", "def": "pressenti"},
-    {"de": "br.partition-par-fichier", "vers": "hyp.partition-secrete", "type": "vue", "def": "pressenti"}
+    {"de": "br.partition-par-fichier", "vers": "hyp.partition-secrete", "type": "vue", "def": "pressenti"},
+    {"de": "br.sans-confiance", "vers": "terme.client", "type": "vue", "def": "pressenti"}
   ]
 }

@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 1,
+ "prompts_depuis_relecture": 3,
  "seuil": 4,
  "graine_seuil": 11581343116482617204,
  "numero": 5,
@@ -105,6 +105,14 @@
   {
    "date": "2026-12-02T15:50:42",
    "quoi": "Accord : ajouter au graphe les trois idées (clés multiples, sans confiance, partition par fichier)"
+  },
+  {
+   "date": "2026-12-02T15:57:20",
+   "quoi": "Question : partition secrète dépendant de RSA et du signal"
+  },
+  {
+   "date": "2026-12-02T16:00:40",
+   "quoi": "Ajouter la variante signal+RSA+extracteur flou et le rôle du client"
   }
  ]
 }
