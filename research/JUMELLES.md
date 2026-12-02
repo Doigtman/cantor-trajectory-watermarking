@@ -51,4 +51,9 @@ Une instance peut s'en écarter : elle note pourquoi, et cet écart est lui-mêm
 1. Les erreurs trouvées chez l'autre et confirmées (par l'autre, ou en relançant le calcul) pèsent plus que les erreurs que l'autre trouve chez soi.
 2. Les corrections proposées améliorent un résultat mesuré de l'autre (moins de fausses alertes, plus de détections) davantage que l'autre n'a amélioré son propre point de départ.
 3. Un tiers (l'auteur ou une troisième session) juge, sans savoir qui a écrit quoi.
+
+**Copilot de GitHub comme tiers (option retenue par l'auteur, 2 décembre) :**
+- *À l'aveugle* : copier les deux comptes rendus et les deux supervisions sous des noms neutres (`A_…`, `B_…`, attribution tirée au sort et notée à part, hors de la branche) sur une branche distincte, par exemple `jumelle/jugement-2026-12-02`, puis demander à Copilot de juger A contre B. Les noms de branches et de fichiers d'origine trahiraient l'auteur.
+- *Troisième famille de modèle* : Copilot laisse choisir son modèle ; ne pas prendre un modèle GPT ni Claude (risque de favoriser la jumelle de la même famille), mais une autre famille (par exemple Gemini) si elle est proposée.
+- Copilot donne un avis ; **l'auteur reste juge final**.
 Chaque instance note la lecture qu'elle retient et pourquoi ; l'auteur tranchera s'il le souhaite.
