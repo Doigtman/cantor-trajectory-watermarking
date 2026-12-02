@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 1,
+ "prompts_depuis_relecture": 2,
  "seuil": 4,
  "graine_seuil": 15712085631411953441,
  "numero": 9,
@@ -170,6 +170,10 @@
   {
    "date": "2026-12-02T18:44:57",
    "quoi": "Jumelles alliées, Copilot quand utile, bonne conduite ; lancer tout en même temps"
+  },
+  {
+   "date": "2026-12-02T18:47:47",
+   "quoi": "Accord de publier ; relecture fractale pour ChatGPT et le juge"
   }
  ]
 }

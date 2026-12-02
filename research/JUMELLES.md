@@ -56,6 +56,7 @@ Une instance peut s'en écarter : elle note pourquoi, et cet écart est lui-mêm
 - *À l'aveugle* : copier les deux comptes rendus et les deux supervisions sous des noms neutres (`A_…`, `B_…`, attribution tirée au sort et notée à part, hors de la branche) sur une branche distincte, par exemple `jumelle/jugement-2026-12-02`, puis demander à Copilot de juger A contre B. Les noms de branches et de fichiers d'origine trahiraient l'auteur.
 - *Troisième famille de modèle* : Copilot laisse choisir son modèle ; ne pas prendre un modèle GPT ni Claude (risque de favoriser la jumelle de la même famille), mais une autre famille (par exemple Gemini) si elle est proposée.
 - Copilot donne un avis ; **l'auteur reste juge final**.
+- Consignes du juge : `.github/copilot-instructions.md`. Le juge applique lui aussi la **relecture aléatoire fractale** (tirage par `outils/relecture.py`, jamais refait) ; s'il ne peut pas lancer le script, l'instance qui le sollicite fait le tirage pour lui et le lui donne.
 
 **Saisir Copilot dès que c'est utile (auteur, 2 décembre).** Chaque instance peut demander l'avis de Copilot quand elle le juge opportun, sans attendre la fin : par exemple en ouvrant, depuis sa branche, une pull request **en brouillon** vers `exploration/hyperprompts-cantor`, titrée `[NE PAS FUSIONNER] avis demandé : …`, et en demandant la relecture de Copilot. Si l'outil ne le permet pas, le noter et demander à l'auteur. Garder chaque avis reçu (fichier dans `research/jumelles/`).
 
