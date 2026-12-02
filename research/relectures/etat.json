@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 0,
+ "prompts_depuis_relecture": 1,
  "seuil": 5,
  "graine_seuil": 14055745173797060016,
  "numero": 13,
@@ -238,6 +238,10 @@
   {
    "date": "2026-12-02T21:29:30",
    "quoi": "Cycle : lancement local, libellés de verdict et test intégré"
+  },
+  {
+   "date": "2026-12-02T21:33:50",
+   "quoi": "Cycle : scores par canal sur les deux pistes vidéo, seuil descriptif fixe"
   }
  ]
 }

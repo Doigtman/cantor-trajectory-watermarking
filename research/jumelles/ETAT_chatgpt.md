@@ -29,3 +29,7 @@ Les moyennes de quadrants centrées localisent 18/18 réflexions de bloc. Le col
 ## Pilote local téléchargeable
 
 Priorité donnée au parcours de l’utilisateur après relecture de la feuille de route et des bilans. Le lanceur Windows ouvre l’appli sur 127.0.0.1. Le moteur conserve ses seuils, ses identifiants de verdict et ses certificats. L’interface décrit les alertes et annonce la limite du rognage audio. Les essais HTTP avec registre temporaire passent pour le WAV original, une coupe centrale d’une seconde, le PNG original et sa copie JPEG. Lanceur Python testé, démarrage du fichier CMD et installation des dépendances sur Windows à vérifier. Aucun média personnel dans la livraison. Relecture n° 13 consignée. La reprise recherche sur `br.canaux-son` reste indiquée dans la passation précédente.
+
+## Canaux audio sur pistes courtes
+
+L’essai demandé par la passation est réalisé dans [CANAUX_VIDEO_chatgpt.md](CANAUX_VIDEO_chatgpt.md). Avec le repère descriptif 30 par canal, aucun déclenchement simultané de deux canaux. Le total dépasse 30 sur 2/16 montages et 1/20 témoins. Prochain essai distinct : comparer, sur les rognages, le recalage commun au décalage connu. Le compte rendu de Claude était absent à la vérification par noms.

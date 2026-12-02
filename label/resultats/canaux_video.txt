@@ -1,0 +1,52 @@
+Seuil descriptif strict > 30. Colonnes : moyenne, texture, orientation, total.
+1000 piste 1 original :  -0.89  -1.39  -1.00  -2.28
+1000 piste 1 gain -6 dB :  -0.89  -1.39  -1.00  -2.28
+1000 piste 1 rééchantillonné :  -0.89  -1.39  -1.00  -2.28
+1000 piste 1 coupe 0.5 s :  12.35   5.59   9.15  14.42
+1000 piste 1 insertion 0.5 s :  10.81  13.77  10.66  17.87
+1000 piste 1 coupe 1.5 s :   6.62   6.38   3.50   5.69
+1000 piste 1 insertion 1.5 s :   6.93   4.95   3.72   7.47
+1000 piste 1 rognage début 0,3 s :   3.92  17.70  11.80  14.64
+1000 piste 1 rognage fin 0,3 s :  12.20  20.43  14.24  18.57
+1000 piste 2 original :  -0.57  -0.85  -1.09  -1.98
+1000 piste 2 gain -6 dB :  -0.57  -0.85  -1.09  -1.98
+1000 piste 2 rééchantillonné :  -0.57  -0.85  -1.09  -1.98
+1000 piste 2 coupe 0.5 s :  16.78  14.00  11.63  21.69
+1000 piste 2 insertion 0.5 s :  12.76   8.53  11.04  17.37
+1000 piste 2 coupe 1.5 s :  13.85  14.21   7.90  15.62
+1000 piste 2 insertion 1.5 s :   9.46  12.73   9.45  14.53
+1000 piste 2 rognage début 0,3 s :   5.14  25.12  24.86  24.24
+1000 piste 2 rognage fin 0,3 s :  18.80  24.29  28.37  33.71
+1001 piste 1 original :  -1.16  -0.75  -0.97  -2.31
+1001 piste 1 gain -6 dB :  -1.16  -0.75  -0.97  -2.31
+1001 piste 1 rééchantillonné :  -1.16  -0.75  -0.97  -2.31
+1001 piste 1 coupe 0.5 s :  11.27  15.95   6.77  13.18
+1001 piste 1 insertion 0.5 s :   7.78  14.25   7.00  13.22
+1001 piste 1 coupe 1.5 s :   5.66   5.80   4.17   8.04
+1001 piste 1 insertion 1.5 s :   5.57   7.05   4.01   7.25
+1001 piste 1 rognage début 0,3 s :   7.45   1.45   5.53   9.06
+1001 piste 1 rognage fin 0,3 s :  24.19  17.25  19.57  24.20
+1001 piste 2 original :  -0.42  -0.46  -0.62  -1.30
+1001 piste 2 gain -6 dB :  -0.42  -0.46  -0.62  -1.30
+1001 piste 2 rééchantillonné :  -0.42  -0.46  -0.62  -1.30
+1001 piste 2 coupe 0.5 s :  14.79  28.78  16.73  30.91
+1001 piste 2 insertion 0.5 s :  24.71  38.49  10.68  35.96
+1001 piste 2 coupe 1.5 s :  10.39  10.37  15.48  17.04
+1001 piste 2 insertion 1.5 s :   7.41   8.95   7.93   9.11
+1001 piste 2 rognage début 0,3 s :  18.35   3.48   9.71  21.40
+1001 piste 2 rognage fin 0,3 s :  21.71  17.13  14.98  24.39
+copie : 20 essais, motifs (3 canaux, total)
+  0000 : 19
+  0001 : 1
+  moyenne × texture : 0 conjoint(s), 0 désaccord(s)
+  moyenne × orientation : 0 conjoint(s), 0 désaccord(s)
+  texture × orientation : 0 conjoint(s), 0 désaccord(s)
+  Trois conjoints : 0
+montage : 16 essais, motifs (3 canaux, total)
+  0000 : 14
+  0001 : 1
+  0101 : 1
+  moyenne × texture : 0 conjoint(s), 1 désaccord(s)
+  moyenne × orientation : 0 conjoint(s), 0 désaccord(s)
+  texture × orientation : 0 conjoint(s), 1 désaccord(s)
+  Trois conjoints : 0
