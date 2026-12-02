@@ -1,5 +1,7 @@
 # Passation de session — 2 décembre 2026
 
+> **Remplacée le soir même** par [`PASSATION_2026-12-02_soir.md`](PASSATION_2026-12-02_soir.md). Ce fichier reste valable pour le détail des mesures.
+
 Pour l'instance suivante. À lire d'abord : `CLAUDE.md` (racine), puis `research/REGLES_DE_TRAVAIL.md` (règles de l'auteur), puis ce fichier, puis `research/bilans/2026-12-02.md`.
 Faits, hypothèses, mesures et décisions restent séparés ; les résultats négatifs restent.
 
