@@ -39,3 +39,7 @@ L’essai demandé par la passation est réalisé dans [CANAUX_VIDEO_chatgpt.md]
 Prototype mathématique autonome dans `maths/trad/`. Une extension de grille affine est promue sur validation, la suivante est rejetée. Sur le lot séparé : 14/48 à 36/48 identifications correctes, et 0/120 à 1/120 alertes sur bruit. Voir le protocole et la suite dans `maths/trad/README.md`.
 
 `Trad.restreindre` permet maintenant de choisir sous une contrainte dure sur la partition monochrome. Un exemple reproductible passe d’« ambigu » à « identifié » par symétrie, avec score et seuil inchangés. La relecture n° 14 est consignée.
+
+## Supervision croisée
+
+Le compte rendu Claude est disponible. La [première supervision](SUPERVISION_chatgpt_sur_claude.md) reproduit l’effet de la persistance vidéo et propose deux corrections de mesure. Suite : comparer une règle figée sur des prises indépendantes ou examiner le volet audio de Claude.

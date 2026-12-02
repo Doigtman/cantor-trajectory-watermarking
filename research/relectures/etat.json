@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 0,
+ "prompts_depuis_relecture": 1,
  "seuil": 4,
  "graine_seuil": 6758038807422479857,
  "numero": 14,
@@ -265,6 +265,10 @@
   {
    "date": "2026-12-02T21:47:03",
    "quoi": "Cycle br.trad : restriction de la famille et test d’identifiabilité"
+  },
+  {
+   "date": "2026-12-02T22:54:34",
+   "quoi": "Cycle : supervision croisée de l’expérience vidéo H.264 de Claude"
   }
  ]
 }
