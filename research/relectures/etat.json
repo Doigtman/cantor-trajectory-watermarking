@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 0,
+ "prompts_depuis_relecture": 1,
  "seuil": 4,
  "graine_seuil": 15998812363698065363,
  "numero": 2,
@@ -42,6 +42,10 @@
   {
    "date": "2026-12-02T02:23:37",
    "quoi": "Message de l'auteur : publier, règle héréditaire des passations"
+  },
+  {
+   "date": "2026-12-02T02:25:25",
+   "quoi": "Message de l'auteur : créer la pull request"
   }
  ]
 }
