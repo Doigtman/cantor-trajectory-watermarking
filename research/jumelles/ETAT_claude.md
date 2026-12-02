@@ -15,7 +15,8 @@ Deux vidéos de l'auteur (webcam, 2 décembre, 20 h 44), lues sur son PC. Jamais
 - [x] Cycle 1 : `br.code-fractal-signe` p1 → négatif : un témoin signé de même taille (4 moyennes par bloc) localise mieux les retouches ; le fractal résiste bien à JPEG (`label/resultats/code_fractal.txt`).
 - [x] Cycle 2 : son des deux vidéos (`label/resultats/voix_videos.txt`). A) sons étrangers : accord grossier max 0,732 < 0,845, 0/10 acceptés ; mais l'accord fin passe son seuil 8 fois sur 10 (seul le grossier protège). B) sons courts : 1/60 alerte à tort (rognage), 49/50 falsifications vues. Partie B non indépendante (titre ChatGPT vu).
 - [x] Cycle 3 : témoin signé simple sous vrai réencodage H.264 des vidéos (`label/resultats/temoin_video.txt`) : avec persistance >= 8 images, 0 image accusée à tort jusqu'à CRF 30 ; copie et éclaircissement vus, flou jamais ; CRF 38 hors zone.
-- [ ] Compte rendu `COMPTE_RENDU_claude.md` et passation (crédits : s'arrêter après 3 cycles).
+- [x] Compte rendu et passation écrits (`COMPTE_RENDU_claude.md`, `PASSATION_claude_2026-12-02.md`).
+- [ ] Supervision croisée, dès que `COMPTE_RENDU_chatgpt.md` existe sur l'autre branche.
 
 ## Prochaine étape
 Voir la dernière case non cochée.
