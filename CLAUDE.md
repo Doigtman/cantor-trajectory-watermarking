@@ -2,7 +2,7 @@
 
 Réponds à l'auteur en français, simplement, et dis quand quelque chose n'est pas crucial.
 
-1. Lire [research/REGLES_DE_TRAVAIL.md](research/REGLES_DE_TRAVAIL.md) (règles complètes de l'auteur, 2 décembre 2026), puis le dernier bilan dans `research/bilans/`.
+1. Lire [research/REGLES_DE_TRAVAIL.md](research/REGLES_DE_TRAVAIL.md) (règles complètes de l'auteur, 2 décembre 2026), puis la dernière passation (`research/PASSATION_*.md`) et le dernier bilan dans `research/bilans/`.
 2. Vérifier l'état réel du dépôt : branches non fusionnées, commits non publiés, fichiers non enregistrés.
 3. Pour chaque message de l'auteur et chaque cycle autonome : `label/.venv/Scripts/python outils/relecture.py prompt "description courte"` (compteur ; le script dit quand une relecture est due, puis `relecture.py lire`).
 4. Après toute modification du graphe : `label/.venv/Scripts/python outils/graphe.py verifier`.
