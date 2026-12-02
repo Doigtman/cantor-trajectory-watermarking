@@ -1,18 +1,11 @@
 {
- "prompts_depuis_relecture": 3,
+ "prompts_depuis_relecture": 0,
  "seuil": 4,
- "graine_seuil": 14299291342502674032,
- "numero": 1,
+ "graine_seuil": 15998812363698065363,
+ "numero": 2,
  "constat_attendu": false,
- "branche_courante": "br.canaux-son",
- "parcours": {
-  "gardes": [
-   0,
-   3
-  ],
-  "profondeur": 2,
-  "k": 2
- },
+ "branche_courante": "dep.canaux-son",
+ "parcours": null,
  "prompts": [
   {
    "date": "2026-12-02T00:18:40",
@@ -45,6 +38,10 @@
   {
    "date": "2026-12-02T02:12:59",
    "quoi": "Cycle : br.voix-reelles, mesure sur les vraies voix de l'auteur"
+  },
+  {
+   "date": "2026-12-02T02:23:37",
+   "quoi": "Message de l'auteur : publier, règle héréditaire des passations"
   }
  ]
 }

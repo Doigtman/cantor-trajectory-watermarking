@@ -48,6 +48,15 @@ Répondre en français, simplement, et dire quand quelque chose n'est pas crucia
 ## 6. Bilans
 Rester court : ce qui a été fait, les résultats (même négatifs), la partie utile du graphe, les nouvelles branches avec leurs identifiants, les dépendances connues ou inconnues, les relectures faites et la prochaine action. Ne poser une question que si une validation est nécessaire.
 
+## 7. Passations : règle héréditaire (ajoutée le 2 décembre 2026)
+**Source :** deuxième message de l'auteur du 2 décembre 2026 (« dans la passation laisse TOUJOURS dans toutes les passations (héréditaire) le choix de poursuivre dans cette branche ou une autre […] toujours en hérédité parler de la relecture random »).
+
+Toute passation contient, et transmet telles quelles à la passation suivante, deux sections :
+1. **Choix de la branche suivante.** Poursuivre la branche courante ou passer à une autre. Lecture retenue par l'agent (l'auteur peut la corriger) : **une fois sur deux**, le choix est tiré au sort, avec **1 chance sur 3 de poursuivre** et **2 sur 3 de passer à une autre branche** ; l'autre fois, l'instance choisit librement et note pourquoi. Tirage par `outils/passation.py tirer --branche ID`, noté dans `research/passations/tirages.md`, jamais refait.
+2. **Relecture aléatoire.** Rappeler la règle de la section 5, l'état du compteur et la dernière relecture faite.
+
+Ces deux sections, et cette consigne de les recopier, font partie de chaque passation, sans exception.
+
 ## Choix techniques de l'agent (modifiables, non cruciaux)
 - `outils/graphe.py` vérifie et affiche `label/hyperprompt/graphe.json`.
 - `outils/relecture.py` gère le compteur, les tirages et le journal, dans `research/relectures/`.

@@ -49,8 +49,8 @@ Deux enregistrements de l'auteur (`OneDrive\Documents\Enregistrements audio\Enre
 **Lecture.** Résultat concluant : le test de continuité tient sur de vraies voix. Résultat négatif : le détecteur par fenêtres accuse à tort des copies simplement rognées, et beaucoup plus avec certaines clés. La clé réelle de l'appli n'a pas été testée : cela demande de toucher aux clés, donc l'accord de l'auteur. Limites : une seule voix, un seul micro, extraits non indépendants.
 
 ## 6. Publication et points à surveiller
-- Rien n'est publié tant que l'auteur n'a pas donné son accord pour une action précise (push d'une branche, fusion dans `main`, mise en ligne).
-- **Le commit `3035c90` a pour auteur l'adresse e-mail personnelle de l'auteur.** Un push la rendrait publique. Les autres commits utilisent `Doigtman@users.noreply.github.com`. Si cette adresse est remplacée avant le push, tous les identifiants de commits suivants changent : il faut alors mettre à jour les citations `commit:chemin#identifiant` des bilans, de l'audit et du journal.
+- Le 2 décembre, l'auteur a demandé de publier (« je veux du résultat publié »). La branche `exploration/hyperprompts-cantor` est poussée sur GitHub comme nouvelle branche ; **`main` n'est pas modifiée**. Fusionner dans `main` demande un nouvel accord.
+- L'adresse e-mail du commit `3035c90` est déjà publique (`README.md`, `LICENSE-docs.md` et 11 commits de `origin/main`) : l'historique n'a donc pas été réécrit, et les identifiants de commits cités restent valables.
 - L'ancienne instance de l'appli (port 8010, lancée le 30/11 à 12 h 48) tourne encore avec l'ancien code ; elle n'a pas été arrêtée.
 - Calculs lourds : 16 processus occupent tout le processeur ; l'expérience sur les vraies voix a pris 55 min.
 
@@ -60,4 +60,15 @@ Deux enregistrements de l'auteur (`OneDrive\Documents\Enregistrements audio\Enre
 3. `br.vote-cles` : nouvelle version de schéma à trois empreintes, si l'auteur le décide.
 4. Demander d'autres voix à l'auteur (autres personnes, autres micros), sans le relancer s'il ne répond pas.
 5. `br.montages-bords` : lancer `label/experience_bords.py`.
-6. Prochaine relecture selon Cantor : elle sera due au prochain prompt (`outils/relecture.py`).
+
+## 8. Choix de la branche suivante (section héréditaire : à recopier dans toute passation)
+Règle de l'auteur (`REGLES_DE_TRAVAIL.md` § 7) : une fois sur deux, le choix est tiré au sort (1 chance sur 3 de poursuivre la branche courante, 2 sur 3 de passer à une autre) ; sinon, choix libre, motivé. Tirer avec `outils/passation.py tirer --branche ID` ; ne jamais refaire un tirage.
+
+**Tirage de cette passation** (`research/passations/tirages.md`) : branche courante `br.voix-reelles`, graine 9671100325029470454 → **choix libre de l'instance suivante**. Proposition non contraignante : la piste 1 de la section 7 (copies rognées).
+
+## 9. Relecture aléatoire (section héréditaire : à recopier dans toute passation)
+Règle : `REGLES_DE_TRAVAIL.md` § 5. Une relecture tous les 4 ou 5 prompts, tirage par script, sauts entre branches selon une partition de Cantor (intervalle gardé = lire ici ; trou = sauter). Compter chaque message de l'auteur et chaque cycle avec `outils/relecture.py prompt "…"`.
+
+**État au 2 décembre :** 2 relectures faites (journal `research/relectures/journal.md`), compteur remis à 0, prochain seuil 4 ; le départ de la prochaine est `dep.canaux-son`. Constat de méthode en attente de l'accord de l'auteur : favoriser les passages jamais lus (la relecture 2 a relu le même passage que la relecture 1).
+
+**Ces deux sections (8 et 9), et la consigne de les recopier, doivent figurer dans chaque passation suivante.**
