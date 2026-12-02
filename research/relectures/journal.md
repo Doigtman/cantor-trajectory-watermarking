@@ -77,3 +77,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 6) :** Passage 1 : meme passage que la relecture 5 (moteur.py l. 7-9) ; deuxieme repetition, argument de plus pour la proposition 'favoriser les passages jamais lus'. Passage 2 : fractal_wm.py est un prototype de TATOUAGE audio (v0.2, trajectoires de Cantor, 3 processus x 3 fractales, detection par Stouffer). Correction de l'agent : il a dit a l'auteur que le tatoueur 'n'existe pas encore' ; exact pour l'appli label/, faux pour le depot (prototype present, non branche sur l'appli, SNR seul teste).
 
+## Relecture 7 — 2026-12-02T16:41:24
+
+- Graine : 12737068176621708640 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `a667484f0ddc:label/hyperprompt/graphe.json`, sha256 6cd6c94a509f ; 46 sommets accessibles sur 52
+- Rythme : 5 prompts depuis la dernière relecture, seuil 5 ; prochain seuil : 4
+- Parcours (nouveau tirage) : base 5, intervalles gardés [1, 3], profondeur 2, 4 cellules gardées ; de la cellule gardée 1 (n° 6) à la 2 (n° 8)
+- Trou franchi : taille 1 → distance voulue 1, distance réelle 1 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `mod.tatoueur` : fractal_wm.py (sha256 883e8b040ce6), lignes 246–247 (contexte lu 240–253) ; 296 unités, 1 fichier(s) cité(s), profondeur 3, cellule gardée n° 91 sur 125
+- Passage 2 (après le trou, saut) : `mod.registre` : label/app/moteur.py (sha256 4ebd7809142e), lignes 261–262 (contexte lu 255–268) ; 307 unités, 1 fichier(s) cité(s), profondeur 3, cellule gardée n° 91 sur 125
+
+**Constats (relecture 7) :** Passage 1 (fractal_wm.py) : le prototype de tatouage est essaye sur un signal de test synthetique (bruit rose + harmoniques), coherent avec 'SNR seul teste, signaux synthetiques'. Passage 2 (moteur.py) : l'appli a deja 4 verdicts : identique, authentique, retouche, inconnu. Proposition : br.zone-garantie doit partir de cette liste (le verdict 'impossible de conclure' est proche de 'inconnu', mais 'inconnu' veut aussi dire 'aucun certificat') ; a preciser dans p2 de br.zone-garantie.
+
