@@ -34,3 +34,16 @@ Le témoin conserve les quatre moyennes de quadrants centrées par la moyenne du
 Sous JPEG seul, zéro alerte pour ces deux scores sur les 2 592 occurrences de blocs. Les retouches qui conservent les moyennes des quadrants sont aussi de moindre amplitude dans la plupart des images. Leur comparaison ne permet donc pas d’isoler l’effet de cette conservation sur le collage. Les tailles des références diffèrent, et le témoin a été proposé après le premier essai sur ces six images. Le résultat motive une comparaison avec des descripteurs locaux à fréquence plus fine et taille de référence comparable, sur des images indépendantes.
 
 Sorties `label/resultats/collage_video_texture.txt` et `label/resultats/collage_video_quadrants.txt`. La seconde utilise `--conserver-quadrants`.
+
+## Continuité sur les pistes audio courtes
+
+L’expérience `label/experience_audio_video.py` reprend le détecteur de continuité du dépôt et ses seuils inchangés. Chaque piste est comparée à sa propre empreinte, sous deux schémas de test déterministes de profondeur 4 à trois canaux. Les variantes sont l’original, un gain de −6 dB, le rééchantillonnage à 16 kHz, des coupes centrales et des insertions centrales de 0,5 s ou 1,5 s. Les insertions proviennent de l’autre piste. Le contrôle complémentaire retire 0,3 s au début ou à la fin.
+
+- Coupes correctement classées : 8/8.
+- Insertions correctement classées : 8/8.
+- Alertes sur l’original, le gain et le rééchantillonnage : 0/12.
+- Alertes de continuité sur les rognages : 0/8.
+
+Ces résultats concernent le détecteur de continuité avec bonne référence connue. Le détecteur par fenêtres et le verdict combiné de l’application peuvent se comporter autrement, notamment sous rognage, comme le montrent les essais antérieurs. Les variantes proviennent de deux pistes. Ces décomptes ne permettent pas d’estimer une fréquence de fausses alertes en usage réel.
+
+Reproduction : `python3 -m label.experience_audio_video piste1.wav piste2.wav`, puis la même commande avec `--rognage`. Résultats dans `label/resultats/audio_video.txt` et `label/resultats/rognage_audio_video.txt`.

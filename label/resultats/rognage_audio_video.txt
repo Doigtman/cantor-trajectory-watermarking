@@ -1,0 +1,8 @@
+1000 piste 1 rognage début 0,3 s : attendu=copie ; verdict=aucune alerte ; score=-2.435 ; accord=0.919
+1000 piste 1 rognage fin 0,3 s : attendu=copie ; verdict=aucune alerte ; score=-1.609 ; accord=0.932
+1000 piste 2 rognage début 0,3 s : attendu=copie ; verdict=aucune alerte ; score=-7.484 ; accord=0.803
+1000 piste 2 rognage fin 0,3 s : attendu=copie ; verdict=aucune alerte ; score=-7.867 ; accord=0.863
+1001 piste 1 rognage début 0,3 s : attendu=copie ; verdict=aucune alerte ; score=-3.899 ; accord=0.913
+1001 piste 1 rognage fin 0,3 s : attendu=copie ; verdict=aucune alerte ; score=-2.041 ; accord=0.918
+1001 piste 2 rognage début 0,3 s : attendu=copie ; verdict=aucune alerte ; score=-7.213 ; accord=0.768
+1001 piste 2 rognage fin 0,3 s : attendu=copie ; verdict=aucune alerte ; score=-6.959 ; accord=0.848

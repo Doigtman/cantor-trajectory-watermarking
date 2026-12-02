@@ -24,4 +24,4 @@ Six images et deux pistes audio extraites localement. Un essai avec seuils fixé
 
 ## Témoin de texture locale
 
-Les moyennes de quadrants centrées localisent 18/18 réflexions de bloc. Le collage localise 6/18 retouches lorsque les moyennes des quatre quadrants sont conservées. Relecture n° 12 consignée. L’essai audio est en cours.
+Les moyennes de quadrants centrées localisent 18/18 réflexions de bloc. Le collage localise 6/18 retouches lorsque les moyennes des quatre quadrants sont conservées. Relecture n° 12 consignée. Continuité audio : 8/8 coupes, 8/8 insertions, 0/20 alertes sur les contrôles dont huit rognages. La passation tire br.canaux-son pour la suite.

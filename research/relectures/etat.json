@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 0,
+ "prompts_depuis_relecture": 1,
  "seuil": 4,
  "graine_seuil": 15510012724049340880,
  "numero": 12,
@@ -229,6 +229,10 @@
   {
    "date": "2026-12-02T21:21:30",
    "quoi": "Cycle : contrôle image à moyennes de quadrants conservées"
+  },
+  {
+   "date": "2026-12-02T21:22:37",
+   "quoi": "Cycle : contrôle du rognage de bord sur les deux WAV courts"
   }
  ]
 }

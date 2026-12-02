@@ -1,0 +1,28 @@
+1000 piste 1 original : attendu=copie ; verdict=aucune alerte ; score=-4.593 ; accord=0.964
+1000 piste 1 gain -6 dB : attendu=copie ; verdict=aucune alerte ; score=-4.593 ; accord=0.964
+1000 piste 1 rééchantillonné : attendu=copie ; verdict=aucune alerte ; score=-4.593 ; accord=0.964
+1000 piste 1 coupe 0.5 s : attendu=coupe ; verdict=coupe ; score=46.082 ; accord=0.838
+1000 piste 1 insertion 0.5 s : attendu=insertion ; verdict=insertion ; score=49.571 ; accord=0.890
+1000 piste 1 coupe 1.5 s : attendu=coupe ; verdict=coupe ; score=43.064 ; accord=0.728
+1000 piste 1 insertion 1.5 s : attendu=insertion ; verdict=insertion ; score=49.207 ; accord=0.875
+1000 piste 2 original : attendu=copie ; verdict=aucune alerte ; score=-11.836 ; accord=0.908
+1000 piste 2 gain -6 dB : attendu=copie ; verdict=aucune alerte ; score=-11.836 ; accord=0.908
+1000 piste 2 rééchantillonné : attendu=copie ; verdict=aucune alerte ; score=-11.836 ; accord=0.908
+1000 piste 2 coupe 0.5 s : attendu=coupe ; verdict=coupe ; score=47.947 ; accord=0.876
+1000 piste 2 insertion 0.5 s : attendu=insertion ; verdict=insertion ; score=54.391 ; accord=0.947
+1000 piste 2 coupe 1.5 s : attendu=coupe ; verdict=coupe ; score=44.878 ; accord=0.792
+1000 piste 2 insertion 1.5 s : attendu=insertion ; verdict=insertion ; score=49.392 ; accord=0.893
+1001 piste 1 original : attendu=copie ; verdict=aucune alerte ; score=-5.258 ; accord=0.959
+1001 piste 1 gain -6 dB : attendu=copie ; verdict=aucune alerte ; score=-5.274 ; accord=0.958
+1001 piste 1 rééchantillonné : attendu=copie ; verdict=aucune alerte ; score=-5.258 ; accord=0.959
+1001 piste 1 coupe 0.5 s : attendu=coupe ; verdict=coupe ; score=44.602 ; accord=0.829
+1001 piste 1 insertion 0.5 s : attendu=insertion ; verdict=insertion ; score=46.592 ; accord=0.868
+1001 piste 1 coupe 1.5 s : attendu=coupe ; verdict=coupe ; score=42.658 ; accord=0.757
+1001 piste 1 insertion 1.5 s : attendu=insertion ; verdict=insertion ; score=51.202 ; accord=0.850
+1001 piste 2 original : attendu=copie ; verdict=aucune alerte ; score=-11.497 ; accord=0.909
+1001 piste 2 gain -6 dB : attendu=copie ; verdict=aucune alerte ; score=-11.497 ; accord=0.908
+1001 piste 2 rééchantillonné : attendu=copie ; verdict=aucune alerte ; score=-11.497 ; accord=0.909
+1001 piste 2 coupe 0.5 s : attendu=coupe ; verdict=coupe ; score=48.209 ; accord=0.881
+1001 piste 2 insertion 0.5 s : attendu=insertion ; verdict=insertion ; score=48.583 ; accord=0.935
+1001 piste 2 coupe 1.5 s : attendu=coupe ; verdict=coupe ; score=48.491 ; accord=0.824
+1001 piste 2 insertion 1.5 s : attendu=insertion ; verdict=insertion ; score=45.287 ; accord=0.879
