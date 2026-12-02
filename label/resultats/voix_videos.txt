@@ -1,0 +1,27 @@
+Son : deux enregistrements NOUVEAUX de l'auteur (webcam, 2 décembre 2026, 20 h 44 ; 9,4 et 12,1 s ;
+
+A) Sons jamais labellisés contre les 46 extraits enregistrés, 5 clés, TOUS les certificats essayés :
+   clé 0 vid1_a → a423_08 : accord grossier 0.708 (seuil 0.845), fin 0.544 (seuil 0.55), accepté False, montage False
+   clé 0 vid2_a → a423_18 : accord grossier 0.723 (seuil 0.845), fin 0.650 (seuil 0.55), accepté False, montage False
+   clé 1 vid1_a → a424_25 : accord grossier 0.699 (seuil 0.845), fin 0.569 (seuil 0.55), accepté False, montage False
+   clé 1 vid2_a → a424_25 : accord grossier 0.732 (seuil 0.845), fin 0.530 (seuil 0.55), accepté False, montage False
+   clé 2 vid1_a → a424_25 : accord grossier 0.685 (seuil 0.845), fin 0.572 (seuil 0.55), accepté False, montage False
+   clé 2 vid2_a → a424_25 : accord grossier 0.661 (seuil 0.845), fin 0.603 (seuil 0.55), accepté False, montage False
+   clé 3 vid1_a → a424_25 : accord grossier 0.702 (seuil 0.845), fin 0.565 (seuil 0.55), accepté False, montage False
+   clé 3 vid2_a → a423_18 : accord grossier 0.697 (seuil 0.845), fin 0.583 (seuil 0.55), accepté False, montage False
+   clé 4 vid1_a → a424_25 : accord grossier 0.665 (seuil 0.845), fin 0.611 (seuil 0.55), accepté False, montage False
+   clé 4 vid2_a → a424_06 : accord grossier 0.683 (seuil 0.845), fin 0.558 (seuil 0.55), accepté False, montage False
+   max accord grossier : 0.732 ; marge au seuil +0.113 ; acceptés 0/10
+
+B) Deux sons courts et faibles comme originaux (même règle que voix_reelles, 5 clés) :
+   authe MP3 ~64 kbit/s                                          fenêtres 0/10  continuité 0/10  signalé 0/10  inconnu 0
+   authe MP3 ~16 kbit/s                                          fenêtres 0/10  continuité 0/10  signalé 0/10  inconnu 0
+   authe Opus ~19 kbit/s (note vocale)                           fenêtres 0/10  continuité 0/10  signalé 0/10  inconnu 0
+   authe téléphone (8 kHz)                                       fenêtres 0/10  continuité 0/10  signalé 0/10  inconnu 0
+   authe volume -10 dB + souffle 30 dB                           fenêtres 0/10  continuité 0/10  signalé 0/10  inconnu 0
+   authe rognage 0,3 s début et fin                              fenêtres 1/10  continuité 0/10  signalé 1/10  inconnu 0
+   falsi 0,6 s remplacées par un passage du même son             fenêtres 10/10  continuité 0/10  signalé 10/10  inconnu 0
+   falsi 1 s rendue muette                                       fenêtres 10/10  continuité 0/10  signalé 10/10  inconnu 0
+   falsi 2 s remplacées par l'autre enregistrement (même voix)   fenêtres 9/10  continuité 0/10  signalé 9/10  inconnu 0
+   falsi 1,5 s coupées                                           fenêtres 0/10  continuité 10/10  signalé 10/10  inconnu 0
+   falsi 1,5 s insérées                                          fenêtres 0/10  continuité 10/10  signalé 10/10  inconnu 0

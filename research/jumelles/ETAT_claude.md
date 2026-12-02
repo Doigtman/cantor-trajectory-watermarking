@@ -13,7 +13,8 @@ Deux vidéos de l'auteur (webcam, 2 décembre, 20 h 44), lues sur son PC. Jamais
 ## Où j'en suis
 - [x] Relecture 10 (numérotation propre à cette branche).
 - [x] Cycle 1 : `br.code-fractal-signe` p1 → négatif : un témoin signé de même taille (4 moyennes par bloc) localise mieux les retouches ; le fractal résiste bien à JPEG (`label/resultats/code_fractal.txt`).
-- [ ] Cycle 2 (en cours) : son des deux vidéos, `label/experience_voix_videos.py` ; A) sons jamais labellisés contre les 46 extraits (marge connue 0,821 / 0,845) ; B) tests voix_reelles sur sons courts (idée non indépendante : titre ChatGPT vu). Choix libre, motivé : matériel nouveau fourni par l'auteur ; A teste la marge la plus mince connue.
+- [x] Cycle 2 : son des deux vidéos (`label/resultats/voix_videos.txt`). A) sons étrangers : accord grossier max 0,732 < 0,845, 0/10 acceptés ; mais l'accord fin passe son seuil 8 fois sur 10 (seul le grossier protège). B) sons courts : 1/60 alerte à tort (rognage), 49/50 falsifications vues. Partie B non indépendante (titre ChatGPT vu).
+- [ ] Cycle 3 : le témoin signé simple (gagnant du cycle 1) résiste-t-il au réencodage H.264 réel des vidéos ?
 
 ## Prochaine étape
 Voir la dernière case non cochée.
