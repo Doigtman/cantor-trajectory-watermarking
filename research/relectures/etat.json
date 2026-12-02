@@ -1,17 +1,17 @@
 {
- "prompts_depuis_relecture": 3,
- "seuil": 4,
- "graine_seuil": 12737068176621708640,
- "numero": 7,
+ "prompts_depuis_relecture": 0,
+ "seuil": 5,
+ "graine_seuil": 3308025489187096179,
+ "numero": 8,
  "constat_attendu": false,
- "branche_courante": "mod.registre",
+ "branche_courante": "terme.client",
  "parcours": {
   "gardes": [
    1,
    3
   ],
   "profondeur": 2,
-  "k": 1
+  "k": 2
  },
  "prompts": [
   {
@@ -149,6 +149,10 @@
   {
    "date": "2026-12-02T17:48:04",
    "quoi": "Scène parallèle : centres perturbés, copies réduites, 4 copies récursives, transformations, état de l'art"
+  },
+  {
+   "date": "2026-12-02T18:05:57",
+   "quoi": "Récursivité cohérente ; zones similaires liées ; retouches héréditaires"
   }
  ]
 }

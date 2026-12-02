@@ -89,3 +89,15 @@ Premier seuil : 5 prompts (graine 2949413192630275053).
 
 **Constats (relecture 7) :** Passage 1 (fractal_wm.py) : le prototype de tatouage est essaye sur un signal de test synthetique (bruit rose + harmoniques), coherent avec 'SNR seul teste, signaux synthetiques'. Passage 2 (moteur.py) : l'appli a deja 4 verdicts : identique, authentique, retouche, inconnu. Proposition : br.zone-garantie doit partir de cette liste (le verdict 'impossible de conclure' est proche de 'inconnu', mais 'inconnu' veut aussi dire 'aucun certificat') ; a preciser dans p2 de br.zone-garantie.
 
+## Relecture 8 — 2026-12-02T18:05:57
+
+- Graine : 3308025489187096179 (une seule, utilisée pour tous les tirages ci-dessous, dans l'ordre du script)
+- Graphe : `370a1fa9153d:label/hyperprompt/graphe.json`, sha256 c147ae429382 ; 47 sommets accessibles sur 53
+- Rythme : 4 prompts depuis la dernière relecture, seuil 4 ; prochain seuil : 5
+- Parcours (en cours) : base 5, intervalles gardés [1, 3], profondeur 2, 4 cellules gardées ; de la cellule gardée 2 (n° 8) à la 3 (n° 16)
+- Trou franchi : taille 2 → distance voulue 2, distance réelle 2 ; écart : aucun
+- Passage 1 (intervalle gardé, non-saut) : `mod.registre` : label/app/moteur.py (sha256 4ebd7809142e), lignes 92–93 (contexte lu 86–99) ; 307 unités, 1 fichier(s) cité(s), profondeur 3, cellule gardée n° 33 sur 125
+- Passage 2 (après le trou, saut) : `terme.client` : sommet (dans label/hyperprompt/graphe.json), lignes 2–5 (contexte lu 1–6) ; 4 unités, 0 fichier(s) cité(s), profondeur 0, cellule gardée n° 0 sur 1
+
+**Constats (relecture 8) :** Passage 1 (moteur.py l. 86-93) : le principe ecrit 'on prefere manquer un montage qu'accuser a tort' est celui de br.zone-garantie, mais le seuil 30 a ete fixe sur les sons de synthese ; sur vraies voix il accuse a tort 19/230 copies rognees : le principe n'est pas tenu en pratique. Le commentaire l. 90 note aussi une marge nulle pour le seuil 'inconnu' (0,845). Proposition : citer ces deux lignes dans br.zone-garantie. Passage 2 (terme.client) : rien a corriger.
+

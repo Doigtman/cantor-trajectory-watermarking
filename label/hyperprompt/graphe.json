@@ -307,7 +307,25 @@
      "hypotheses": ["Avec des métadonnées signées, toute retouche de la vidéo déforme la scène reconstruite au même endroit (vrai par construction ; correction de l'auteur à une objection de l'agent).", "Pour l'information, la variante métadonnées revient à comparer la vidéo à l'original gardé sous une autre forme : son apport est de rendre la comparaison visible à l'œil nu, pas de détecter davantage.", "Des moyennes par zones qui se recouvrent résistent à la compression et aux petits décalages, et prennent peu de place (idée de l'auteur ; proche des niveaux grossiers de l'empreinte) : non mesuré pour la reconstruction d'une scène."],
      "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session)", "fractal_wm.py", "label/app/moteur.py"],
      "risques": ["Si les métadonnées sont gardées loin de la vidéo (registre) et que la scène cachée est connue, métadonnées + scène permettent de reconstituer la vidéo du client sans l'avoir : fuite possible si le registre fuit. Aucun risque nouveau si les métadonnées voyagent avec le fichier.", "Métadonnées du fichier effacées par les plateformes (WhatsApp, réseaux) : garder aussi une version au registre ou un tatouage.", "Rapports instables dans les zones sombres (division par presque zéro) : préférer différences ou logarithmes.", "Moyennes sur de grandes zones : une petite retouche ne change presque pas la moyenne ; garder plusieurs échelles.", "État de l'art cité de mémoire par l'agent (à vérifier avant toute affirmation de nouveauté) : tatouage auto-incorporé (Fridrich et Goljan, 1999), attaque par collage et blocs dépendants (Holliman et Memon, 2000), double tatouage pour la restauration (Lee et Lin, 2008), hachage robuste par zones aléatoires (Venkatesan et coll., 2000), brouillage par transformation du chat d'Arnold, cartes chaotiques comme clés, cryptographie visuelle (Naor et Shamir, 1994)."],
-     "prochain_essai": "p1 sur quelques images libres de droits, sans toucher à l'appli."}
+     "prochain_essai": "p1 sur quelques images libres de droits, sans toucher à l'appli."},
+
+    {"id": "br.code-fractal-signe",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Idée de l'auteur (2 décembre 2026) : lier chaque zone du signal à une zone semblable ailleurs, puis tatouer ou « pseudo-tatouer » (métadonnées signées) ce lien, pour que toute retouche cohérente doive se propager de proche en proche, idéalement sans fin. Rapprochement de l'agent : c'est la structure de la compression fractale (Jacquin, 1992 : chaque bloc est approché par un bloc plus grand pris ailleurs, avec symétrie, contraste et luminosité ; l'image est le point fixe de ces liens). Proposition : signer ce « code fractal » ; une image retouchée n'est plus le point fixe du code signé, et l'erreur par bloc (erreur de collage) localise la retouche.",
+     "parents": ["br.scene-parallele"],
+     "voisines": ["mod.registre", "mod.reconstituteur"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Fixer l'interface : image → code fractal (pour chaque bloc : bloc source, transformation, contraste, luminosité), signé ; vérification : erreur de collage par bloc de l'image actuelle sous le code signé.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Essai sur quelques images libres de droits : erreur de collage après compression JPEG, petit décalage, retouche locale. La retouche ressort-elle nettement au-dessus de la compression ?", "dep": ["p0"]},
+        {"id": "p2", "parent": "p1", "prompt": "Mesurer la propagation : une retouche d'un bloc change-t-elle l'erreur des blocs qui l'utilisent comme source, et jusqu'où (hérédité des retouches) ?", "dep": ["p0", "p1"]},
+        {"id": "p3", "parent": "p0", "prompt": "Question de recherche (comme trad) : un évaluateur de « bonne » partition, qui garantit qu'aucune petite retouche ne tombe hors des zones liées (retouches héréditaires obligatoires). Sans le contexte de p1 et p2.", "dep": ["p0"]},
+        {"id": "p4", "parent": "p0", "prompt": "Variante vrai tatouage : comment détecter le lien inscrit, en s'aidant aussi des sauts de continuité. Question de recherche à part.", "dep": ["p0"]}
+     ]},
+     "hypotheses": ["Avec un code signé, une retouche cohérente doit faire de l'image retouchée le point fixe du même code : impossible sauf retouche triviale (à démontrer).", "Sans secret ni signature, la récursivité ne protège pas : le faussaire relance le même programme et toutes les copies redeviennent cohérentes. La difficulté vient de la clé ou de la signature, pas du nombre de niveaux.", "Lier des zones d'intensité identique est fragile à la compression (les intensités bougent) ; des zones semblables à une transformation près (contraste, luminosité) le sont moins : à mesurer."],
+     "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session)", "label/app/moteur.py"],
+     "risques": ["Compression fractale lente (recherche du bloc source) : coût à mesurer.", "Zones plates (ciel, mur) : beaucoup de blocs semblables mais peu d'information ; préférer les zones texturées.", "Références (Jacquin 1992 ; tatouage par code fractal, Puate et Jordan 1996) citées de mémoire : à vérifier."],
+     "prochain_essai": "p1, en Python, sans toucher à l'appli."}
   ],
   "aretes": [
     {"de": "mod.empreinte", "vers": "mod.adressage", "type": "dépend_de", "def": "implémenté"},
@@ -391,6 +409,9 @@
     {"de": "br.zone-garantie", "vers": "terme.client", "type": "vue", "def": "pressenti"},
     {"de": "br.scene-parallele", "vers": "mod.tatoueur", "type": "enfant_de", "def": "pressenti"},
     {"de": "br.scene-parallele", "vers": "mod.registre", "type": "porte_sur", "def": "pressenti"},
-    {"de": "br.scene-parallele", "vers": "br.sans-confiance", "type": "vue", "def": "pressenti"}
+    {"de": "br.scene-parallele", "vers": "br.sans-confiance", "type": "vue", "def": "pressenti"},
+    {"de": "br.code-fractal-signe", "vers": "br.scene-parallele", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.code-fractal-signe", "vers": "mod.registre", "type": "porte_sur", "def": "pressenti"},
+    {"de": "br.code-fractal-signe", "vers": "mod.reconstituteur", "type": "vue", "def": "pressenti"}
   ]
 }
