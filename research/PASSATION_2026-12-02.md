@@ -63,6 +63,12 @@ Deux enregistrements de l'auteur (`OneDrive\Documents\Enregistrements audio\Enre
 4. Demander d'autres voix à l'auteur (autres personnes, autres micros), sans le relancer s'il ne répond pas.
 5. `br.montages-bords` : lancer `label/experience_bords.py`.
 
+### Ajouts de fin de session (2 décembre, idées de l'auteur, toutes « pressenties » dans le graphe)
+`br.cles-multiples`, `br.sans-confiance` (dont : le **client** garde tout ou partie des données ; `terme.client`), `br.partition-par-fichier` (dont la variante signal + RSA + extracteur flou), `br.bords-courbes` (paraboles à la place des droites). Le tatouage existe en prototype (`fractal_wm.py`, v0.2) mais n'est pas branché sur l'appli `label/`.
+
+### Leçon de méthode (valable pour toutes les branches)
+`br.trad` (cycle 1) a été testé sur un cas synthétique trop facile : corrélation presque parfaite jusqu'à 40 % de bruit, donc rien appris d'utile. À faire autrement : tester tout de suite sur des perturbations réelles (compression, vraies voix) et dire avant l'essai quelle décision il doit éclairer. Rappel : un bon « traducteur » (fractale perturbée → partition présumée) servirait à lire un tatouage sans registre, mais il serait aussi l'arme du faussaire pour retrouver une partition secrète ; les deux usages se mesurent ensemble.
+
 ## 8. Choix de la branche suivante (section héréditaire : à recopier dans toute passation)
 Règle de l'auteur (`REGLES_DE_TRAVAIL.md` § 7) : une fois sur deux, le choix est tiré au sort (1 chance sur 3 de poursuivre la branche courante, 2 sur 3 de passer à une autre) ; sinon, choix libre, motivé. Tirer avec `outils/passation.py tirer --branche ID` ; ne jamais refaire un tirage.
 

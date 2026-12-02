@@ -255,7 +255,23 @@
      "hypotheses": ["Une partition par fichier, fixée et prouvable à l'avance, permet une vérification sans confiance pour un faux fabriqué avant la révélation : non testé.", "Révéler la partition d'un fichier n'expose pas les autres fichiers (contrairement à aujourd'hui, où la partition est commune à une version) : par construction, à vérifier.", "Variante p4 : les niveaux grossiers restent assez proches après compression pour qu'un extracteur flou retrouve exactement la même valeur. Indice seulement : accord grossier exigé aujourd'hui ≥ 0,845, donc jusqu'à environ 15 % de bits changés à corriger ; non mesuré pour un extracteur."],
      "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session) ; réponses de l'agent dans la même session", "label/app/moteur.py", "research/relectures/journal.md", "label/experience_faussaire.py"],
      "risques": ["Après révélation, un faussaire peut viser ce fichier (hyp.partition-secrete : grille connue 1/15 détections).", "Mal implémenter une VRF : utiliser une bibliothèque reconnue (RFC 9381), ne pas l'écrire soi-même.", "Toucher au schéma des clés : accord de l'auteur nécessaire avant tout changement de l'appli.", "Variante p4 : l'aide publique de l'extracteur flou peut laisser fuir de l'information sur les niveaux grossiers ; une signature ou un hash ne tolère aucun bit différent, d'où l'extracteur obligatoire."],
-     "prochain_essai": "p1 : mesurer, avec le faussaire adaptatif existant, les détections quand la partition du fichier est connue du faussaire."}
+     "prochain_essai": "p1 : mesurer, avec le faussaire adaptatif existant, les détections quand la partition du fichier est connue du faussaire."},
+
+    {"id": "br.bords-courbes",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Idée de l'auteur (2 décembre 2026) : raffiner les fractales en remplaçant les bords droits des cellules par des fonctions, par exemple des paraboles (polynômes de degré 2 : 3 nombres secrets de plus par bord ou par axe). Si la fonction est connue, on revient aux rectangles en changeant de coordonnées : l'auto-similarité est conservée dans ces coordonnées (remarque de l'auteur, qui corrige une objection de l'agent).",
+     "parents": ["mod.adressage"],
+     "voisines": ["faille.moy-ecart-type-4px", "hyp.recalage-autosimilaire"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Fixer l'interface : (coordonnées temps, fréquence) → coordonnées déformées par des polynômes de degré 2 secrets → produit de Cantor habituel.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Rejouer le faussaire qui recale moyenne et écart-type par blocs de 4 px (faille.moy-ecart-type-4px, 3/15 aujourd'hui) avec des bords courbes.", "dep": ["p0"]},
+        {"id": "p2", "parent": "p0", "prompt": "Vérifier qu'on ne perd rien sur le son : coupes, insertions, fausses alertes des copies rognées, recalage après décalage (une parabole n'est pas invariante par translation : le décalage estimé doit être appliqué avant la déformation). Sans le contexte de p1.", "dep": ["p0"]}
+     ]},
+     "hypotheses": ["Des bords courbes secrets ne s'alignent plus sur les blocs d'un faussaire et réduisent la faille des blocs de 4 px : non testé.", "Fonction connue → changement de coordonnées → auto-similarité et recalage conservés : vrai par construction pour la lecture ; effet sur la compression (qui agit sur la grille réelle) non mesuré."],
+     "sources": ["Messages de l'auteur à Claude Code, 2 décembre 2026 (fin de session)", "label/cantor_label/cantor.py", "label/experience_faussaire.py"],
+     "risques": ["Cellules qui mélangent temps et fréquence : localisation des montages dans le temps peut-être moins nette.", "Gain sur la taille de clé non crucial : elle est déjà grande.", "Nouvelle version de schéma si retenu."],
+     "prochain_essai": "p1 sur les images de experience_faussaire.py, avant tout essai sur le son."}
   ],
   "aretes": [
     {"de": "mod.empreinte", "vers": "mod.adressage", "type": "dépend_de", "def": "implémenté"},
@@ -330,6 +346,9 @@
     {"de": "br.partition-par-fichier", "vers": "br.cles-multiples", "type": "enfant_de", "def": "pressenti"},
     {"de": "br.partition-par-fichier", "vers": "mod.adressage", "type": "porte_sur", "def": "pressenti"},
     {"de": "br.partition-par-fichier", "vers": "hyp.partition-secrete", "type": "vue", "def": "pressenti"},
-    {"de": "br.sans-confiance", "vers": "terme.client", "type": "vue", "def": "pressenti"}
+    {"de": "br.sans-confiance", "vers": "terme.client", "type": "vue", "def": "pressenti"},
+    {"de": "br.bords-courbes", "vers": "mod.adressage", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.bords-courbes", "vers": "faille.moy-ecart-type-4px", "type": "étudie", "def": "pressenti"},
+    {"de": "br.bords-courbes", "vers": "hyp.recalage-autosimilaire", "type": "vue", "def": "pressenti"}
   ]
 }
