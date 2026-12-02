@@ -270,6 +270,8 @@ Distinguer **empêcher**, **détecter** et **prouver** une tricherie. Une preuve
 **Limites.** Rien de cela ne prouve que le contenu est vrai, que le signataire en est l'auteur ou que le détecteur a raison. Avant d'annoncer qu'il n'y a « pas besoin de nous faire confiance », faire vérifier le système par un expert indépendant en cryptographie et préciser où il faut encore faire confiance à quelqu'un.
 
 ## Dernière passation
+`bilans/2026-12-02.md` : reprise, règles de travail (`REGLES_DE_TRAVAIL.md`), outils du graphe et des relectures, cinq cycles sur le son et `br.trad`.
+
 `PASSATION_2026-11-30.md` : coupes et insertions audio (test de continuité), et forte dépendance de l'ancien détecteur à la clé.
 
 `PASSATION_2026-11-29.md` : prototype d'appli d'authenticité (image + son) dans `label/`, résultats mesurés, limites et prochaines actions.
