@@ -1,5 +1,5 @@
 {
- "prompts_depuis_relecture": 1,
+ "prompts_depuis_relecture": 3,
  "seuil": 4,
  "graine_seuil": 14299291342502674032,
  "numero": 1,
@@ -37,6 +37,14 @@
   {
    "date": "2026-12-02T01:00:00",
    "quoi": "Cycle 5 : br.somme-verdict-son, fenêtres ⊕ continuité"
+  },
+  {
+   "date": "2026-12-02T01:14:13",
+   "quoi": "Message de l'auteur : 2 enregistrements, garder graphe.json, GitHub et passation"
+  },
+  {
+   "date": "2026-12-02T02:12:59",
+   "quoi": "Cycle : br.voix-reelles, mesure sur les vraies voix de l'auteur"
   }
  ]
 }

@@ -41,3 +41,6 @@ Raisons : G1 est plus complet, à jour, utilisé par l'appli et muni d'un ordre 
 4. **À garder tel quel dans l'historique Git :** `hypergraph/`. Ne supprimer aucune branche.
 
 **Pas crucial aujourd'hui :** les points 2 et 3 peuvent attendre. Seul compte le choix de ne pas faire avancer les deux graphes en parallèle.
+
+## Décision de l'auteur (2 décembre 2026)
+« oui garde celui la » : `label/hyperprompt/graphe.json` reste le seul graphe de travail. `hypergraph/` reste dans l'historique Git, sans suppression. Les points 2 et 3 de la proposition (reprendre des règles de G2b, convertir S0, A1, H1, P1) ne sont pas encore décidés.

@@ -54,7 +54,7 @@
         {"id": "p1", "parent": "p0", "prompt": "Séparer la part de la clé, celle du son et le reste ; dire quelles copies et quels sons sont touchés.", "dep": ["p0"]},
         {"id": "p2", "parent": "p1", "prompt": "Proposer une règle (seuil refait, accord de plusieurs clés…) et la mesurer sur des clés et des sons tenus à l'écart.", "dep": ["p0", "p1"]}
      ]},
-     "hypotheses": ["Le taux de fausses alertes varie d'une clé à l'autre : non établi (p = 0,09).", "Les copies rognées sont les plus touchées : observé (14 fausses alertes sur 25)."],
+     "hypotheses": ["Le taux de fausses alertes varie d'une clé à l'autre : non établi sur les sons de synthèse (p = 0,09) ; OBSERVÉ sur de vraies voix (br.voix-reelles, p < 0,0001).", "Les copies rognées sont les plus touchées : observé (14 fausses alertes sur 25 ; 19 sur 24 avec de vraies voix)."],
      "sources": ["label/cantor_label/son.py", "label/experience_cles_son.py", "label/resultats/cles_son.txt", "research/PASSATION_2026-11-30.md"],
      "risques": ["Mêmes sons que pour les réglages d'origine : le taux réel sur de vraies voix reste inconnu.", "Relever le seuil fait manquer des montages."],
      "prochain_essai": "Comparer plusieurs clés pour un même son : si la clé et le son interagissent, un accord de plusieurs clés pourrait réduire les fausses alertes (br.vote-cles).",
@@ -171,7 +171,40 @@
     {"id": "cle.son.a", "type": "module", "def": "pressenti", "texte": "Détecteur par fenêtres du son, lu avec la clé A. Les trois facteurs cle.son.a, b et c sont interchangeables."},
     {"id": "cle.son.b", "type": "module", "def": "pressenti", "texte": "Détecteur par fenêtres du son, lu avec la clé B."},
     {"id": "cle.son.c", "type": "module", "def": "pressenti", "texte": "Détecteur par fenêtres du son, lu avec la clé C."},
-    {"id": "dep.trois-cles", "type": "dépendance", "def": "pressenti", "texte": "Les alertes des trois clés tombent-elles sur les mêmes sons ? Dépendance étudiée à trois, dans le vote, et non deux à deux.", "facteurs": ["cle.son.a", "cle.son.b", "cle.son.c"], "statut": "dépendance observée", "test": "2026-12-02, experience_vote_cles.py : fréquence des votes « au moins 2 sur 3 », 1140 groupes de 3 clés. 0,117 % observé ; 0,051 % attendu si l'on permute des sons entiers pour chaque clé (2000 permutations), p = 0,0105, unilatéral, un seul test.", "limites": "Le test ne distingue pas un lien direct entre les clés d'une cause commune (sons ou copies difficiles). La statistique mélange des accords à deux et à trois : elle ne montre pas une dépendance à trois au-delà des dépendances deux à deux. Mêmes 22 sons, 25 alertes seulement."}
+    {"id": "dep.trois-cles", "type": "dépendance", "def": "pressenti", "texte": "Les alertes des trois clés tombent-elles sur les mêmes sons ? Dépendance étudiée à trois, dans le vote, et non deux à deux.", "facteurs": ["cle.son.a", "cle.son.b", "cle.son.c"], "statut": "dépendance observée", "test": "2026-12-02, experience_vote_cles.py : fréquence des votes « au moins 2 sur 3 », 1140 groupes de 3 clés. 0,117 % observé ; 0,051 % attendu si l'on permute des sons entiers pour chaque clé (2000 permutations), p = 0,0105, unilatéral, un seul test.", "limites": "Le test ne distingue pas un lien direct entre les clés d'une cause commune (sons ou copies difficiles). La statistique mélange des accords à deux et à trois : elle ne montre pas une dépendance à trois au-delà des dépendances deux à deux. Mêmes 22 sons, 25 alertes seulement."},
+
+    {"id": "br.voix-reelles",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Mesurer l'appli son, sans aucun réglage nouveau, sur de vraies voix jamais utilisées pour fixer les limites : les deux enregistrements fournis par l'auteur le 2 décembre 2026.",
+     "parents": ["question.seuils", "br.cle-son"],
+     "voisines": ["hyp.continuite", "br.vote-cles"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Découper les enregistrements en extraits de 15 s, sans en exclure ; ne rien mettre d'audio dans le dépôt.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Mesurer fausses alertes, falsifications, recherche sans identifiant et sons jamais labellisés, avec les limites actuelles et des clés nouvelles.", "dep": ["p0"]},
+        {"id": "p2", "parent": "p1", "prompt": "Comparer aux sons de synthèse ; dire ce qui est confirmé, contredit ou nouveau.", "dep": ["p1"]},
+        {"id": "p3", "parent": "p0", "prompt": "Demander d'autres voix (autres personnes, autres micros), sans le contexte des mesures.", "dep": []}
+     ]},
+     "hypotheses": ["Les limites réglées sur les sons de synthèse tiennent sur de vraies voix : vrai pour le test de continuité, faux pour les copies rognées."],
+     "sources": ["label/experience_voix_reelles.py", "label/resultats/voix_reelles.txt", "research/PASSATION_2026-12-02.md"],
+     "risques": ["Une seule voix, deux enregistrements, un seul micro : les 46 extraits ne sont pas indépendants ; les intervalles affichés sont trop étroits.", "Enregistrements personnels : ne jamais les publier."],
+     "prochain_essai": "Refaire avec d'autres voix et plus de clés ; puis tester br.qualite-cle sur les mêmes extraits.",
+     "resultats": ["2026-12-02, experience_voix_reelles.py : 46 extraits × 5 clés nouvelles (graines 3000 à 3004), bon certificat connu. Copies authentiques : 24 fausses alertes sur 1380 (1,7 %), toutes du détecteur par fenêtres ; copies rognées 19/230 (8,3 %), contre 14/440 (3,2 %) sur les sons de synthèse. Test de continuité : 0/1380.", "Falsifications : coupes 1,5 s 230/230 et insertions 1,5 s 230/230 (test de continuité, première mesure indépendante) ; remplacement de 0,6 s par la même voix 215/230 ; 1 s muette 204/230 ; 2 s remplacées par l'autre enregistrement (même voix) 218/230.", "La clé compte : la clé 0 cause 18 des 24 fausses alertes (score médian des copies rognées 23,8, contre 10,5 à 17,4) ; si les clés étaient échangeables, p < 0,0001.", "Recherche sans identifiant (46 extraits, une clé) : bon certificat 1er dans 273 cas sur 276, dans les 3 premiers 275/276. Extrait jamais labellisé : 0/46 accepté, accord grossier max 0,821 (limite 0,845).", "Vote « au moins 2 clés sur 3 » (fenêtres) : fausses alertes 1,7 % → 0,1 %."]},
+    {"id": "br.qualite-cle",
+     "type": "branche",
+     "def": "pressenti",
+     "texte": "Avant d'utiliser une clé, la tester sur des copies authentiques de référence (rognage, codecs) et la rejeter si ses fausses alertes sont trop hautes.",
+     "parents": ["br.voix-reelles"],
+     "voisines": ["br.vote-cles", "br.cle-son"],
+     "hyperprompt": {"noeuds": [
+        {"id": "p0", "parent": null, "prompt": "Définir un test de clé : sons de référence publics, copies légitimes, score maximal admis.", "dep": []},
+        {"id": "p1", "parent": "p0", "prompt": "Mesurer si une clé « mauvaise » sur des sons l'est aussi sur d'autres sons (sinon le test ne prédit rien).", "dep": ["p0"]},
+        {"id": "p2", "parent": "p1", "prompt": "Comparer au vote de 3 clés à coût égal.", "dep": ["p1"]}
+     ]},
+     "hypotheses": ["Une clé mauvaise sur un jeu de sons l'est aussi sur un autre : non testé.", "La clé réelle de l'appli peut être une mauvaise clé : possible, non vérifié (vérifier demande de lire la clé maîtresse ; accord de l'auteur nécessaire)."],
+     "sources": ["label/resultats/voix_reelles.txt", "label/app/moteur.py"],
+     "risques": ["Toucher aux clés : accord de l'auteur nécessaire.", "Rejeter des clés réduit l'espace des clés (effet sur la sécurité à évaluer)."],
+     "prochain_essai": "Avec les données existantes : la clé 0 est-elle aussi la plus mauvaise sur les 22 sons de synthèse ? (Graines différentes : il faut recalculer avec les graines 3000 à 3004.)"}
   ],
   "aretes": [
     {"de": "mod.empreinte", "vers": "mod.adressage", "type": "dépend_de", "def": "implémenté"},
@@ -229,6 +262,13 @@
     {"de": "cle.son.c", "vers": "mod.audio", "type": "raffine", "def": "pressenti"},
     {"de": "dep.trois-cles", "vers": "cle.son.a", "type": "relie", "def": "pressenti"},
     {"de": "dep.trois-cles", "vers": "cle.son.b", "type": "relie", "def": "pressenti"},
-    {"de": "dep.trois-cles", "vers": "cle.son.c", "type": "relie", "def": "pressenti"}
+    {"de": "dep.trois-cles", "vers": "cle.son.c", "type": "relie", "def": "pressenti"},
+    {"de": "br.voix-reelles", "vers": "question.seuils", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.voix-reelles", "vers": "br.cle-son", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.voix-reelles", "vers": "hyp.continuite", "type": "confirme", "def": "pressenti"},
+    {"de": "br.voix-reelles", "vers": "br.vote-cles", "type": "vue", "def": "pressenti"},
+    {"de": "br.qualite-cle", "vers": "br.voix-reelles", "type": "enfant_de", "def": "pressenti"},
+    {"de": "br.qualite-cle", "vers": "br.vote-cles", "type": "vue", "def": "pressenti"},
+    {"de": "br.qualite-cle", "vers": "br.cle-son", "type": "porte_sur", "def": "pressenti"}
   ]
 }

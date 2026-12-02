@@ -225,7 +225,7 @@ Parcourir au hasard l'hyperprompt, les prompts, les documents et le graphe. Rep�
 **À intégrer au compte rendu : branches GitHub non fusionnées.**
 - `hyperprompt/vertex-graph-foundation-20261123` et `research/authenticity-product-20261123` : `hypergraph/` avec sommets autonomes, sommet de référence, copie de sous-graphes, changement de racine et audits aléatoires.
 - `research/audio-v02-calibration-20261123` : tests et mesures de `fractal_wm.py`. Les deux autres branches contiennent aussi ce travail.
-- Comparer `hypergraph/graph.json` et `label/hyperprompt/graphe.json`, deux graphes conçus séparément, avant d'en créer un troisième.
+- Comparer `hypergraph/graph.json` et `label/hyperprompt/graphe.json`, deux graphes conçus séparément, avant d'en créer un troisième. **Fait le 2 décembre 2026** ; décision de l'auteur : garder `label/hyperprompt/graphe.json` seul (`audits/2026-12-02-comparaison-graphes.md`).
 
 ## Demandes à suivre
 **Conventions provisoires de l'auteur.** `{…}` : action à faire, ou au moins à noter ici ou dans le fourre-tout. `[…]` : remarque plutôt méta. Les délimiteurs peuvent être combinés, puis précisés plus tard, par exemple avec un tiret bas. Ils indiquent un type provisoire ; ils ne remplacent pas une confirmation nécessaire.
