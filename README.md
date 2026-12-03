@@ -359,3 +359,13 @@ If you use or build on this idea, please cite:
 2. J. Fridrich, *Image watermarking for tamper detection*, Proc. IEEE International Conference on Image Processing (ICIP), 1998, vol. 2, pp. 404–408.
 3. T. Wang, H. Cheng, M.-H. Liu, M. Kankanhalli, *FractalForensics: Proactive Deepfake Detection and Localization via Fractal Watermarks*, arXiv:2504.09451, 2025.
 4. K. Falconer, *Fractal Geometry: Mathematical Foundations and Applications* (dimension of self-similar sets).
+
+## Project graph (passations possibles)
+
+My GitHub is seen as a graph: each repository is a vertex, each line below an edge, i.e. a *passation possible* (a possible handoff: one project may hand over to the other or plug into it). These are not dependencies. The whole graph lives in [tronc-commun](https://github.com/Doigtman/tronc-commun) (`graphe.json`), with a [visual map](https://claude.ai/artifact/HRtNoghHWYWujpyvBt3zHp). This repository's own working graph stays `label/hyperprompt/graphe.json`.
+
+| To / from | Type | Why |
+|---|---|---|
+| ← [tronc-commun](https://github.com/Doigtman/tronc-commun) | serves | Common trunk: map, glossary, conventions |
+| → hyperprompt | contains for now | `HYPERPROMPT.md` (concept, may later get its own repository) |
+| → graph-friendly typed language | contains for now | `HYPERPROMPT.md` §5 (concept, may later get its own repository) |
